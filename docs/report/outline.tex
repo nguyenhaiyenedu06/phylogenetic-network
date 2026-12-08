@@ -1,0 +1,312 @@
+% Compile twice with LuaLaTeX or XeLaTeX. UTF-8 source.
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\setsansfont{Arial}
+\setmonofont{Consolas}[Scale=0.85]
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,longtable,array}
+\usepackage{enumitem}
+\usepackage[unicode,hidelinks,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={Outline báo cáo MAT3390: Tái dựng mạng phát sinh chủng loài}}
+\renewcommand{\contentsname}{Mục lục}
+\renewcommand{\refname}{Tài liệu tham khảo}
+\renewcommand{\tablename}{Bảng}
+\renewcommand{\figurename}{Hình}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\linespread{1.12}
+\setlist{nosep,topsep=4pt,leftmargin=*}
+\setcounter{tocdepth}{2}
+\setlength{\emergencystretch}{2em}
+\widowpenalty=10000
+\clubpenalty=10000
+\newcommand{\canviet}[1]{\textit{Nội dung cần hoàn thiện:} #1}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\begin{document}
+\begin{titlepage}
+\centering
+{\large HỌC PHẦN MAT3390\par}
+{\large NHẬP MÔN TIN SINH HỌC\par}
+\vspace{2cm}
+{\LARGE\bfseries OUTLINE BÁO CÁO PROJECT\par}
+\vspace{1cm}
+{\Large\bfseries Tái dựng mạng phát sinh chủng loài normal, nhất quán thời gian từ hai cây có gốc với tối đa một nút lai\par}
+\vspace{0.7cm}
+{\normalsize Reconstructing Rooted Normal, Time-Consistent Phylogenetic Networks from Two Rooted Trees with at Most One Reticulation\par}
+\vspace{1.5cm}
+\begin{tabular}{ll}
+Giảng viên hướng dẫn: & \rule{7cm}{0.4pt}\\[0.5cm]
+Nhóm thực hiện: & \rule{7cm}{0.4pt}\\[0.5cm]
+Thành viên 1, MSSV: & \rule{7cm}{0.4pt}\\[0.4cm]
+Thành viên 2, MSSV: & \rule{7cm}{0.4pt}\\[0.4cm]
+Thành viên 3, MSSV: & \rule{7cm}{0.4pt}\\[0.4cm]
+Thành viên 4, MSSV: & \rule{7cm}{0.4pt}
+\end{tabular}
+\vfill
+{\normalsize Bản khung để phát triển báo cáo cuối kỳ\par}
+{\normalsize Chưa bao gồm kết quả thực nghiệm\par}
+\end{titlepage}
+
+\pagenumbering{roman}
+\section*{Hướng dẫn sử dụng outline}
+Tài liệu này xác định bố cục, nội dung cần viết và bằng chứng cần đưa vào báo cáo cuối kỳ. Các mục mang nhãn ``Nội dung cần hoàn thiện'' là hướng dẫn biên soạn, cần được thay bằng nội dung và kết quả đã kiểm chứng trước khi nộp. Không xem kế hoạch thực nghiệm là kết quả đã đạt được.
+
+\section*{Tóm tắt}
+\canviet{Viết khoảng 150--250 từ, nêu bài toán, giới hạn một nút lai, hai phương pháp tìm kiếm, dữ liệu đánh giá và kết quả chính sau khi hoàn tất thực nghiệm. Kết thúc bằng kết luận đúng với phạm vi mô hình.}
+
+\textbf{Từ khóa:} mạng phát sinh chủng loài; normal network; time-consistency; reticulation; displayed trees.
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+
+\section{Giới thiệu}
+\label{sec:intro}
+\subsection{Bối cảnh sinh học và động cơ nghiên cứu}
+\canviet{Giới thiệu cây phát sinh chủng loài và những quá trình tiến hóa dạng mạng. Giải thích vì sao các vùng gen có thể hỗ trợ những topology khác nhau; phân biệt lai hóa, phân ly dòng dõi không hoàn toàn và sai số suy luận. Dẫn trường hợp Heliconius từ nghiên cứu gốc~\cite{thaworn2022}.}
+
+\subsection{Bài toán và mục tiêu}
+Đầu vào là hai cây nhị phân có gốc trên cùng tập loài. Mục tiêu là tìm mạng normal, nhất quán thời gian, biểu diễn cả hai cây với số nút lai nhỏ nhất trong phạm vi $h\leq 1$.
+\begin{itemize}
+\item Xây dựng chương trình tái dựng và bộ kiểm tra nghiệm.
+\item So sánh vét cạn với tìm kiếm dựa trên cấu trúc chung.
+\item Kiểm chứng tính duy nhất trong lớp normal; khảo sát nhiều nghiệm ở lớp tổng quát.
+\item Đánh giá trên dữ liệu mô phỏng và một trường hợp ứng dụng Heliconius.
+\end{itemize}
+
+\subsection{Câu hỏi nghiên cứu và đóng góp}
+\begin{enumerate}[label=RQ\arabic*.]
+\item Khi nào tồn tại nghiệm trong lớp mạng và giới hạn đang xét?
+\item Khai thác cây con chung giảm số ứng viên và thời gian chạy đến mức nào?
+\item Kết quả có phù hợp với tính duy nhất của mạng normal không?
+\item Hai topology Heliconius được chọn có nghiệm với $h\leq1$ không?
+\end{enumerate}
+\canviet{Nêu đóng góp thực tế đã hoàn thành: cài đặt, lập luận đúng đắn, dữ liệu kiểm chứng và khả năng tái lập. Phân biệt phần áp dụng tài liệu với phần nhóm tự thiết kế.}
+
+\section{Cơ sở lý thuyết}
+\label{sec:theory}
+\subsection{Ký hiệu và cây phát sinh chủng loài}
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Ký hiệu & Ý nghĩa\\
+\midrule
+$X$, $n=|X|$ & Tập nhãn lá và số taxa\\
+$T_1,T_2$ & Hai cây nhị phân có gốc trên $X$\\
+$N=(V,E)$ & Mạng có hướng không chu trình\\
+$h(N)$ & Số đỉnh lai của mạng nhị phân\\
+$\mathcal{D}(N)$ & Tập topology cây được $N$ biểu diễn\\
+\bottomrule
+\end{tabular}
+\end{center}
+\canviet{Định nghĩa cây có gốc, nhãn lá duy nhất, clade, cây con treo và đẳng cấu bảo toàn gốc, nhãn lá. Cho một ví dụ Newick chứng minh thứ tự nhánh con không ảnh hưởng topology.}
+
+\subsection{Mạng nhị phân và điều kiện normal}
+\begin{itemize}
+\item Gốc có cặp bậc vào--ra $(0,2)$; lá có $(1,0)$.
+\item Đỉnh cây bên trong có $(1,2)$; đỉnh lai có $(2,1)$.
+\item Mạng không có khuyên, cạnh song song; mọi đỉnh đi tới được từ gốc.
+\item Tree-child: mỗi đỉnh không phải lá có ít nhất một con có bậc vào bằng 1.
+\item Shortcut-free: cạnh $u\to v$ không có đường đi có hướng khác từ $u$ đến $v$.
+\end{itemize}
+Mạng normal thỏa mãn tree-child và shortcut-free~\cite{willson2010,bordewich2026}.
+\canviet{Đưa hình mạng hợp lệ và phản ví dụ; đánh dấu chính xác cạnh hoặc đỉnh vi phạm.}
+
+\subsection{Nhất quán thời gian}
+Quy ước cạnh lai là cạnh đi vào đỉnh lai; các cạnh còn lại là cạnh cây. Yêu cầu tồn tại $t:V\to\mathbb{R}$ sao cho
+\[
+\begin{cases}
+t(u)<t(v), & (u,v)\text{ là cạnh cây},\\
+t(u)=t(v), & (u,v)\text{ là cạnh lai}.
+\end{cases}
+\]
+\canviet{Giải thích ý nghĩa thứ tự thời gian tương đối và phương pháp gộp các lớp bằng nhau rồi kiểm tra ràng buộc tăng. Phân tích quan hệ giữa normal và điều kiện thời gian khi chỉ có một nút lai; không mặc định hai điều kiện độc lập.}
+
+\subsection{Displayed trees và tính duy nhất}
+\canviet{Mô tả chọn một cạnh vào đỉnh lai, xóa phần không dẫn đến lá có nhãn và rút gọn các đỉnh trung gian, kể cả gốc còn một con. Minh họa hai phép chọn cạnh trên cùng mạng.}
+
+Với $T_1\not\cong T_2$ và $h(N)=1$, nếu mạng biểu diễn cả hai cây thì $\mathcal{D}(N)=\{T_1,T_2\}$. Kết quả mạng normal được xác định duy nhất bởi toàn bộ tập displayed trees~\cite{bordewich2026} suy ra có nhiều nhất một nghiệm normal một nút lai, đến đẳng cấu bảo toàn nhãn lá.
+
+\canviet{Trình bày lập luận đầy đủ; phân biệt điều kiện ``biểu diễn các cây đầu vào'' với ``tập displayed trees đúng bằng tập đầu vào''. Không mở rộng kết luận duy nhất sang số nút lai lớn hơn hoặc lớp mạng tổng quát.}
+
+\section{Phát biểu bài toán và quy ước xử lý}
+\label{sec:problem}
+\subsection{Đầu vào, đầu ra và mục tiêu tối ưu}
+\[
+\min_N h(N)\quad\text{với}\quad
+\{T_1,T_2\}\subseteq\mathcal{D}(N),\qquad h(N)\in\{0,1\},
+\]
+trong đó $N$ là mạng nhị phân normal, nhất quán thời gian trên $X$.
+\begin{itemize}
+\item Nếu $T_1\cong T_2$, trả nghiệm tối ưu $h=0$.
+\item Nếu hai cây khác nhau, tìm nghiệm có $h=1$.
+\item Nếu không có nghiệm, chỉ kết luận trong lớp mạng và giới hạn này.
+\item Đầu ra kèm mạng, displayed trees và thống kê tìm kiếm.
+\end{itemize}
+
+\subsection{Điều kiện dữ liệu và giới hạn}
+\canviet{Nêu cách từ chối nhãn trùng, sai tập taxa, sai cấu trúc nhị phân hoặc dữ liệu chưa xác định gốc. Chỉ so sánh topology, không tối ưu độ dài nhánh hay xác suất di truyền. Không tự phân giải đa phân và không suy luận trực tiếp từ trình tự thô.}
+
+\section{Thiết kế và cài đặt thuật toán}
+\label{sec:methods}
+\subsection{Quy trình tổng thể và chuẩn hóa cây}
+\canviet{Đưa sơ đồ: đọc Newick $\to$ kiểm tra $\to$ chuẩn hóa $\to$ xét $h=0$ $\to$ sinh mạng $\to$ kiểm tra $\to$ loại trùng $\to$ xuất kết quả. Mô tả cấu trúc dữ liệu và mã chuẩn cây không phụ thuộc thứ tự nhánh.}
+
+\subsection{Tìm kiếm vét cạn}
+\begin{enumerate}
+\item Xét các vị trí chia cạnh trên cây đầu vào và thêm cạnh tạo đỉnh lai.
+\item Kiểm tra chu trình, bậc, tập lá và khả năng đi tới từ gốc.
+\item Kiểm tra normal và nhất quán thời gian.
+\item Sinh displayed trees và đối chiếu hai cây đầu vào.
+\item Loại mạng trùng bằng đẳng cấu bảo toàn gốc, nhãn lá.
+\end{enumerate}
+\canviet{Viết giả mã đúng với cài đặt. Nêu cách xử lý hai vị trí trên cùng cạnh và vị trí trên gốc khi xét lớp tổng quát. Chứng minh bộ sinh bao phủ lớp mạng được báo cáo là vét cạn.}
+
+\subsection{Tìm kiếm dựa trên cấu trúc chung}
+\canviet{Mô tả cây con treo chung, gồm cả một lá; phép cắt và rút gọn hai cây; so sánh cây nền; khôi phục các vị trí gắn. Nêu điều kiện cắt tỉa và lập luận không loại bỏ nghiệm. Nếu chưa chứng minh đầy đủ, gọi rõ là heuristic và đánh giá mức bỏ sót.}
+
+\subsection{Bộ kiểm tra và loại trùng nghiệm}
+\canviet{Trình bày lần lượt DAG, binary, tree-child, shortcut-free, time-consistency, displayed trees và đẳng cấu. Cho ví dụ đầu vào--đầu ra nhỏ cho từng phép kiểm tra; không dùng mã hash như bằng chứng duy nhất của đẳng cấu.}
+
+\subsection{Tính đúng đắn và độ phức tạp}
+\begin{itemize}
+\item Tính đúng: mọi nghiệm được trả về thỏa mãn toàn bộ ràng buộc.
+\item Tính đầy đủ: mọi nghiệm trong lớp xét xuất hiện trong tập ứng viên.
+\item Tính tối ưu: xử lý $h=0$ trước $h=1$.
+\item Chi phí: tách số ứng viên, kiểm tra mạng, so sánh cây và loại trùng.
+\end{itemize}
+\canviet{Nêu độ phức tạp theo $n$, $|V|$, $|E|$ và số ứng viên phù hợp từng bước. Đối chiếu lập luận với cài đặt cuối cùng.}
+
+\section{Dữ liệu và thiết kế thực nghiệm}
+\label{sec:experiments}
+\subsection{Dữ liệu mô phỏng có đáp án kiểm chứng}
+\canviet{Mô tả cách sinh mạng trước rồi sinh cây, phân bố kích thước, seed và cách bảo đảm không lấy hai cây trùng khi kiểm tra trường hợp một nút lai. Dữ liệu không có nghiệm cần được xác nhận bằng phương pháp đầy đủ trên trường hợp nhỏ.}
+\begin{itemize}
+\item Hai cây cùng topology: nghiệm tối ưu $h=0$.
+\item Hai cây từ mạng normal một nút lai: khôi phục đúng đến đẳng cấu.
+\item Cặp cây không có nghiệm trong phạm vi đang xét.
+\item Ứng viên sai cấu trúc, có shortcut hoặc mâu thuẫn thời gian.
+\item Đổi tên đỉnh trong, đổi thứ tự nhánh: giữ nguyên kết quả.
+\item Lớp tổng quát: đối chiếu các nghiệm không đẳng cấu nếu có.
+\end{itemize}
+
+\subsection{Dữ liệu Heliconius}
+\canviet{Dẫn nguồn bài báo~\cite{thaworn2022} và dữ liệu~\cite{dryad2022}; ghi vị trí trích topology, tập taxa, cách đặt gốc và các bước đổi sang Newick. Hai thành viên kiểm tra độc lập khi chép từ hình. Mọi phép cắt lấy cùng tập lá phải có bản ghi.}
+
+\subsection{Môi trường và chỉ số đánh giá}
+\canviet{Ghi CPU, RAM, hệ điều hành, phiên bản Python, thư viện và commit mã nguồn. Chốt số bộ dữ liệu, số lần lặp và giới hạn tài nguyên trước khi chạy. Có thể bắt đầu với 4, 5, 6, 8, 10, 12 taxa và điều chỉnh có ghi lý do.}
+\begin{itemize}
+\item Tính hợp lệ và sự trùng khớp tập nghiệm giữa hai phương pháp.
+\item Số ứng viên, số qua từng bộ lọc, số nghiệm không đẳng cấu.
+\item Trung vị thời gian qua các lần chạy lặp trên cùng máy.
+\item Bộ nhớ Python cực đại; ghi rõ nếu đo bằng \texttt{tracemalloc}.
+\item Tỷ lệ giảm ứng viên $100(1-C_{\mathrm{guided}}/C_{\mathrm{base}})\%$, khi $C_{\mathrm{base}}>0$.
+\end{itemize}
+Hết thời gian hoặc bộ nhớ được ghi là chưa hoàn tất, không phải không có nghiệm.
+
+\section{Kết quả thực nghiệm}
+\label{sec:results}
+\textit{Chỉ điền mục này sau khi chạy và kiểm chứng. Hiện chưa có số liệu thực nghiệm.}
+
+\subsection{Kiểm chứng tính đúng đắn}
+\canviet{Tổng hợp số ca kiểm thử đạt/tổng số, các lỗi phát hiện, tập nghiệm đối chiếu và các trường hợp biên. Tách chứng cứ thực nghiệm khỏi chứng minh tính đầy đủ.}
+
+\subsection{So sánh hiệu suất hai phương pháp}
+\canviet{Đưa bảng theo số taxa và loại dữ liệu; các cột gồm phương pháp, số bộ hoàn tất, số ứng viên, thời gian (giây), bộ nhớ Python (MB). Mỗi bảng, biểu đồ phải ghi số mẫu và cách tổng hợp. Phân biệt dữ liệu sinh một nghiệm với dữ liệu không có nghiệm.}
+
+\subsection{Ảnh hưởng của các ràng buộc và tính duy nhất}
+\canviet{Đếm mạng tổng quát, mạng normal và mạng thỏa mãn thời gian sau loại trùng. Các tập nghiệm phải dùng cùng đầu vào, giới hạn và quy tắc tối ưu. Nếu normal có hơn một nghiệm một nút lai cho hai cây khác nhau, kiểm tra lại bộ sinh, đẳng cấu và displayed trees trước khi kết luận.}
+
+\subsection{Kết quả trên Heliconius}
+\canviet{Đưa hai cây đầu vào, kết quả có/không có nghiệm trong mô hình, mạng tìm được nếu có và hai displayed trees đối chiếu. Không gán mạng topology là lịch sử lai hóa thực tế đã được chứng minh.}
+
+\section{Thảo luận}
+\label{sec:discussion}
+\begin{itemize}
+\item Trả lời từng RQ dựa trên bảng, hình và lập luận tương ứng.
+\item Giải thích trường hợp cắt tỉa hiệu quả hoặc ít hiệu quả.
+\item Thảo luận quan hệ giữa normal và nhất quán thời gian trong phạm vi một nút lai.
+\item Phân biệt bất định dữ liệu, hạn chế mô hình và hạn chế cài đặt.
+\item Nêu sai lệch có thể có từ dữ liệu mô phỏng, lấy mẫu và đo bộ nhớ.
+\end{itemize}
+\canviet{Đối chiếu tài liệu, giải thích kết quả khác kỳ vọng, công bố heuristic hoặc trường hợp chưa hoàn tất nếu có.}
+
+\section{Kết luận và hướng phát triển}
+\canviet{Tóm tắt những gì đã làm và kết quả định lượng đã xác minh; trả lời bài toán trong phạm vi $h\leq1$. Đề xuất mở rộng nhiều nút lai, nhiều cây hoặc dữ liệu có độ dài nhánh như công việc tương lai, không trình bày là sản phẩm đã hoàn thành.}
+
+\section{Phân công và khả năng tái lập}
+\subsection{Phân công thực tế}
+\begin{center}
+\begin{tabular}{P{2.4cm}P{9.5cm}}
+\toprule
+Thành viên & Phạm vi dự kiến, cần cập nhật theo đóng góp thực tế\\
+\midrule
+Thành viên 1 & Lý thuyết, mô hình, validator và lập luận đúng đắn.\\
+Thành viên 2 & Dữ liệu, Newick, mô phỏng và hồ sơ nguồn.\\
+Thành viên 3 & Hai thuật toán, loại trùng và độ phức tạp.\\
+Thành viên 4 & Displayed trees, kiểm thử, hiệu suất và trực quan hóa.\\
+\bottomrule
+\end{tabular}
+\end{center}
+\canviet{Bổ sung họ tên, MSSV, đóng góp và liên kết sản phẩm hoặc commit khi hoàn tất.}
+
+\begin{samepage}
+\subsection{Cấu trúc thư mục và quy trình chạy lại}
+\begingroup\small
+\begin{verbatim}
+docs/proposal/       Proposal
+docs/theory/         Dinh nghia, chung minh, gia ma
+docs/report/         Bao cao LaTeX va PDF
+data/raw/           Du lieu goc, khong sua truc tiep
+data/processed/     Newick da chuan hoa
+data/simulated/     Du lieu mo phong va seed
+src/phylo_network/  Ma nguon cac module
+tests/fixtures/     Vi du nho co dap an
+notebooks/          Demo va phan tich
+scripts/            Lenh sinh du lieu, chay thi nghiem
+results/tables/     Bang so lieu
+results/figures/    Hinh va bieu do
+results/logs/       Cau hinh va nhat ky
+slides/             Slide thuyet trinh
+\end{verbatim}
+\endgroup
+\end{samepage}
+\canviet{Ghi chính xác lệnh cài môi trường, chạy kiểm thử, sinh dữ liệu, chạy hai phương pháp và tái tạo bảng/hình. Đính kèm seed, phiên bản phụ thuộc, mã commit và quy tắc đặt mã lần chạy. Không ghi lệnh chưa được cài đặt như thể đã chạy được.}
+
+\begin{thebibliography}{9}
+\bibitem{willson2010}
+S. J. Willson (2010).
+Properties of normal phylogenetic networks.
+\textit{Bulletin of Mathematical Biology}, 72, 340--358.
+\url{https://doi.org/10.1007/s11538-009-9449-z}.
+
+\bibitem{bordewich2026}
+M. Bordewich, S. Linz, and C. Semple (2026).
+When is a set of phylogenetic trees displayed by a normal network?
+\textit{Journal of Computer and System Sciences}, 160, 103811.
+\url{https://doi.org/10.1016/j.jcss.2026.103811}.
+Full text: \url{https://arxiv.org/abs/2407.06638}.
+
+\bibitem{thaworn2022}
+Y. Thawornwattana, F. Seixas, Z. Yang, and J. Mallet (2022).
+Full-likelihood genomic analysis clarifies a complex history of species divergence and introgression: The example of the erato-sara group of Heliconius butterflies.
+\textit{Systematic Biology}, 71(5), 1159--1177.
+\url{https://doi.org/10.1093/sysbio/syac009}.
+
+\bibitem{dryad2022}
+Y. Thawornwattana, F. Seixas, Z. Yang, and J. Mallet (2022).
+Data from: Full-likelihood genomic analysis clarifies a complex history of species divergence and introgression: The example of the erato-sara group of Heliconius butterflies.
+\textit{Dryad}, dataset.
+\url{https://doi.org/10.5061/dryad.dfn2z3526}.
+\end{thebibliography}
+
+\appendix
+\section{Ví dụ minh họa và dữ liệu đầu vào}
+\canviet{Đưa các Newick nhỏ, mạng tương ứng và kết quả kỳ vọng. Ghi nguồn với dữ liệu thực nghiệm. Ví dụ minh họa phải được kiểm tra bởi chương trình trước khi dùng làm bằng chứng.}
+
+\section{Giả mã, cấu hình và kết quả bổ sung}
+\canviet{Đưa giả mã chi tiết, danh sách seed, cấu hình chạy, kết quả đầy đủ và hướng dẫn đọc nhật ký. Chỉ giữ nội dung giúp kiểm chứng hoặc tái lập kết quả.}
+
+\end{document}

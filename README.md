@@ -6,6 +6,12 @@ Project MAT3390 – Nhập môn Tin sinh học. Tái dựng mạng phát sinh ch
 - [Bản Markdown](docs/proposal/proposal.md)
 - [Bản Word](docs/proposal/proposal.docx)
 
+## Outline báo cáo
+
+- [Mã nguồn LaTeX](docs/report/outline.tex)
+- [Bản PDF](docs/report/outline.pdf)
+- [Hướng dẫn compile](docs/report/README.md)
+
 Với hai cây khác nhau, nghiệm normal một nút lai, nếu tồn tại, là duy nhất đến đẳng cấu bảo toàn nhãn lá. Khảo sát nhiều nghiệm dành cho lớp mạng tổng quát. Không tìm thấy nghiệm chỉ có ý nghĩa trong phạm vi mô hình đang xét.
 
 ## Cấu trúc thư mục
