@@ -1,0 +1,97 @@
+{
+  "dataset_id": "one_reticulation_3taxa",
+  "description": "Hand-constructed rooted binary normal, time-consistent network.",
+  "source": "Synthetic teaching example; A, B and C are placeholder species labels.",
+  "generator": "scripts/generate_demo_data.py",
+  "generator_version": 1,
+  "random_seed": null,
+  "generation_method": "Fixed construction; no randomness or external data.",
+  "network": {
+    "root": "r",
+    "nodes": [
+      "r",
+      "u",
+      "v",
+      "h",
+      "A",
+      "B",
+      "C"
+    ],
+    "edges": [
+      [
+        "r",
+        "u"
+      ],
+      [
+        "r",
+        "v"
+      ],
+      [
+        "u",
+        "A"
+      ],
+      [
+        "u",
+        "h"
+      ],
+      [
+        "v",
+        "B"
+      ],
+      [
+        "v",
+        "h"
+      ],
+      [
+        "h",
+        "C"
+      ]
+    ],
+    "leaf_labels": {
+      "A": "A",
+      "B": "B",
+      "C": "C"
+    },
+    "time_assignment": {
+      "r": 0,
+      "u": 1,
+      "v": 1,
+      "h": 1,
+      "A": 2,
+      "B": 2,
+      "C": 2
+    }
+  },
+  "displayed_trees": [
+    {
+      "file": "tree_1.nwk",
+      "retained_edge": [
+        "u",
+        "h"
+      ],
+      "removed_edge": [
+        "v",
+        "h"
+      ]
+    },
+    {
+      "file": "tree_2.nwk",
+      "retained_edge": [
+        "v",
+        "h"
+      ],
+      "removed_edge": [
+        "u",
+        "h"
+      ]
+    }
+  ],
+  "expected": {
+    "leaf_count": 3,
+    "reticulation_count": 1,
+    "normal": true,
+    "time_consistent": true,
+    "minimum_reticulations": 1,
+    "reason": "The trees differ, ruling out h=0; this valid network supplies h=1."
+  }
+}

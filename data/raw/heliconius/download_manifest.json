@@ -1,0 +1,85 @@
+{
+  "retrieved_at_utc": "2026-12-09T08:33:09.998312+00:00",
+  "dryad_doi": "10.5061/dryad.dfn2z3526",
+  "dryad_metadata_version": 161794,
+  "dryad_files_api": "https://datadryad.org/api/v2/versions/161794/files",
+  "dryad_license": "CC0-1.0",
+  "mirror_doi": "10.5281/zenodo.5639716",
+  "mirror_api": "https://zenodo.org/api/records/5639716",
+  "mirror_license": "cc-by-4.0",
+  "zenodo_doi": "10.5281/zenodo.5941161",
+  "zenodo_record_api": "https://zenodo.org/api/records/5941161",
+  "zenodo_license": "cc-by-4.0",
+  "total_bytes": 305675130,
+  "files": [
+    {
+      "path": "3s.tar.gz",
+      "source": "Zenodo mirror of Dryad",
+      "url": "https://zenodo.org/records/5639716/files/3s.tar.gz?download=1",
+      "bytes": 176756967,
+      "checksum_algorithm": "sha256",
+      "repository_checksum": "370c220b5370f8ab963018e525e9a0021aee7c12d45cfedc18d184c6d9122315",
+      "mirror_checksum": "md5:4d65cc4cea26c529d7444b34ca43377f",
+      "sha256": "370c220b5370f8ab963018e525e9a0021aee7c12d45cfedc18d184c6d9122315"
+    },
+    {
+      "path": "bpp-all-loci.tar.gz",
+      "source": "Zenodo mirror of Dryad",
+      "url": "https://zenodo.org/records/5639716/files/bpp-all-loci.tar.gz?download=1",
+      "bytes": 41542495,
+      "checksum_algorithm": "sha256",
+      "repository_checksum": "fcf25aa95c7466f829b6f34b2d42825069509bf9b7de6c4bd88c60c08d87a4e4",
+      "mirror_checksum": "md5:2f16d68a622789ee1b01b91725f9825f",
+      "sha256": "fcf25aa95c7466f829b6f34b2d42825069509bf9b7de6c4bd88c60c08d87a4e4"
+    },
+    {
+      "path": "bpp-block100.tar.gz",
+      "source": "Zenodo mirror of Dryad",
+      "url": "https://zenodo.org/records/5639716/files/bpp-block100.tar.gz?download=1",
+      "bytes": 41881086,
+      "checksum_algorithm": "sha256",
+      "repository_checksum": "8ef7db16fc39d9608f94eabc3f093425d68fca08b343cf0a7cacab46e1eacfaf",
+      "mirror_checksum": "md5:2a33c65720ac96472904a7c265261115",
+      "sha256": "8ef7db16fc39d9608f94eabc3f093425d68fca08b343cf0a7cacab46e1eacfaf"
+    },
+    {
+      "path": "bpp-block200.tar.gz",
+      "source": "Zenodo mirror of Dryad",
+      "url": "https://zenodo.org/records/5639716/files/bpp-block200.tar.gz?download=1",
+      "bytes": 41714215,
+      "checksum_algorithm": "sha256",
+      "repository_checksum": "4827308709ba45680e0c41d13b05e88787d2252ec31c7d6a4ce3555c4cdeb42e",
+      "mirror_checksum": "md5:454f346ca1ebe00cd57d19f9a424312e",
+      "sha256": "4827308709ba45680e0c41d13b05e88787d2252ec31c7d6a4ce3555c4cdeb42e"
+    },
+    {
+      "path": "README.txt",
+      "source": "Zenodo mirror of Dryad",
+      "url": "https://zenodo.org/records/5639716/files/README.txt?download=1",
+      "bytes": 607,
+      "checksum_algorithm": "sha256",
+      "repository_checksum": "41d39f7664760f0339572d20573047c548b2a18d64785808ba7d8a3da65fc33a",
+      "mirror_checksum": "md5:0b69a289ef68728269810e4feccbaecf",
+      "sha256": "41d39f7664760f0339572d20573047c548b2a18d64785808ba7d8a3da65fc33a"
+    },
+    {
+      "path": "supplement/erato-gene-flow.SI.pdf",
+      "source": "Zenodo",
+      "url": "https://zenodo.org/records/5941161/files/erato-gene-flow.SI.pdf?download=1",
+      "bytes": 3653789,
+      "checksum_algorithm": "md5",
+      "repository_checksum": "bf169dc3d4905dfdf55b76417bec6ddc",
+      "sha256": "2f4dcc46e184c47e3308b4d9c5a3afed0850d3a881e168e23bff8abb09f490ea"
+    },
+    {
+      "path": "supplement/tables.xlsx",
+      "source": "Zenodo",
+      "url": "https://zenodo.org/records/5941161/files/tables.xlsx?download=1",
+      "bytes": 125971,
+      "checksum_algorithm": "md5",
+      "repository_checksum": "f1796ce8eafce74f215cb60aab13f077",
+      "sha256": "a20b79ad19d62209c683e4327e2d2ddfa081d52b9a6fe7c7552198fe26c70cda"
+    }
+  ],
+  "unavailable_files": []
+}

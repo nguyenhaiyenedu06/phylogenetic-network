@@ -2,6 +2,12 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 .venv/
+*.egg-info/
+build/
+dist/
+data/raw/heliconius/*.tar.gz
+data/raw/heliconius/**/*.part
+data/raw/heliconius/*.part
 .tmp/
 ~$*.docx
 *.aux

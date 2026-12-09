@@ -1,0 +1,6 @@
+{
+  "root": "r",
+  "nodes": ["r", "A", "B"],
+  "edges": [["r", "A"], ["r", "B"], ["r", "A"]],
+  "leaf_labels": {"A": "A", "B": "B"}
+}

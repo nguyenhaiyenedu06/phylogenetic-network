@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "phylo-network"
+version = "0.1.0"
+description = "Rooted phylogenetic network reconstruction for MAT3390"
+requires-python = ">=3.11"
+dependencies = ["biopython==1.88", "networkx==3.6.1"]
+
+[project.optional-dependencies]
+dev = ["pytest==9.2.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

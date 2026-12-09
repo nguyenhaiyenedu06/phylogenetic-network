@@ -1,0 +1,2 @@
+# Preserve the published source README and its original trailing spaces.
+data/raw/heliconius/README.txt -text whitespace=-blank-at-eol
