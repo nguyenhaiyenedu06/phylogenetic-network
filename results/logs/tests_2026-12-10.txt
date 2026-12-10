@@ -1,0 +1,39 @@
+Project: phylogenetic-network (MAT3390)
+Validation date: 2026-12-10 (Asia/Bangkok)
+Python source revision: 89d61e7cf9be397c2df327100c83ed8783056551
+Scope: functional tests and a supplied network; not a search benchmark.
+Environment: Windows; Python 3.14.8; Biopython 1.88; NetworkX 3.6.1; pytest 9.2.0.
+Temporary-directory setting: TEMP and TMP pointed to the workspace .tmp directory.
+
+Command:
+.\.venv\Scripts\python.exe -m pytest -q -ra
+
+Observed output:
+........................................................................ [ 88%]
+.........                                                                [100%]
+81 passed in 7.12s
+
+Collected cases by file (pytest parameter expansion included):
+tests/test_io.py: 31
+tests/test_demo_data.py: 2
+tests/test_download_heliconius.py: 2
+tests/test_networks.py: 46
+Total: 81; failed: 0; skipped: 0.
+
+Command:
+.\.venv\Scripts\python.exe -m phylo_network data/simulated/one_reticulation_3taxa/tree_1.nwk data/simulated/one_reticulation_3taxa/tree_2.nwk --network data/simulated/one_reticulation_3taxa/network.json
+
+Observed output:
+Valid network: h = 1; normal; time-consistent.
+Time certificate: {'r': 0, 'u': 1, 'v': 1, 'h': 1, 'A': 2, 'B': 2, 'C': 2}
+Distinct displayed trees: 2
+  ('A',('B','C'));
+    Retained: (('v', 'h'),); removed: (('u', 'h'),)
+  ('B',('A','C'));
+    Retained: (('u', 'h'),); removed: (('v', 'h'),)
+The supplied network displays both input trees.
+
+Interpretation:
+The validator and extractor accept the known source network and recover
+its two known trees. No reconstruction algorithm was run. The test-suite
+duration above is not an exhaustive/guided-search runtime measurement.

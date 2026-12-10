@@ -4,7 +4,8 @@
 
 This implements step 4 of the project plan. The
 [model specification](model_specification.md) remains the definition of valid
-inputs and solutions. Exhaustive and guided reconstruction are not implemented.
+inputs and solutions. Initial exhaustive reconstruction now exists in
+`exhaustive.py`; guided reconstruction and a general completeness proof remain pending.
 
 ## Run the known example
 
@@ -124,6 +125,42 @@ for topology, witnesses in displayed_trees(network).items():
     print(topology, witnesses)
 ```
 
+## Exhaustive reconstruction and profiling
+
+To reconstruct from two files instead of checking a supplied network:
+
+```powershell
+.\.venv\Scripts\python.exe -m phylo_network tests/fixtures/tree_a.nwk tests/fixtures/tree_b.nwk --search exhaustive
+```
+
+`--class-mode normal` is the default and checks normality and temporal
+consistency; `--class-mode general` checks binary structure only. Both modes
+require the two trees to be displayed. Search needs two input files and is
+mutually exclusive with `--network`. The Python API rejects any class name
+other than `normal` or `general`.
+
+`exhaustive_search(first, second, class_mode='normal')` returns `SearchResult`
+with status `found_h0`, `found_h1` or `no_solution`, optimal h, network
+solutions, a canonical tree for h=0 and `SearchStats`. The generator includes
+an artificial stem above the first tree; its dummy root is suppressed before
+structural validation. Directed isomorphism preserves root and leaf labels.
+The regression pair `(A,(B,C));`, `((A,B),C);` gives the same three general
+solution classes in both input orders. This is not a proof of completeness
+for arbitrary inputs. Timeouts and an `incomplete` status are not implemented.
+
+`runtime_sec` measures search after input validation, including generation,
+filtering and deduplication, without file loading or CLI output. Search starts
+and closes its own `tracemalloc` session using `try/finally` only if no session
+is already active. An existing caller session is preserved and
+`peak_memory_bytes` is `None` rather than an unrelated global peak. Counters
+for skipped normality/time filters in general mode remain zero; distinguish
+this from all candidates failing those filters.
+
+The fixed source snapshot passed 103 tests. The new
+[validation record](../../results/logs/tests_2026-12-10_exhaustive_fixed.json)
+stores actual output and per-file source hashes for local fixes on base
+commit 853e35f. The earlier 81-test record is preserved separately.
+
 ## Verification and limits
 
 Tests cover the known network and a zero-hybrid tree, a hybrid carrying a
@@ -136,12 +173,16 @@ See [network fixtures](../../tests/fixtures/networks/README.md) for the examples
 For n vertices and m edges, structure and tree-child checks are linear.
 The current shortcut check performs a reachability query per edge, costing
 O(m(n+m)). Temporal checking uses union-find and a quotient DAG. Extraction
-tries at most two switchings in the accepted model; graph cleanup is linear
-per choice, followed by the existing canonical tree encoding. That encoding
-uses recursive strings and is intended for the project's small tree sizes.
+tries at most two switchings in the accepted model. The current implementation
+finds ancestors separately for each of the k leaves, giving O(k(n+m)) graph
+cleanup per choice; it does not yet use a single reverse traversal from all
+leaves. The existing canonical encoding uses recursive strings and can take
+O(k^2) time on highly unbalanced trees. It is intended for the project's small
+tree sizes; recursion depth also depends on tree height.
 
 Graph operations use NetworkX 3.6.1, pinned alongside Biopython in
 `pyproject.toml`; [NetworkX documentation](https://networkx.org/documentation/networkx-3.6/)
-describes the underlying graph APIs. This milestone checks a supplied network;
-it does not generate candidates, prove search completeness, infer historical
-events from sequence data, or prepare the published Heliconius Newick pair.
+describes the underlying graph APIs. The validators/extractor check supplied
+networks; the separate exhaustive module generates candidates. General
+completeness, guided search, large simulations, benchmarks and the verified
+published Heliconius Newick pair remain pending.

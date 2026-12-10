@@ -12,8 +12,9 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Compare rooted binary trees or validate a supplied network.")
     parser.add_argument("first", nargs="?", help="First Newick file")
     parser.add_argument("second", nargs="?", help="Second Newick file")
-    parser.add_argument("--network", help="Network JSON to validate and extract displayed trees from")
-    parser.add_argument(
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--network", help="Network JSON to validate and extract displayed trees from")
+    modes.add_argument(
         "--search", choices=["exhaustive"],
         help="Reconstruct optimal network (h <= 1) using the specified algorithm",
     )
@@ -24,6 +25,8 @@ def main() -> None:
     args = parser.parse_args()
     if bool(args.first) != bool(args.second):
         parser.error("Supply both Newick files together.")
+    if args.search and not args.first:
+        parser.error("Search requires two Newick files.")
     if not args.first and not args.network:
         parser.error("Supply two Newick files, --network JSON, or both.")
     try:

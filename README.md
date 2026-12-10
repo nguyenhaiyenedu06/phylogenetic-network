@@ -1,15 +1,19 @@
 # phylogenetic-network
 Project MAT3390 – Nhập môn Tin sinh học. Tái dựng mạng phát sinh chủng loài normal, nhất quán thời gian với tối đa một nút lai từ hai cây nhị phân có gốc trên cùng tập loài.
 
+**Bắt đầu tại [hướng dẫn toàn bộ project](docs/project_guide.vi.md):** bài toán,
+quy trình mô phỏng → tái dựng → kiểm chứng → benchmark → Heliconius,
+các lệnh hiện có, tiến độ và tiêu chí hoàn thành từng bước.
+
 ## Proposal
 
 - [Bản Markdown](docs/proposal/proposal.md)
 - [Bản Word](docs/proposal/proposal.docx)
 
-## Outline báo cáo
+## Báo cáo project
 
-- [Mã nguồn LaTeX](docs/report/outline.tex)
-- [Bản PDF](docs/report/outline.pdf)
+- [Mã nguồn LaTeX](docs/report/outline.tex) — bản cập nhật tiến độ ngày 10/12/2026
+- [Bản PDF](docs/report/outline.pdf) — có vét cạn cơ sở, 103 kiểm thử; benchmark và chứng minh đầy đủ còn cần hoàn thiện
 - [Hướng dẫn compile](docs/report/README.md)
 
 ## Đặc tả mô hình
@@ -22,6 +26,7 @@ và ý nghĩa của nghiệm tối ưu hoặc kết quả không tìm thấy ngh
 
 | Tài liệu | Bản tiếng Việt | Bản tiếng Anh |
 |---|---|---|
+| Hướng dẫn toàn bộ project | [Tiếng Việt](docs/project_guide.vi.md) | Chưa có |
 | Đặc tả mô hình | [Tiếng Việt](docs/theory/model_specification.vi.md) | [English](docs/theory/model_specification.md) |
 | Hướng dẫn kiểm tra mạng và trích cây | [Tiếng Việt](docs/theory/network_implementation.vi.md) | [English](docs/theory/network_implementation.md) |
 | Ví dụ mô phỏng ba loài | [Tiếng Việt](data/simulated/one_reticulation_3taxa/README.vi.md) | [English](data/simulated/one_reticulation_3taxa/README.md) |
@@ -56,7 +61,8 @@ slides/             Slide thuyết trình
 Giữ nguyên dữ liệu trong `data/raw/`; lưu dữ liệu đã xử lý ở `data/processed/`. Mỗi bộ dữ liệu cần ghi nguồn và cách xử lý. Kết quả thực nghiệm cần kèm seed, cấu hình và phiên bản mã nguồn. Notebook gọi module trong `src/` để tránh sao chép thuật toán.
 
 Hiện dự án có bộ đọc Newick, so sánh topology, kiểm tra mạng và trích displayed trees.
-Các thuật toán tìm kiếm để tái dựng mạng chưa được cài đặt.
+Đã có tìm kiếm vét cạn cơ sở cho tối đa một nút lai; tìm kiếm theo cấu trúc
+và benchmark chưa được triển khai.
 
 ## Cài đặt và chạy thử (PowerShell)
 
@@ -133,8 +139,30 @@ $caseDir = 'data/simulated/one_reticulation_3taxa'
 Mạng phải qua kiểm tra cấu trúc, normality và nhất quán thời gian.
 Kết quả gồm phép gán thời gian, các topology khác nhau và lựa chọn cạnh sinh
 ra từng cây. Xem [hướng dẫn triển khai](docs/theory/network_implementation.vi.md)
-để biết API, cách kiểm thử và giới hạn. Chương trình hiện kiểm tra một mạng
-được cung cấp; chưa tự tìm kiếm mạng từ hai cây.
+để biết API, cách kiểm thử và giới hạn của bộ kiểm tra mạng.
+
+## Tìm kiếm vét cạn
+
+Tái dựng từ hai cây, mặc định yêu cầu normal và nhất quán thời gian:
+
+```powershell
+$caseDir = 'data/simulated/one_reticulation_3taxa'
+.\.venv\Scripts\python.exe -m phylo_network "$caseDir/tree_1.nwk" "$caseDir/tree_2.nwk" --search exhaustive
+```
+
+Thêm `--class-mode general` để xét lớp mạng nhị phân tổng quát, không áp
+dụng normality hoặc nhất quán thời gian. Không dùng `--search` đồng thời
+với `--network`; tìm kiếm luôn cần đủ hai tệp cây. API Python chỉ chấp
+nhận `class_mode="normal"` hoặc `class_mode="general"`.
+
+Trong `SearchStats`, `runtime_sec` đo phần tìm kiếm sau kiểm tra đầu vào.
+Hàm tự bật/tắt `tracemalloc` khi chưa có phiên đo. Nếu bên gọi đã bật
+theo dõi bộ nhớ, hàm giữ nguyên phiên đó và trả `peak_memory_bytes=None`;
+bên gọi cần dùng phép đo của mình, không diễn giải `None` là 0 byte.
+
+Các kiểm thử hồi quy đối chiếu nghiệm khi đổi thứ tự hai cây, bao gồm mạng
+có vị trí phía trên gốc. Chứng minh đầy đủ phạm vi bộ sinh vẫn là yêu cầu
+riêng trước khi trình bày phương pháp cơ sở như một kết quả lý thuyết đã chứng minh.
 
 ## Dữ liệu Heliconius
 

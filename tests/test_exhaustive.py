@@ -2,8 +2,10 @@
 
 from pathlib import Path
 
+from phylo_network.displayed import displays_trees
 from phylo_network.exhaustive import _is_isomorphic_network, exhaustive_search
 from phylo_network.io import load_network, load_tree_pair, parse_newick
+from phylo_network.validators import validate_structure
 
 ROOT = Path(__file__).resolve().parents[1]
 DEMO_DIR = ROOT / "data" / "simulated" / "one_reticulation_3taxa"
@@ -46,13 +48,18 @@ def test_exhaustive_invariance_to_child_order() -> None:
 
 
 def test_exhaustive_no_normal_solution_vs_general_class() -> None:
-    # Two 4-taxa trees requiring either >1 reticulation or a non-normal network
+    # Cyclic caterpillars in Bordewich--Linz--Semple, Figure 1 (n=4):
+    # one reticulation suffices in the general class, but normal needs n-2.
     t1 = parse_newick("(((A,B),C),D);")
-    t2 = parse_newick("(((A,D),B),C);")
+    t2 = parse_newick("(((B,C),D),A);")
 
     res_normal = exhaustive_search(t1, t2, class_mode="normal")
     res_general = exhaustive_search(t1, t2, class_mode="general")
 
-    assert res_normal.status in {"found_h1", "no_solution"}
-    # General class must always find at least as many solutions as normal class
-    assert len(res_general.solutions) >= len(res_normal.solutions)
+    assert res_normal.status == "no_solution"
+    assert res_normal.optimal_h is None and res_normal.solutions == []
+    assert res_general.status == "found_h1" and res_general.optimal_h == 1
+    assert res_general.solutions
+    for graph in res_general.solutions:
+        validate_structure(graph)
+        assert displays_trees(graph, t1, t2)

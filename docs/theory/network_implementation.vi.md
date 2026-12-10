@@ -4,8 +4,8 @@ Tiếng Việt | [English](network_implementation.md)
 
 Đây là phần triển khai bước 4 của kế hoạch project.
 [Đặc tả mô hình](model_specification.vi.md) vẫn là định nghĩa của đầu vào
-và nghiệm hợp lệ. Chưa triển khai tái dựng bằng tìm kiếm vét cạn hoặc
-tìm kiếm theo cấu trúc.
+và nghiệm hợp lệ. Đã có tái dựng vét cạn cơ sở trong `exhaustive.py`;
+tìm kiếm theo cấu trúc và chứng minh đầy đủ tổng quát còn cần hoàn thiện.
 
 ## Chạy ví dụ có đáp án biết trước
 
@@ -125,6 +125,38 @@ for topology, witnesses in displayed_trees(network).items():
     print(topology, witnesses)
 ```
 
+## Tái dựng vét cạn và phép đo
+
+Để tái dựng từ hai tệp thay vì kiểm tra một mạng được cung cấp:
+
+```powershell
+.\.venv\Scripts\python.exe -m phylo_network tests/fixtures/tree_a.nwk tests/fixtures/tree_b.nwk --search exhaustive
+```
+
+`--class-mode normal` là mặc định, kiểm tra normality và thời gian;
+`--class-mode general` chỉ kiểm tra cấu trúc nhị phân. Cả hai yêu cầu
+mạng biểu diễn hai cây. Tìm kiếm cần hai tệp và không dùng đồng thời
+với `--network`. API từ chối tên lớp khác `normal` và `general`.
+
+`exhaustive_search(first, second, class_mode='normal')` trả `SearchResult`
+gồm trạng thái `found_h0`, `found_h1`, `no_solution`, h tối ưu, các mạng
+nghiệm, cây chuẩn khi h=0 và `SearchStats`. Bộ sinh có cạnh tạm phía trên
+cây thứ nhất; bỏ gốc giả trước kiểm tra cấu trúc. Đẳng cấu có hướng bảo
+toàn gốc và nhãn lá. Cặp hồi quy `(A,(B,C));`, `((A,B),C);` hiện cho cùng
+ba lớp nghiệm general ở cả hai thứ tự. Đây chưa phải chứng minh đầy đủ
+cho mọi đầu vào. Chưa có timeout và trạng thái `incomplete`.
+
+`runtime_sec` đo sau kiểm tra đầu vào, gồm sinh, lọc và loại trùng, không
+gồm đọc tệp hoặc in CLI. Hàm chỉ bật/tắt phiên `tracemalloc` của chính
+nó khi chưa có phiên khác, dọn bằng `try/finally`. Phiên của bên gọi được
+giữ nguyên và `peak_memory_bytes` là `None`, không lấy đỉnh toàn cục
+làm số đo riêng. Số đếm bộ lọc normality/thời gian bị bỏ qua ở general
+vẫn bằng 0; cần phân biệt với trường hợp tất cả ứng viên thất bại.
+
+Bản mã đã sửa đạt 103 kiểm thử. [Bản ghi mới](../../results/logs/tests_2026-12-10_exhaustive_fixed.json)
+lưu đầu ra thật và hash từng tệp của bản sửa cục bộ trên revision nền
+853e35f. Bản ghi 81 kiểm thử trước đó được giữ riêng làm lịch sử.
+
 ## Kiểm chứng và giới hạn
 
 Các kiểm thử bao gồm mạng có đáp án biết trước, cây không có nút lai,
@@ -137,13 +169,16 @@ Xem [các mẫu mạng kiểm thử](../../tests/fixtures/networks/README.vi.md)
 Với n đỉnh và m cạnh, kiểm tra cấu trúc và tree-child có độ phức tạp tuyến
 tính. Cách kiểm tra shortcut hiện tại thực hiện một truy vấn khả năng đi tới
 cho mỗi cạnh, tốn O(m(n+m)). Kiểm tra thời gian dùng union-find và DAG
-thương. Trong mô hình được chấp nhận, bộ trích thử tối đa hai lựa chọn;
-làm gọn đồ thị tuyến tính theo mỗi lựa chọn, sau đó dùng cách mã hóa cây
-chuẩn hiện có. Cách mã hóa này ghép chuỗi đệ quy và được thiết kế cho
-các cây nhỏ của project.
+thương. Trong mô hình được chấp nhận, bộ trích thử tối đa hai lựa chọn.
+Cài đặt hiện tại tìm tổ tiên riêng cho từng trong k lá, nên bước làm gọn
+đồ thị có cận O(k(n+m)) cho mỗi lựa chọn; chưa dùng một lượt duyệt ngược
+chung từ tất cả lá. Cách mã hóa chuẩn ghép chuỗi đệ quy có thể tốn O(k^2)
+trên cây rất lệch và được thiết kế cho các cây nhỏ của project. Độ sâu
+đệ quy cũng phụ thuộc chiều cao cây.
 
 Các phép toán đồ thị dùng NetworkX 3.6.1, được cố định phiên bản cùng
 Biopython trong `pyproject.toml`; xem [tài liệu NetworkX](https://networkx.org/documentation/networkx-3.6/)
-để biết API đồ thị nền tảng. Mốc này kiểm tra một mạng được cung cấp;
-chưa sinh ứng viên, chứng minh tính đầy đủ của tìm kiếm, suy luận sự kiện
-lịch sử từ trình tự hoặc chuẩn bị cặp Newick Heliconius đã công bố.
+để biết API đồ thị nền tảng. Các bộ kiểm tra/trích cây xử lý mạng được
+cung cấp; module vét cạn riêng sinh ứng viên. Chứng minh đầy đủ tổng quát,
+guided search, mô phỏng lớn, benchmark và cặp Newick Heliconius đã xác minh
+vẫn là các phần cần hoàn thiện.

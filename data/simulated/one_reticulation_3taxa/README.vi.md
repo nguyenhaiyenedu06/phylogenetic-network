@@ -93,7 +93,13 @@ các cây đầu vào:
 .\.venv\Scripts\python.exe -m phylo_network --network data/simulated/one_reticulation_3taxa/network.json
 ```
 
-Chương trình chưa tái dựng mạng này từ hai cây. Xem
+Đã có tái dựng vét cạn cơ sở:
+
+```powershell
+.\.venv\Scripts\python.exe -m phylo_network data/simulated/one_reticulation_3taxa/tree_1.nwk data/simulated/one_reticulation_3taxa/tree_2.nwk --search exhaustive
+```
+
+Kết quả có một nghiệm normal đẳng cấu với mạng nguồn. Xem
 [hướng dẫn triển khai](../../../docs/theory/network_implementation.vi.md).
 
 Trường hợp duy nhất này kiểm tra một ví dụ cơ bản có nghiệm. Nó chưa

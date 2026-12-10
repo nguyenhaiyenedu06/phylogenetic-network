@@ -4,7 +4,7 @@
 
 Version 1, 2026-12-09. This document formalizes Section 4 of the
 [project proposal](../proposal/proposal.md). It is the acceptance contract for
-the network validators, displayed-tree extraction and future search algorithms.
+the network validators, displayed-tree extraction and search algorithms.
 The validators and extractor are implemented; see the
 [implementation guide](network_implementation.md) for APIs, commands and checks.
 
@@ -234,5 +234,9 @@ network structure/normality/time validators, displayed-tree extraction for
 h <= 1, and a CLI for checking a supplied network against an input tree pair.
 `tests/test_demo_data.py` independently checks the fixed example;
 `tests/test_networks.py` checks the reusable modules on valid and invalid graphs.
-Not yet implemented: exhaustive search and guided search. See the
+An initial exhaustive search and directed-isomorphism deduplication are now
+implemented, with root-suppression and profiling regressions. The Python API
+currently returns found_h0, found_h1 or no_solution; automatic timeouts and an
+incomplete result are not implemented. A general completeness proof remains
+separate from the regression tests. Guided search is not implemented. See the
 [implementation guide](network_implementation.md) for usage and limitations.

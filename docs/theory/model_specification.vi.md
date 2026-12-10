@@ -4,8 +4,8 @@ Tiếng Việt | [English](model_specification.md)
 
 Phiên bản 1, ngày 09/12/2026. Tài liệu cụ thể hóa Mục 4 của
 [đề xuất project](../proposal/proposal.md), làm tiêu chí nghiệm thu cho các
-bộ kiểm tra mạng, quy trình trích cây được biểu diễn và các thuật toán tìm kiếm
-sẽ triển khai. Bộ kiểm tra và bộ trích cây đã được cài đặt; xem
+bộ kiểm tra mạng, quy trình trích cây được biểu diễn và các thuật toán tìm kiếm.
+Bộ kiểm tra, bộ trích cây và vét cạn cơ sở đã được cài đặt; xem
 [hướng dẫn triển khai](network_implementation.vi.md) để biết API, lệnh chạy
 và các phép kiểm tra.
 
@@ -234,6 +234,10 @@ kiểm tra cấu trúc/normality/thời gian của mạng, trích cây được 
 với h <= 1 và CLI kiểm tra một mạng được cung cấp với cặp cây đầu vào.
 `tests/test_demo_data.py` kiểm tra độc lập ví dụ cố định;
 `tests/test_networks.py` kiểm tra các module dùng chung trên đồ thị hợp lệ
-và không hợp lệ. Chưa triển khai: tìm kiếm vét cạn và tìm kiếm theo cấu trúc.
+và không hợp lệ. Đã có vét cạn cơ sở và loại nghiệm đẳng cấu có hướng,
+kèm hồi quy cho gốc giả và phép đo bộ nhớ. API hiện trả `found_h0`,
+`found_h1` hoặc `no_solution`; chưa có timeout hay kết quả `incomplete`.
+Chứng minh đầy đủ vẫn là yêu cầu riêng, không được thay bằng kiểm thử.
+Chưa triển khai tìm kiếm theo cấu trúc.
 Xem [hướng dẫn triển khai](network_implementation.vi.md) để biết cách dùng
 và các giới hạn.

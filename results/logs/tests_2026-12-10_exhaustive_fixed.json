@@ -1,0 +1,82 @@
+{
+  "validation_date": "2026-12-10",
+  "timezone": "Asia/Bangkok",
+  "base_commit": "853e35f98cbc6e0ef4734fe0e9c35709e8d10068",
+  "source_state": "local uncommitted fixes on top of base_commit; identify exact files using source_sha256",
+  "source_sha256": {
+    "src/phylo_network/__init__.py": "6820067cbcbf2bcd6e15670a7a522ca83767b27d1f9e2cc15b68da5815664724",
+    "src/phylo_network/__main__.py": "d6e85a915b7aef9402100ad00ef1af5e7a2c4246e34295241dde2d55a235b430",
+    "src/phylo_network/displayed.py": "0c38988e52217a4a3612eaa944ad5927d72ab247028885292d4489a2a3f85ba8",
+    "src/phylo_network/exhaustive.py": "bf966c5ce1ee14de840de08ee3844d63ddb2422c2413f2a30e2f0372629913d0",
+    "src/phylo_network/io.py": "dd5372593598af41013f2f1e9be69fe3b45f26c9eb76df2c95e6219d60289200",
+    "src/phylo_network/validators.py": "c1c49d185793ab54be461eaf4309625d6049a4cbfd15a1679250b77043e42d30",
+    "tests/test_demo_data.py": "fde683b47d70e51ac5371d145679458c682760a60e1cc4091864fbf1b1dc4a79",
+    "tests/test_download_heliconius.py": "02271115e5e54ffa579565f4717fb2858813a342dd20c6d71da25d85437d16dc",
+    "tests/test_exhaustive.py": "54b8f0f9c182d500f07e067a94cda2887dc53a1af5e9c0ef7cbd2af50789dce0",
+    "tests/test_exhaustive_regressions.py": "f9e4179895cbe88909ac918ab1c89703952a17201fc6364979805b330649871e",
+    "tests/test_io.py": "ad9b57c524121ca152940e0f0130f4c55d034470e3efdaed032c3aa6ff886e7c",
+    "tests/test_networks.py": "8aba695e0dde67df8a582e38ede6999c1896700742963243d9cd5beca7c547ee"
+  },
+  "environment": {
+    "os": "Windows",
+    "python": "3.14.8",
+    "biopython": "1.88",
+    "networkx": "3.6.1",
+    "pytest": "9.2.0"
+  },
+  "command": ".\\.venv\\Scripts\\python.exe -m pytest -q -ra",
+  "exit_code": 0,
+  "passed": 103,
+  "failed": 0,
+  "skipped": 0,
+  "cases_by_file": {
+    "tests/test_demo_data.py": 2,
+    "tests/test_download_heliconius.py": 2,
+    "tests/test_exhaustive.py": 4,
+    "tests/test_exhaustive_regressions.py": 18,
+    "tests/test_io.py": 31,
+    "tests/test_networks.py": 46
+  },
+  "stdout": "........................................................................ [ 69%]\n...............................                                          [100%]\n103 passed in 20.80s\n",
+  "stderr": "",
+  "checks": {
+    "normal_demo": {
+      "status": "found_h1",
+      "optimal_h": 1,
+      "unique_solutions": 1,
+      "matches_source": true,
+      "counters": {
+        "method": "exhaustive",
+        "class_mode": "normal",
+        "candidates_generated": 30,
+        "passed_structure": 14,
+        "passed_normality": 2,
+        "passed_time": 2,
+        "matched_displayed": 1,
+        "unique_solutions": 1,
+        "filtered_reasons": {
+          "structure: Invalid node degrees at '_u_src': (1, 1).": 4,
+          "structure: Network contains a directed cycle.": 11,
+          "normality: Shortcut edge: 'v0' -> '_v_hyb'.": 4,
+          "normality: Shortcut edge: '_u_src' -> '_v_hyb'.": 6,
+          "displayed_mismatch": 1,
+          "normality: Shortcut edge: 'v1' -> '_v_hyb'.": 2,
+          "structure: Invalid node degrees at '_u_src': (0, 1).": 1
+        }
+      }
+    },
+    "general_input_swap": {
+      "first": "(A,(B,C));",
+      "second": "((A,B),C);",
+      "forward_count": 3,
+      "reverse_count": 3,
+      "same_isomorphism_classes": true
+    },
+    "normal_negative_caterpillars": {
+      "first": "(((A,B),C),D);",
+      "second": "(((B,C),D),A);",
+      "status": "no_solution"
+    }
+  },
+  "scope": "Functional/regression validation only; not a large simulation, performance benchmark or general completeness proof."
+}

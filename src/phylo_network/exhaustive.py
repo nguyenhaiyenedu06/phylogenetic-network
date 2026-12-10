@@ -28,7 +28,7 @@ class SearchStats:
     matched_displayed: int = 0
     unique_solutions: int = 0
     runtime_sec: float = 0.0
-    peak_memory_bytes: int = 0
+    peak_memory_bytes: int | None = None
     filtered_reasons: dict[str, int] = field(default_factory=dict)
 
 
@@ -142,11 +142,14 @@ def _generate_one_reticulation_candidates(base_tree: nx.DiGraph) -> list[nx.DiGr
         # Only generate pairs that actually use top_edge (others already covered in Mode A)
         if top_edge not in (e1, e2):
             continue
-        if e1 != e2:
-            candidates.append(_build_candidate_from_edge_pair(lifted, e1, e2))
-        else:
-            candidates.append(_build_candidate_from_edge_pair(lifted, e1, e2, "u_above_v"))
-            candidates.append(_build_candidate_from_edge_pair(lifted, e1, e2, "v_above_u"))
+        orders = (None,) if e1 != e2 else ("u_above_v", "v_above_u")
+        for order in orders:
+            candidate = _build_candidate_from_edge_pair(lifted, e1, e2, order)
+            # The artificial stem is not a vertex of the reconstructed network.
+            new_root = next(candidate.successors(top_root))
+            candidate.remove_node(top_root)
+            candidate.graph["root"] = new_root
+            candidates.append(candidate)
 
     return candidates
 
@@ -165,26 +168,41 @@ def exhaustive_search(
         class_mode:
             - "normal": enforce structure + tree-child + shortcut-free + time-consistency.
             - "general": enforce binary structure only (comparison class in Section 4.2).
-    """
-    tracemalloc.start()
-    t0 = time.perf_counter()
 
+    Owns and closes memory tracing only when no tracing session is active.
+    If the caller is already tracing, preserve its session and return
+    peak_memory_bytes=None rather than report its global peak as search memory.
+    """
+    if class_mode not in ("normal", "general"):
+        raise ValueError("class_mode must be 'normal' or 'general'.")
     labels_1 = validate_tree(first)
     labels_2 = validate_tree(second)
     if labels_1 != labels_2:
-        tracemalloc.stop()
         raise ValueError("Input trees must share the exact same leaf label set.")
 
     stats = SearchStats(method="exhaustive", class_mode=class_mode)
+    owns_tracing = not tracemalloc.is_tracing()
+    if owns_tracing:
+        tracemalloc.start()
+    t0 = time.perf_counter()
+    try:
+        return _search_validated(first, second, labels_1, stats)
+    finally:
+        stats.runtime_sec = time.perf_counter() - t0
+        if owns_tracing:
+            _, stats.peak_memory_bytes = tracemalloc.get_traced_memory()
+            tracemalloc.stop()
+
+
+def _search_validated(
+    first: Tree, second: Tree, labels: frozenset[str], stats: SearchStats,
+) -> SearchResult:
+    """Search valid trees; the public entry point owns profiling cleanup."""
 
     # Case h = 0: identical rooted topologies
     if same_topology(first, second):
         tree_net = _biopython_to_digraph(first)
-        _, peak = tracemalloc.get_traced_memory()
-        tracemalloc.stop()
         stats.unique_solutions = 1
-        stats.runtime_sec = time.perf_counter() - t0
-        stats.peak_memory_bytes = peak
         return SearchResult(
             status="found_h0",
             optimal_h=0,
@@ -203,7 +221,7 @@ def exhaustive_search(
     for cand in raw_candidates:
         # 1. Structural check
         try:
-            validate_structure(cand, expected_labels=labels_1, max_reticulations=1)
+            validate_structure(cand, expected_labels=labels, max_reticulations=1)
         except ValueError as exc:
             reason = f"structure: {exc}"
             stats.filtered_reasons[reason] = stats.filtered_reasons.get(reason, 0) + 1
@@ -211,9 +229,9 @@ def exhaustive_search(
         stats.passed_structure += 1
 
         # 2. Normality & Time-consistency checks (when class_mode == "normal")
-        if class_mode == "normal":
+        if stats.class_mode == "normal":
             try:
-                times = validate_network(cand, expected_labels=labels_1)
+                times = validate_network(cand, expected_labels=labels)
                 cand.graph["time_assignment"] = times
             except ValueError as exc:
                 msg = str(exc)
@@ -244,12 +262,7 @@ def exhaustive_search(
         if not any(_is_isomorphic_network(cand, existing) for existing in unique_solutions):
             unique_solutions.append(cand)
 
-    _, peak = tracemalloc.get_traced_memory()
-    tracemalloc.stop()
-
     stats.unique_solutions = len(unique_solutions)
-    stats.runtime_sec = time.perf_counter() - t0
-    stats.peak_memory_bytes = peak
 
     if unique_solutions:
         return SearchResult(

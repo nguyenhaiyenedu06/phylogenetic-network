@@ -93,7 +93,13 @@ and extracts their displayed trees, as well as comparing input trees:
 .\.venv\Scripts\python.exe -m phylo_network --network data/simulated/one_reticulation_3taxa/network.json
 ```
 
-It does not yet reconstruct this network from the two trees. See the
+Initial exhaustive reconstruction is now available:
+
+```powershell
+.\.venv\Scripts\python.exe -m phylo_network data/simulated/one_reticulation_3taxa/tree_1.nwk data/simulated/one_reticulation_3taxa/tree_2.nwk --search exhaustive
+```
+
+It recovers one normal solution isomorphic to this source network. See the
 [implementation guide](../../../docs/theory/network_implementation.md).
 
 This single case checks a basic positive example. It does not establish
