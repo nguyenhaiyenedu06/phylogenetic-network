@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vườn Bướm Lai</title>
+<meta name="claude:search" content="Trò chơi giải đố dễ thương về mạng phát sinh chủng loài một nút lai. Người chơi bấm hai cành trên cây gia phả để bắc một cầu lai, rồi xem mạng qua bốn cổng kiểm tra cấu trúc, normal, thời gian và biểu diễn hai cây. Có màn xem thuật toán vét cạn và tìm kiếm dẫn đường chạy từng bước, linh vật bướm hướng dẫn cách chơi. Phong cách pastel, đất sét mềm, cây và bướm hoạt hình.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --sky1:light-dark(#DDF1FF,#191433);--sky2:light-dark(#FDE8F3,#2A1D45);
+  --card:light-dark(#FFFFFF,#2B2344);--card2:light-dark(#FFF7FB,#352B52);
+  --ink:light-dark(#3B2448,#FCEAF5);--muted:light-dark(#6B5876,#CDBFDA);
+  --line:light-dark(#F7CFE4,#4C3E6B);
+  --pink:light-dark(#F9A8D4,#F9A8D4);--pink-ink:#3B0A2A;--bridge:light-dark(#DB2777,#F472B6);
+  --violet:light-dark(#7C3AED,#C4B5FD);--gold:light-dark(#F59E0B,#FCD34D);
+  --grass:light-dark(#BBF7D0,#1E4636);--grass2:light-dark(#86EFAC,#2D6A4F);
+  --wood:light-dark(#9A6B4F,#C9997A);--grain:light-dark(#C69676,#E7C2A4);--leaf:light-dark(#4ADE80,#34D399);
+  --ok:light-dark(#15803D,#4ADE80);--bad:light-dark(#DC2626,#FB7185);--warn:light-dark(#B45309,#FCD34D);--info:light-dark(#2563EB,#93C5FD);
+  --body:#4B3A5A;--face:#FFF7ED;
+  --hl:light-dark(rgba(255,255,255,.9),rgba(255,255,255,.07));--sh:light-dark(rgba(219,39,119,.14),rgba(0,0,0,.45));
+  --clay:0 12px 26px var(--sh),inset -4px -6px 10px rgba(219,39,119,.05),inset 4px 4px 10px var(--hl);
+  --head:'Baloo 2',ui-rounded,system-ui,sans-serif;--bounce:cubic-bezier(.34,1.56,.64,1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;background:var(--sky2)}
+body{margin:0;min-height:100vh;background:linear-gradient(180deg,var(--sky1),var(--sky2) 900px);color:var(--ink);font:500 16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--head);line-height:1.05;margin:0}
+code{font:700 14px ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+.band{padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* header */
+header{padding-top:18px;position:relative}
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;position:relative}
+.bi{width:78px;height:68px;flex:none}
+.brand h1{font-size:clamp(34px,5vw,50px);font-weight:800}
+.brand p{margin:2px 0 0;color:var(--muted);font-weight:600}
+.hdr-r{margin-left:auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.starbox{display:flex;align-items:center;gap:6px;background:var(--card);border:3px solid var(--line);border-radius:999px;padding:6px 14px;font:800 18px var(--head);box-shadow:var(--clay)}
+.starbox svg{width:22px;height:22px}
+.tabs{display:flex;gap:8px;background:var(--card);border:3px solid var(--line);border-radius:999px;padding:5px;box-shadow:var(--clay)}
+.tab{border:0;box-shadow:none;border-radius:999px;min-height:44px;padding:6px 18px;background:transparent}
+.tab[aria-selected=true]{background:var(--pink);color:var(--pink-ink)}
+
+/* level path */
+.levels{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-start;margin:18px 0 14px}
+.lvl{display:grid;justify-items:center;gap:2px;width:72px;min-height:auto;padding:6px 4px 8px;border-radius:20px}
+.lvl .num{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--card2);border:3px solid var(--line);font:800 19px var(--head)}
+.lvl[aria-current] .num{background:var(--pink);border-color:var(--bridge);color:var(--pink-ink)}
+.lvl .st{display:flex;gap:1px;height:16px}
+.lvl .st svg{width:15px;height:15px}
+.lvl small{font:700 13px Nunito,sans-serif;color:var(--muted);line-height:1.15;text-align:center}
+.lvl.rand .num{border-style:dashed}
+
+/* buttons */
+button{font:700 16px var(--head);color:var(--ink);background:var(--card);border:3px solid var(--line);border-radius:18px;min-height:46px;padding:6px 16px;cursor:pointer;box-shadow:0 4px 0 var(--line);transition:transform .2s var(--bounce),box-shadow .2s,background .2s}
+button:hover{background:var(--card2);transform:translateY(-1px)}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+button:focus-visible,[data-act]:focus-visible{outline:3px solid var(--violet);outline-offset:3px}
+button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+button.main{background:var(--pink);border-color:var(--bridge);color:var(--pink-ink);box-shadow:0 4px 0 var(--bridge)}
+button.ghost{background:transparent;box-shadow:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+
+/* cards and layout */
+.card{background:var(--card);border:3px solid var(--line);border-radius:26px;box-shadow:var(--clay);padding:clamp(14px,2vw,22px)}
+.card h2{font-size:24px}
+.cols{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:18px;align-items:start}
+.right{display:grid;gap:18px}
+@media(max-width:920px){.cols{grid-template-columns:minmax(0,1fr)}}
+.steps{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.step{display:flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border-radius:999px;background:var(--card2);border:3px solid var(--line);font-weight:700;color:var(--muted)}
+.step b{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--card);border:3px solid var(--line);font:800 15px var(--head);color:var(--ink)}
+.step.now{color:var(--ink);border-color:var(--bridge);background:color-mix(in srgb,var(--pink) 30%,var(--card))}
+.step.now b{background:var(--pink);border-color:var(--bridge);color:var(--pink-ink)}
+.step.done b{background:var(--ok);border-color:var(--ok);color:#fff}
+.say{display:flex;gap:10px;align-items:flex-start;margin:4px 0 12px}
+.say svg.mini-bi{width:44px;height:38px;flex:none}
+.say p{margin:0;background:var(--card2);border:3px solid var(--line);border-radius:4px 18px 18px 18px;padding:8px 12px;font-weight:600}
+.board{position:relative;overflow:hidden;background:linear-gradient(180deg,color-mix(in srgb,var(--sky1) 70%,var(--card)) 0%,var(--card) 75%,color-mix(in srgb,var(--grass) 60%,var(--card)) 100%)}
+.board .bh{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline}
+.src{color:var(--muted);font-size:14px;margin:2px 0 0}
+.tagline{font:700 15px var(--head);color:var(--muted)}
+
+/* garden svg */
+.garden{width:100%;height:auto;display:block;margin:6px auto 0;overflow:visible}
+.ground{fill:var(--grass)}.ground2{fill:var(--grass2)}
+.flower circle{fill:#fff}.flower .c{fill:var(--gold)}
+.br .hit{stroke:transparent;fill:none;stroke-linecap:round}
+.br .wood{stroke:var(--wood);fill:none;stroke-linecap:round}
+.br .grain{stroke:var(--grain);fill:none;stroke-linecap:round;opacity:.75}
+.br .glow{stroke:transparent;fill:none;stroke-linecap:round;transition:stroke .2s}
+.br[data-act]{cursor:pointer}
+.br[data-act]:hover .glow,.br[data-act]:focus-visible .glow{stroke:color-mix(in srgb,var(--gold) 70%,transparent)}
+.br[data-act]:focus-visible{outline:none}
+.br.pv .glow{stroke:color-mix(in srgb,var(--bridge) 55%,transparent)}
+.br.pu .glow{stroke:color-mix(in srgb,var(--violet) 50%,transparent)}
+.br.hint .glow{stroke:color-mix(in srgb,var(--gold) 80%,transparent);animation:blink 1.1s ease-in-out infinite}
+@keyframes blink{50%{stroke-opacity:.25}}
+.lf{fill:var(--leaf);opacity:.9;pointer-events:none}
+.knot{fill:var(--grain);stroke:var(--wood);stroke-width:2}
+.bridge{fill:none;stroke:var(--bridge);stroke-width:5;stroke-linecap:round;stroke-dasharray:10 9;animation:flow 1s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-19}}
+.dot circle{stroke:#fff;stroke-width:3}
+.dot.dv circle{fill:var(--bridge)}.dot.du circle{fill:var(--violet)}
+.dot text{font:800 14px Nunito,sans-serif;fill:#fff;text-anchor:middle}
+.tag rect{fill:var(--card);stroke:var(--line);stroke-width:2.5}
+.tag text{font:800 16px var(--head);fill:var(--ink);text-anchor:middle}
+.bf .flap{transform-box:fill-box;transform-origin:center}
+.party .bf .flap,.bf:hover .flap{animation:flap .5s ease-in-out infinite alternate}
+@keyframes flap{to{transform:scaleX(.72)}}
+#bfly .w{fill:var(--w1);stroke:#4B3A5A;stroke-width:1.4}
+#bfly .s{fill:var(--w2)}
+#bfly .b{fill:var(--body)}
+#bfly .h{fill:var(--face);stroke:#4B3A5A;stroke-width:1.2}
+#bfly .e{fill:#2A1B33}
+#bfly .k{fill:#FB7185;opacity:.75}
+#bfly .m,#bfly .a{fill:none;stroke:#4B3A5A;stroke-width:1.2;stroke-linecap:round}
+#bfly .ab{fill:#4B3A5A}
+
+/* target and result */
+.mini{display:grid;justify-items:center;gap:4px}
+.mini .garden{max-width:300px}
+.gates{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media(max-width:480px){.gates{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.gate{display:grid;justify-items:center;gap:2px;padding:10px 4px;border-radius:18px;border:3px solid var(--line);background:var(--card2);text-align:center;font:700 14px var(--head)}
+.gate .gi{width:30px;height:30px;color:var(--muted)}
+.gate .gs{height:20px}
+.gate .gs svg{width:20px;height:20px}
+.gate.pass{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--card))}
+.gate.pass .gi,.gate.pass .gs{color:var(--ok)}
+.gate.fail{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--card))}
+.gate.fail .gi,.gate.fail .gs{color:var(--bad)}
+.gate.skip{opacity:.5;border-style:dashed}
+.fresh .gate{animation:pop .45s var(--bounce) both;animation-delay:calc(var(--i)*.16s)}
+@keyframes pop{from{opacity:0;transform:scale(.7)}}
+.msg{margin:12px 0 0;padding:10px 14px;border-radius:16px;background:var(--card2);font-weight:600}
+.msg.ok{background:color-mix(in srgb,var(--ok) 14%,var(--card));border:3px solid var(--ok)}
+.msg.bad{background:color-mix(in srgb,var(--bad) 10%,var(--card));border:3px solid var(--bad)}
+.paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.paths figure{margin:0;background:var(--card2);border-radius:18px;padding:8px;display:grid;gap:4px;justify-items:center;align-content:start}
+.paths figcaption{font:700 15px var(--head);display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center}
+.badge{font:800 13px Nunito,sans-serif;padding:1px 8px;border-radius:999px;background:var(--line)}
+.badge.ok{background:var(--ok);color:#fff}
+.meter{width:100%;height:10px;border-radius:6px;background:var(--line);overflow:hidden}
+.meter span{display:block;height:100%;background:var(--bridge);border-radius:6px;transition:width .4s ease-out}
+.empty{color:var(--muted);text-align:center;margin:10px 0}
+.icon{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:middle}
+.claims p{margin:0 0 10px;color:var(--muted);font-size:15px}
+
+/* solver */
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button[aria-pressed=true]{background:var(--pink);border-color:var(--bridge);color:var(--pink-ink)}
+.algo-note{color:var(--muted);margin:10px 0 0;max-width:80ch}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:8px;margin-top:12px}
+.tile{display:grid;gap:1px;justify-items:start;text-align:left;padding:6px 8px;min-height:74px;border-radius:14px;font:600 13px Nunito,sans-serif;box-shadow:0 3px 0 var(--line);border-width:2.5px}
+.tile b{font:800 15px var(--head)}
+.tile .r{font-weight:800}
+.tile .sc{width:100%;height:6px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:2px}
+.tile .sc span{display:block;height:100%;background:var(--violet)}
+.tile.s-structure{border-color:var(--bad)}.tile.s-structure .r{color:var(--bad)}
+.tile.s-normal{border-color:#F97316}.tile.s-normal .r{color:light-dark(#C2410C,#FDBA74)}
+.tile.s-time{border-color:var(--gold)}.tile.s-time .r{color:var(--warn)}
+.tile.s-displayed{border-color:var(--info)}.tile.s-displayed .r{color:var(--info)}
+.tile.s-ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,var(--card))}.tile.s-ok .r{color:var(--ok)}
+.tile.skip{opacity:.45;border-style:dashed;box-shadow:none}
+.tile.cur{outline:3px solid var(--violet);outline-offset:2px}
+.tile.mine{background:color-mix(in srgb,var(--pink) 22%,var(--card))}
+.funnel{display:grid;gap:10px}
+.fr{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 3em;gap:8px;align-items:center;font-weight:700;font-size:15px}
+.fr .bar{height:18px;border-radius:9px;background:var(--card2);overflow:hidden;border:2px solid var(--line)}
+.fr .bar span{display:block;height:100%;border-radius:7px;transition:width .3s ease-out}
+.fr b{font:800 18px var(--head);text-align:right}
+.status{margin-top:14px;padding:12px 14px;border-radius:16px;background:var(--card2);font-weight:600}
+.status h3{font-size:20px;margin-bottom:4px}
+.solver-cols{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px;align-items:start;margin-top:18px}
+@media(max-width:920px){.solver-cols{grid-template-columns:minmax(0,1fr)}}
+
+/* lesson band */
+.learn{margin-top:clamp(28px,4vw,52px);padding-block:clamp(24px,4vw,48px);background:color-mix(in srgb,var(--grass) 70%,var(--card));border-top:3px solid var(--grass2)}
+.learn h2{font-size:clamp(28px,3.4vw,38px);margin-bottom:16px}
+.howto{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px}
+.howto .card{display:grid;gap:6px;align-content:start}
+.howto h3{font-size:20px;display:flex;gap:10px;align-items:center}
+.howto h3 i{font-style:normal;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--pink);color:var(--pink-ink);flex:none}
+.howto p{margin:0;color:var(--muted)}
+.sources{margin-top:20px;color:var(--muted);font-size:14px;max-width:90ch}
+.sources code{font-size:13px}
+
+/* modal and tutorial */
+.modal{position:fixed;inset:0;display:grid;place-items:center;padding:16px;background:rgba(28,20,48,.5);z-index:40}
+.modal[hidden]{display:none}
+.modal .card{max-width:440px;text-align:center;display:grid;gap:10px;justify-items:center;animation:pop .4s var(--bounce)}
+.modal .bigstars{display:flex;gap:6px}.modal .bigstars svg{width:46px;height:46px}
+.modal .card .bi{width:110px;height:94px}
+#tut{position:fixed;inset:0;z-index:50;pointer-events:none}
+#tut[hidden]{display:none}
+#tutDim{position:fixed;inset:0;background:rgba(28,20,48,.5)}
+#tutSpot{position:fixed;border-radius:22px;box-shadow:0 0 0 200vmax rgba(28,20,48,.5);outline:4px solid var(--gold);transition:all .3s ease-out}
+#tutBox{position:fixed;width:min(360px,calc(100vw - 32px));pointer-events:auto;display:grid;gap:8px;transition:top .3s ease-out,left .3s ease-out}
+#tutBox .who{display:flex;gap:10px;align-items:center}
+#tutBox .who svg{width:56px;height:48px;flex:none}
+#tutBox p{margin:0;font-weight:600}
+#tutBox .row{justify-content:space-between}
+.tdots{display:flex;gap:5px}.tdots i{width:9px;height:9px;border-radius:50%;background:var(--line)}.tdots i.on{background:var(--bridge)}
+.nudge{color:var(--bad);font-weight:800}
+@media(max-width:700px){.levels{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;margin:12px 0 10px}.lvl{flex:none;width:66px}.top .bi{width:54px;height:48px}.steps{flex-wrap:nowrap}.step:not(.now) span{display:none}.step:not(.now){padding:4px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="bfly" viewBox="-28 -26 56 50">
+      <path class="a" d="M-2 -14 Q-5 -21 -9 -23M2 -14 Q5 -21 9 -23"/>
+      <circle class="ab" cx="-9" cy="-23" r="1.8"/><circle class="ab" cx="9" cy="-23" r="1.8"/>
+      <path class="w" d="M-2 -3 C-9 -22 -28 -24 -26 -8 C-25 2 -12 4 -2 1Z"/>
+      <path class="w" d="M2 -3 C9 -22 28 -24 26 -8 C25 2 12 4 2 1Z"/>
+      <path class="w" d="M-2 3 C-12 4 -23 12 -17 20 C-11 25 -3 15 -2 7Z"/>
+      <path class="w" d="M2 3 C12 4 23 12 17 20 C11 25 3 15 2 7Z"/>
+      <circle class="s" cx="-16" cy="-10" r="4.2"/><circle class="s" cx="16" cy="-10" r="4.2"/>
+      <circle class="s" cx="-12" cy="14" r="3"/><circle class="s" cx="12" cy="14" r="3"/>
+      <ellipse class="b" cx="0" cy="6" rx="3.4" ry="11"/>
+      <circle class="h" cx="0" cy="-9" r="6.8"/>
+      <circle class="e" cx="-2.5" cy="-9.6" r="1.35"/><circle class="e" cx="2.5" cy="-9.6" r="1.35"/>
+      <ellipse class="k" cx="-4.4" cy="-6.8" rx="1.7" ry="1.1"/><ellipse class="k" cx="4.4" cy="-6.8" rx="1.7" ry="1.1"/>
+      <path class="m" d="M-1.6 -6.8 Q0 -5.3 1.6 -6.8"/>
+    </symbol>
+    <marker id="arrB" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--bridge)"/></marker>
+  </defs>
+</svg>
+
+<header class="band">
+  <div class="wrap">
+    <div class="top">
+      <svg class="bi" viewBox="-28 -26 56 50" aria-hidden="true"><use href="#bfly" x="-28" y="-26" width="56" height="50" style="--w1:#F9A8D4;--w2:#FFFFFF"/></svg>
+      <div class="brand">
+        <h1>Vườn Bướm Lai</h1>
+        <p>Bắc một cầu lai để hai cây gia phả cùng đúng</p>
+      </div>
+      <div class="hdr-r">
+        <div class="starbox" aria-label="Tổng số sao"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z" style="fill:var(--gold)"/></svg><span id="starTotal">0</span></div>
+        <button data-act="tut" id="tutBtn">Hướng dẫn</button>
+        <div class="tabs" role="tablist" aria-label="Chế độ">
+          <button class="tab" role="tab" data-act="tab:play" aria-selected="true">Chơi</button>
+          <button class="tab" role="tab" data-act="tab:solver" aria-selected="false">Máy giải</button>
+        </div>
+      </div>
+    </div>
+    <nav class="levels" id="levels" aria-label="Các màn"></nav>
+  </div>
+</header>
+
+<main class="band"><div class="wrap" id="view"></div></main>
+
+<section class="learn band" aria-labelledby="lt">
+  <div class="wrap">
+    <h2 id="lt">Chơi xong, bạn đã học được gì?</h2>
+    <div class="howto">
+      <div class="card"><h3><i>1</i>Cầu lai = cạnh lai</h3><p>Thuật toán vét cạn chèn đỉnh u vào một cành, đỉnh lai v vào một cành khác, rồi nối u → v. Mỗi cách chọn hai cành là một ứng viên.</p></div>
+      <div class="card"><h3><i>2</i>Hai con đường</h3><p>Bỏ cầu thì lại được T1. Đi qua cầu thì nhánh dưới v dời sang cạnh u. Đó là hai cây được mạng biểu diễn (displayed trees).</p></div>
+      <div class="card"><h3><i>3</i>Normal</h3><p>Mỗi đỉnh trong phải có ít nhất một con không phải đỉnh lai (tree-child), và không có cạnh tắt: cầu không được nối hai điểm vốn đã có đường đi.</p></div>
+      <div class="card"><h3><i>4</i>Thời gian</h3><p>Hai bố mẹ của đỉnh lai phải sống cùng lúc: bướm không thể lai với tổ tiên của chính mình. Với đúng một nút lai, trường hợp đó luôn tạo ra cạnh tắt, nên cổng normal chặn trước; trong bảng benchmark, số ứng viên qua normal luôn bằng số qua thời gian.</p></div>
+      <div class="card"><h3><i>5</i>Vét cạn và dẫn đường</h3><p>Vét cạn thử hết mọi ứng viên nên kết luận chắc chắn. Dẫn đường chấm điểm độ giống cụm loài rồi chỉ xét top k: nhanh hơn nhưng có thể bỏ sót (incomplete).</p></div>
+    </div>
+    <p class="sources">Dữ liệu màn chơi lấy từ project MAT3390: ví dụ mô phỏng <code>data/simulated/one_reticulation_3taxa</code>, cây kiểm thử <code>tests/fixtures</code> và ba case của <code>results/tables/search_benchmark.csv</code>; vài màn dựng tay. Thuật toán chạy trong trang là bản JavaScript của <code>exhaustive.py</code> và <code>guided.py</code>, cho số liệu giống bản Python. A–E là nhãn loài giả định; hình bướm chỉ để minh họa, không phải kết quả phân tích dữ liệu Heliconius. “Không có nghiệm” chỉ đúng trong lớp mạng normal, nhất quán thời gian, h ≤ 1.</p>
+  </div>
+</section>
+
+<div class="modal" id="win" hidden role="dialog" aria-modal="true" aria-labelledby="winTitle">
+  <div class="card">
+    <svg class="bi" viewBox="-28 -26 56 50" aria-hidden="true"><g class="bf"><g class="flap" style="animation:flap .45s ease-in-out infinite alternate"><use href="#bfly" x="-28" y="-26" width="56" height="50" style="--w1:#F9A8D4;--w2:#FFFFFF"/></g></g></svg>
+    <h2 id="winTitle">Giỏi quá!</h2>
+    <div class="bigstars" id="winStars"></div>
+    <p id="winText"></p>
+    <div class="row" style="justify-content:center">
+      <button data-act="seeSolver">Xem máy giải</button>
+      <button class="main" data-act="next" id="winNext">Màn tiếp</button>
+    </div>
+  </div>
+</div>
+
+<div id="tut" hidden>
+  <div id="tutDim"></div>
+  <div id="tutSpot"></div>
+  <div id="tutBox" class="card" role="dialog" aria-labelledby="tutText">
+    <div class="who"><svg viewBox="-28 -26 56 50" aria-hidden="true"><use href="#bfly" x="-28" y="-26" width="56" height="50" style="--w1:#F9A8D4;--w2:#FFFFFF"/></svg><p id="tutText"></p></div>
+    <p id="tutNudge" class="nudge" hidden></p>
+    <div class="row">
+      <div class="tdots" id="tutDots"></div>
+      <div class="row">
+        <button class="ghost" data-act="tutSkip">Bỏ qua</button>
+        <button data-act="tutBack" id="tutBack">Lùi</button>
+        <button class="main" data-act="tutNext" id="tutNext">Tiếp</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
