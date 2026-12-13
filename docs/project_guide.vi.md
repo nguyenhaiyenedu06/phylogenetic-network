@@ -404,8 +404,8 @@ trúc; chưa có chứng minh hình thức đầy đủ cho mọi đầu vào.
    để lấy chứng cứ cạnh cho từng mạng kết quả.
 7. Nếu không còn nghiệm, trả `no_solution` sau khi xét hết các ứng viên
    bộ sinh hiện tại. Diễn giải thành không tồn tại trong toàn bộ mô hình
-   vẫn cần chứng minh bộ sinh đầy đủ. Chưa có timeout hay trạng thái
-   `incomplete` trong API; ngoại lệ không được biến thành `no_solution`.
+   vẫn cần chứng minh bộ sinh đầy đủ. Ngoại lệ không được biến thành
+   `no_solution`. Guided Search có thể trả `incomplete` khi đã cắt nhánh.
 
 ### 7.2. Bộ sinh hiện tại và xử lý gốc
 
@@ -440,7 +440,7 @@ không được ảnh hưởng. So sánh NetworkX mặc định không tự áp 
 Không dùng riêng tên đỉnh hoặc tập displayed trees để loại trùng trong
 lớp mạng tổng quát, nơi các mạng khác nhau có thể biểu diễn cùng tập cây.
 
-`SearchResult` hiện chứa `status` (`found_h0`, `found_h1`, `no_solution`),
+`SearchResult` hiện chứa `status` (`found_h0`, `found_h1`, `no_solution`, `incomplete`),
 `optimal_h`, `solutions`, `canonical_tree` khi h=0 và `stats`.
 `SearchStats` lưu phương pháp, lớp mạng, số ứng viên, số qua cấu trúc,
 normality, thời gian, số khớp displayed trees, số nghiệm không đẳng cấu,
@@ -497,15 +497,20 @@ hưởng của việc bật theo dõi lên thời gian chạy.
 
 ## 8. Tái dựng theo cấu trúc chung
 
-**Dự kiến, chưa triển khai.** Ý tưởng là tận dụng phần giống nhau giữa hai
-cây để tránh thử mọi cặp vị trí như phương pháp cơ sở.
+**Đã có phiên bản heuristic.** Guided Search loại cluster tầm thường,
+tính riêng mức bảo toàn cluster cho hai cây đầu vào và giữ top-k candidate
+bằng heap. Đây vẫn không phải Beam Search qua nhiều vòng mở rộng trạng thái.
+Trong [guided.py](../src/phylo_network/guided.py):
 
-1. Liệt kê các cây con treo chung, kể cả cây con chỉ có một lá.
-2. Với mỗi cây con ứng viên, tạm cắt khỏi cả hai cây và rút gọn phần còn lại.
-3. So sánh hai cây nền. Nếu giống nhau, phân tích vị trí gắn của cây con
-   trong từng cây để dựng mạng ứng viên.
-4. Dùng lại bộ kiểm tra toàn mô hình và trích cây hiện có.
-5. Loại trùng và đối chiếu tập nghiệm với vét cạn trên cùng dữ liệu.
+1. Sinh toàn bộ candidate từ bộ sinh dùng chung.
+2. Tính điểm cấu trúc cho từng candidate.
+3. Giữ tối đa `beam_width` candidate trong top-k heap.
+4. Chạy validator và kiểm tra displayed trees trên candidate được giữ.
+5. Loại nghiệm đẳng cấu.
+
+Heuristic không được xem là mở rộng candidate giảm chi phí sinh: implementation
+vẫn phải sinh và chấm toàn bộ candidate. Nó giảm chi phí validation expensive
+và số candidate được kiểm tra đầy đủ.
 
 Không mặc định một quy tắc chọn cây con là đầy đủ. Mỗi bước cắt tỉa phải
 có lập luận không bỏ nghiệm. Khi chưa chứng minh được, ghi phương pháp
@@ -720,7 +725,7 @@ cây kết quả. Hiện chưa có notebook demo và bộ slide hoàn chỉnh.
 | Cặp Newick Heliconius đã xác minh | Cần thực hiện |
 | Tìm kiếm vét cạn cơ sở và loại nghiệm đẳng cấu | Đã có, đã kiểm thử hồi quy |
 | Lập luận đầy đủ của bộ sinh | Cần hoàn thiện riêng |
-| Tìm kiếm theo cấu trúc | Chưa triển khai |
+| Tìm kiếm theo cấu trúc | Đã có heuristic guided search, có thể trả incomplete |
 | Bộ sinh ngẫu nhiên nhiều kích thước | Chưa triển khai |
 | Benchmark, biểu đồ, notebook và slide | Chưa triển khai |
 

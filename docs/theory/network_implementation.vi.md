@@ -139,12 +139,13 @@ mạng biểu diễn hai cây. Tìm kiếm cần hai tệp và không dùng đ�
 với `--network`. API từ chối tên lớp khác `normal` và `general`.
 
 `exhaustive_search(first, second, class_mode='normal')` trả `SearchResult`
-gồm trạng thái `found_h0`, `found_h1`, `no_solution`, h tối ưu, các mạng
+gồm trạng thái `found_h0`, `found_h1`, `no_solution`, `incomplete`, h tối ưu, các mạng
 nghiệm, cây chuẩn khi h=0 và `SearchStats`. Bộ sinh có cạnh tạm phía trên
 cây thứ nhất; bỏ gốc giả trước kiểm tra cấu trúc. Đẳng cấu có hướng bảo
 toàn gốc và nhãn lá. Cặp hồi quy `(A,(B,C));`, `((A,B),C);` hiện cho cùng
 ba lớp nghiệm general ở cả hai thứ tự. Đây chưa phải chứng minh đầy đủ
-cho mọi đầu vào. Chưa có timeout và trạng thái `incomplete`.
+cho mọi đầu vào. `incomplete` cũng có thể kèm nghiệm đã tìm được; nó
+không được diễn giải là không có nghiệm. Chưa có timeout.
 
 `runtime_sec` đo sau kiểm tra đầu vào, gồm sinh, lọc và loại trùng, không
 gồm đọc tệp hoặc in CLI. Hàm chỉ bật/tắt phiên `tracemalloc` của chính

@@ -140,13 +140,15 @@ mutually exclusive with `--network`. The Python API rejects any class name
 other than `normal` or `general`.
 
 `exhaustive_search(first, second, class_mode='normal')` returns `SearchResult`
-with status `found_h0`, `found_h1` or `no_solution`, optimal h, network
+with status `found_h0`, `found_h1`, `no_solution` or `incomplete`, optimal h, network
 solutions, a canonical tree for h=0 and `SearchStats`. The generator includes
 an artificial stem above the first tree; its dummy root is suppressed before
 structural validation. Directed isomorphism preserves root and leaf labels.
 The regression pair `(A,(B,C));`, `((A,B),C);` gives the same three general
 solution classes in both input orders. This is not a proof of completeness
-for arbitrary inputs. Timeouts and an `incomplete` status are not implemented.
+for arbitrary inputs. An `incomplete` Guided Search result may include
+solutions already found but does not mean that no solution exists.
+Timeouts are not implemented.
 
 `runtime_sec` measures search after input validation, including generation,
 filtering and deduplication, without file loading or CLI output. Search starts

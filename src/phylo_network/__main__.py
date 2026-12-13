@@ -4,6 +4,7 @@ import argparse
 
 from .displayed import displayed_trees
 from .exhaustive import exhaustive_search
+from .guided import guided_search
 from .io import canonical_topology, load_network, load_tree_pair, same_topology, validate_tree
 from .validators import validate_network
 
@@ -15,12 +16,16 @@ def main() -> None:
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument("--network", help="Network JSON to validate and extract displayed trees from")
     modes.add_argument(
-        "--search", choices=["exhaustive"],
+        "--search", choices=["exhaustive", "guided"],
         help="Reconstruct optimal network (h <= 1) using the specified algorithm",
     )
     parser.add_argument(
         "--class-mode", choices=["normal", "general"], default="normal",
         help="Network class constraint when using --search (default: normal)",
+    )
+    parser.add_argument(
+        "--beam-width", type=int, default=128,
+        help="Maximum candidate branch count for --search guided (default: 128)",
     )
     args = parser.parse_args()
     if bool(args.first) != bool(args.second):
@@ -52,15 +57,26 @@ def main() -> None:
             print("The supplied network displays both input trees.")
         return
     first, second = trees
-    if args.search == "exhaustive":
-        res = exhaustive_search(first, second, class_mode=args.class_mode)
+    if args.search:
+        if args.search == "exhaustive":
+            res = exhaustive_search(first, second, class_mode=args.class_mode)
+        else:
+            res = guided_search(
+                first,
+                second,
+                class_mode=args.class_mode,
+                beam_width=args.beam_width,
+            )
         print(f"Status: {res.status} | Optimal h: {res.optimal_h} | Unique solutions: {res.stats.unique_solutions}")
         print(
             f"Stats ({res.stats.class_mode}): generated={res.stats.candidates_generated}, "
+            f"examined={res.stats.candidates_examined}, pruned={res.stats.branches_pruned}, "
+            f"common_subtrees={res.stats.common_subtrees_found}, "
             f"valid_struct={res.stats.passed_structure}, valid_normal={res.stats.passed_normality}, "
             f"valid_time={res.stats.passed_time}, matched={res.stats.matched_displayed}, "
             f"time={res.stats.runtime_sec:.4f}s"
         )
+        print(f"Complete: {res.complete}")
         for idx, sol in enumerate(res.solutions, start=1):
             print(f"--- Solution #{idx} ---")
             print(f"  Root: {sol.graph['root']}")

@@ -235,8 +235,11 @@ với h <= 1 và CLI kiểm tra một mạng được cung cấp với cặp câ
 `tests/test_demo_data.py` kiểm tra độc lập ví dụ cố định;
 `tests/test_networks.py` kiểm tra các module dùng chung trên đồ thị hợp lệ
 và không hợp lệ. Đã có vét cạn cơ sở và loại nghiệm đẳng cấu có hướng,
-kèm hồi quy cho gốc giả và phép đo bộ nhớ. API hiện trả `found_h0`,
-`found_h1` hoặc `no_solution`; chưa có timeout hay kết quả `incomplete`.
+kèm hồi quy cho gốc giả và phép đo bộ nhớ. API trả `found_h0`,
+`found_h1`, `no_solution` hoặc `incomplete`. Guided Search dùng top-k
+candidate pruning và không được xem là tìm kiếm đầy đủ. `incomplete`
+có thể kèm nghiệm đã tìm được; quá trình vẫn chưa duyệt đủ không gian
+candidate sau cắt nhánh.
 Chứng minh đầy đủ vẫn là yêu cầu riêng, không được thay bằng kiểm thử.
 Chưa triển khai tìm kiếm theo cấu trúc.
 Xem [hướng dẫn triển khai](network_implementation.vi.md) để biết cách dùng

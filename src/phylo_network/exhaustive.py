@@ -22,6 +22,12 @@ class SearchStats:
     method: str = "exhaustive"
     class_mode: str = "normal"
     candidates_generated: int = 0
+    candidates_scored: int = 0
+    candidates_examined: int = 0
+    branches_pruned: int = 0
+    common_subtrees_found: int = 0
+    states_generated: int = 0
+    states_expanded: int = 0
     passed_structure: int = 0
     passed_normality: int = 0
     passed_time: int = 0
@@ -30,17 +36,22 @@ class SearchStats:
     runtime_sec: float = 0.0
     peak_memory_bytes: int | None = None
     filtered_reasons: dict[str, int] = field(default_factory=dict)
+    generation_sec: float = 0.0
+    scoring_sec: float = 0.0
+    validation_sec: float = 0.0
+    displayed_check_sec: float = 0.0
 
 
 @dataclass
 class SearchResult:
     """Result container matching docs/theory/model_specification.md Section 7."""
 
-    status: Literal["found_h0", "found_h1", "no_solution"]
+    status: Literal["found_h0", "found_h1", "no_solution", "incomplete"]
     optimal_h: int | None
     solutions: list[nx.DiGraph]
     canonical_tree: str | None = None
     stats: SearchStats = field(default_factory=SearchStats)
+    complete: bool = True
 
 
 def _biopython_to_digraph(tree: Tree) -> nx.DiGraph:
@@ -113,21 +124,23 @@ def _build_candidate_from_edge_pair(
 
 
 def _generate_one_reticulation_candidates(base_tree: nx.DiGraph) -> list[nx.DiGraph]:
+    return list(_iter_one_reticulation_candidates(base_tree))
+
+
+def _iter_one_reticulation_candidates(base_tree: nx.DiGraph):
     """Enumerate all candidate 1-reticulation graphs obtained by augmenting base_tree.
 
     Includes an optional dummy edge above the original root so cases where the
     network root becomes unary and gets suppressed in T1 are also covered.
     """
-    candidates: list[nx.DiGraph] = []
-
     # Mode A: augment existing edges of T1 directly
     edges_direct = list(base_tree.edges())
     for e1, e2 in product(edges_direct, repeat=2):
         if e1 != e2:
-            candidates.append(_build_candidate_from_edge_pair(base_tree, e1, e2))
+            yield _build_candidate_from_edge_pair(base_tree, e1, e2)
         else:
-            candidates.append(_build_candidate_from_edge_pair(base_tree, e1, e2, "u_above_v"))
-            candidates.append(_build_candidate_from_edge_pair(base_tree, e1, e2, "v_above_u"))
+            yield _build_candidate_from_edge_pair(base_tree, e1, e2, "u_above_v")
+            yield _build_candidate_from_edge_pair(base_tree, e1, e2, "v_above_u")
 
     # Mode B: attach a top edge above T1's root (covers root-suppression cases)
     lifted = base_tree.copy()
@@ -149,9 +162,7 @@ def _generate_one_reticulation_candidates(base_tree: nx.DiGraph) -> list[nx.DiGr
             new_root = next(candidate.successors(top_root))
             candidate.remove_node(top_root)
             candidate.graph["root"] = new_root
-            candidates.append(candidate)
-
-    return candidates
+            yield candidate
 
 
 def exhaustive_search(

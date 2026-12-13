@@ -61,8 +61,9 @@ slides/             Slide thuyết trình
 Giữ nguyên dữ liệu trong `data/raw/`; lưu dữ liệu đã xử lý ở `data/processed/`. Mỗi bộ dữ liệu cần ghi nguồn và cách xử lý. Kết quả thực nghiệm cần kèm seed, cấu hình và phiên bản mã nguồn. Notebook gọi module trong `src/` để tránh sao chép thuật toán.
 
 Hiện dự án có bộ đọc Newick, so sánh topology, kiểm tra mạng và trích displayed trees.
-Đã có tìm kiếm vét cạn cơ sở cho tối đa một nút lai; tìm kiếm theo cấu trúc
-và benchmark chưa được triển khai.
+Đã có tìm kiếm vét cạn cơ sở và tìm kiếm theo cấu trúc heuristic cho tối đa một
+nút lai. Guided search có thể không duyệt đủ ứng viên và trả trạng thái
+`incomplete`; benchmark tổng thể chưa được triển khai.
 
 ## Cài đặt và chạy thử (PowerShell)
 
@@ -149,6 +150,16 @@ Tái dựng từ hai cây, mặc định yêu cầu normal và nhất quán th�
 $caseDir = 'data/simulated/one_reticulation_3taxa'
 .\.venv\Scripts\python.exe -m phylo_network "$caseDir/tree_1.nwk" "$caseDir/tree_2.nwk" --search exhaustive
 ```
+
+Chạy Guided Search heuristic với giới hạn candidate:
+
+```powershell
+.\.venv\Scripts\python.exe -m phylo_network "$caseDir/tree_1.nwk" "$caseDir/tree_2.nwk" --search guided
+.\.venv\Scripts\python.exe -m phylo_network "$caseDir/tree_1.nwk" "$caseDir/tree_2.nwk" --search guided --beam-width 1
+```
+
+Guided Search có thể cắt nhánh và trả `incomplete`, kể cả khi đã tìm được
+nghiệm. Không diễn giải `incomplete` là `no_solution` hay chứng minh tính tối ưu.
 
 Thêm `--class-mode general` để xét lớp mạng nhị phân tổng quát, không áp
 dụng normality hoặc nhất quán thời gian. Không dùng `--search` đồng thời

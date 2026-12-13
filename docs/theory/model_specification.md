@@ -236,7 +236,9 @@ h <= 1, and a CLI for checking a supplied network against an input tree pair.
 `tests/test_networks.py` checks the reusable modules on valid and invalid graphs.
 An initial exhaustive search and directed-isomorphism deduplication are now
 implemented, with root-suppression and profiling regressions. The Python API
-currently returns found_h0, found_h1 or no_solution; automatic timeouts and an
-incomplete result are not implemented. A general completeness proof remains
-separate from the regression tests. Guided search is not implemented. See the
+returns found_h0, found_h1, no_solution or incomplete. Guided search uses
+top-k candidate pruning and is not a complete search. Automatic timeouts are
+not implemented. A general completeness proof remains separate from the
+regression tests. An incomplete result may include solutions already found.
+See the
 [implementation guide](network_implementation.md) for usage and limitations.
