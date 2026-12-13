@@ -15,3 +15,6 @@ data/raw/heliconius/*.part
 *.out
 *.toc
 *.synctex.gz
+
+# Vercel CLI link
+.vercel
