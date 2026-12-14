@@ -101,3 +101,30 @@ test('with one reticulation, every time-inconsistent candidate already fails nor
     }
   }
 });
+
+test('guided ranking: where the first solution sits decides the smallest beam that finds it', () => {
+  const firstSolution = (a, b) => {
+    const t1 = tree(a), t2 = tree(b);
+    const run = PN.guidedSearch(t1, t2, 1e9);
+    return run.order.findIndex((c) => c.res.stage === 'ok') + 1;
+  };
+  assert.strictEqual(firstSolution('((A,C),B);', '(A,(B,C));'), 3);
+  assert.strictEqual(firstSolution('(((A,C),B),D);', '((A,B),(C,D));'), 1);
+  const demo = (beam) => PN.guidedSearch(tree('((A,C),B);'), tree('(A,(B,C));'), beam);
+  assert.strictEqual(demo(2).stats.unique, 0);
+  assert.strictEqual(demo(3).stats.unique, 1);
+  assert.strictEqual(demo(3).status, 'incomplete');
+  assert.ok(PN.compareScores([2, 2000, 1000, 1000], [1, 2000, 1000, 1000]) > 0);
+  assert.strictEqual(PN.compareScores([1, 1333, 1000, 333], [1, 1333, 1000, 333]), 0);
+});
+
+test('a passing candidate keeps its time assignment: v and both parents share one time', () => {
+  const t1 = tree('((A,C),B);'), t2 = tree('(A,(B,C));');
+  const { list } = PN.enumerateCandidates(t1);
+  const ok = list.map((c) => ({ c, r: PN.checkCandidate(c.net, PN.canon(t1), PN.canon(t2)) })).filter((x) => x.r.stage === 'ok');
+  assert.strictEqual(ok.length, 1);
+  const { c, r } = ok[0];
+  const parents = PN.adj(c.net).pa.v;
+  assert.strictEqual(parents.length, 2);
+  for (const p of parents) assert.strictEqual(r.time.time[p], r.time.time.v);
+});

@@ -1,31 +1,45 @@
 # Vườn Bướm Lai
 
-A browser game that illustrates the project's reconstruction problem and its two
-search methods. There is no build step; the only external resource is Google Fonts.
+A browser game that illustrates the project's main method, the
+structure-guided search of `src/phylo_network/guided.py`, with exhaustive
+search (`exhaustive.py`) as the baseline it is compared against. There is no
+build step; the only external resource is Google Fonts.
 
 ## How it plays
 
 The player sees tree T1 as a garden tree, with a butterfly on each leaf, and
-tree T2 as the target. They tap two branches to build one hybridization
-"bridge": the first tap places the reticulation `v`, the second places its
-second parent `u`, and the game adds the edge `u -> v`. This is the same
-candidate that `_build_candidate_from_edge_pair` builds in `exhaustive.py`,
-and the trunk below the root is the stem edge of its "Mode B".
+tree T2 as the target. A bridge is one hybridization: the first tap picks the
+hybrid (the branch that receives genes, point `v`), the second tap picks the
+donor lineage (point `u`), and the game adds the edge `u -> v`. This is the
+candidate `_build_candidate_from_edge_pair` builds; the trunk below the root
+is the stem edge of its "Mode B".
 
-Each bridge goes through four gates, in the order `exhaustive_search` applies
-its filters: structure, normality (tree-child and no shortcut), time
-consistency, and display of both trees. Two small trees show the displayed
-trees: without the bridge (always T1) and across the bridge. A meter gives the
-cluster similarity to T2, the measure `guided.py` scores candidates with.
+Play follows the two phases of `guided_search`:
+
+1. **Score.** Every bridge is scored at once, for free, the way
+   `_candidate_guidance_score` does it: how many of T1 and T2 appear among the
+   two displayed trees ("without the bridge" and "across the bridge"), then the
+   cluster (Jaccard) similarity to T1 and to T2. The card shows both trees with
+   their clusters, the score and the bridge's rank among all candidates. The
+   player's own bridges are kept in a list sorted by score, like the heap.
+2. **Check.** Sending a bridge through the four gates costs one ticket, as
+   the search only validates its top `beam_width` candidates. The gates run in
+   the order of the code (structure, normality, time consistency, display of
+   both trees) and each one states its question, why this bridge passed or
+   failed, and, on request, the rule it applies. Stars depend on tickets used.
 
 Two buttons cover the other outcomes: "Hai cây giống nhau" (`found_h0`) and
 "Một cầu là không đủ" (`no_solution`). A first-visit tutorial, led by the
 mascot Bi, walks through level 1 and can be replayed with "Hướng dẫn".
 
-The "Máy giải" tab replays exhaustive search or guided search (beam 1, 4, 8
-or 128) on the current level, candidate by candidate, with a filter funnel
-and the final status (`found_h1`, `no_solution` or `incomplete`). Tapping a
-candidate loads it onto the tree.
+The "Máy dẫn đường" tab replays guided search on the current level: generate,
+score and rank all candidates, cut at beam `k` (1, 3, 8, 128 or any value), and
+validate the kept ones step by step, with a filter funnel and the final status
+(`found_h1`, `no_solution` or `incomplete`, including when the solution was
+ranked below the beam). A "So với vét cạn" panel races guided search against
+exhaustive search one check at a time and tabulates, for exhaustive search and
+several beams, how many candidates are checked, when the first solution is
+met and what can be concluded. Tapping a candidate loads it onto the tree.
 
 ## Levels
 
@@ -62,8 +76,8 @@ that passed normality. In the benchmark, `passed_normality` equals
 ## Files
 
 - `index.html`: markup, styles and the butterfly sprite.
-- `app.js`: levels, drawing, gates, solver replay and tutorial.
-- `logic.js`: Newick parsing, network checks, displayed trees and both searches.
+- `app.js`: levels, drawing, scoring and gate explanations, guided-search replay, comparison with exhaustive search, tutorial.
+- `logic.js`: Newick parsing, network checks, displayed trees, both searches and the guidance score.
 - `logic.test.js`: tests against the project fixtures and benchmark table.
 
 ## Run

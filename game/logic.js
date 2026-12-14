@@ -386,16 +386,17 @@
   function checkCandidate(net, c1, c2, mode) {
     const probs = checkStructure(net, 1);
     if (probs.length) return { stage: 'structure', probs };
+    let time = null;
     if (mode !== 'general') {
       const treeChild = treeChildViolations(net), sc = shortcuts(net);
       if (treeChild.length || sc.length) return { stage: 'normal', treeChild, shortcuts: sc, displayed: displayedTrees(net) };
-      const time = timeCheck(net);
+      time = timeCheck(net);
       if (!time.ok) return { stage: 'time', time, displayed: displayedTrees(net) };
     }
     const displayed = displayedTrees(net);
     const shown = new Set(displayed.map((d) => d.canon));
-    if (!shown.has(c1) || !shown.has(c2)) return { stage: 'displayed', displayed };
-    return { stage: 'ok', displayed };
+    if (!shown.has(c1) || !shown.has(c2)) return { stage: 'displayed', displayed, time };
+    return { stage: 'ok', displayed, time };
   }
 
   // Canonical form up to isomorphism preserving root and leaf labels (one reticulation).
@@ -480,10 +481,13 @@
     return [exact, pyRound((f + s) * 1000), pyRound(f * 1000), pyRound(s * 1000)];
   }
 
-  const cmpScore = (a, b) => {
-    for (let i = 0; i < 4; i++) if (a.score[i] !== b.score[i]) return a.score[i] - b.score[i];
-    return a.k - b.k;
-  };
+  // Compare two score tuples the way Python compares tuples.
+  function compareScores(a, b) {
+    for (let i = 0; i < 4; i++) if (a[i] !== b[i]) return a[i] - b[i];
+    return 0;
+  }
+  // Heap order of guided_search: score first, then the serial (later candidates win ties).
+  const cmpScore = (a, b) => compareScores(a.score, b.score) || a.k - b.k;
 
   // guided_search: score every candidate, keep the beam_width best, validate only those.
   function guidedSearch(t1, t2, beam, mode) {
@@ -576,6 +580,6 @@
     checkStructure, treeChildViolations, shortcuts, timeCheck, displayedTrees,
     splitAt, attach, evaluate, solve, randomTree, randomPuzzle, longestDepth, layout,
     STEM, pyEdges, buildCandidate, enumerateCandidates, checkCandidate, canonNet,
-    exhaustiveSearch, guidedSearch, guidedScore, nontrivialClusters, jaccard, pyRound,
+    exhaustiveSearch, guidedSearch, guidedScore, compareScores, cmpScore, nontrivialClusters, jaccard, pyRound,
   };
 });
