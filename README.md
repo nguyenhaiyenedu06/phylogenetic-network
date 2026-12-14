@@ -142,38 +142,94 @@ Kết quả gồm phép gán thời gian, các topology khác nhau và lựa ch�
 ra từng cây. Xem [hướng dẫn triển khai](docs/theory/network_implementation.vi.md)
 để biết API, cách kiểm thử và giới hạn của bộ kiểm tra mạng.
 
-## Tìm kiếm vét cạn
+## Tìm kiếm vét cạn và Guided Search
 
-Tái dựng từ hai cây, mặc định yêu cầu normal và nhất quán thời gian:
+Chương trình hỗ trợ hai chiến lược tìm kiếm để tái dựng mạng phát sinh chủng loại (phylogenetic network) từ hai cây đầu vào: **Exhaustive Search** và **Guided Search**.
+
+### 1. Exhaustive Search
+
+Exhaustive Search duyệt không gian các mạng ứng viên theo phương pháp vét cạn để tìm mạng thỏa mãn các ràng buộc của bài toán.
+
+Ví dụ, tái dựng mạng từ hai cây trong bộ dữ liệu mô phỏng:
 
 ```powershell
 $caseDir = 'data/simulated/one_reticulation_3taxa'
-.\.venv\Scripts\python.exe -m phylo_network "$caseDir/tree_1.nwk" "$caseDir/tree_2.nwk" --search exhaustive
+
+.\.venv\Scripts\python.exe -m phylo_network `
+    "$caseDir/tree_1.nwk" `
+    "$caseDir/tree_2.nwk" `
+    --search exhaustive
 ```
 
-Chạy Guided Search heuristic với giới hạn candidate:
+Mặc định, chương trình sử dụng `class_mode="normal"`, tức là yêu cầu mạng ứng viên thỏa mãn tính normal và tính nhất quán thời gian.
+
+### 2. Guided Search
+
+Guided Search sử dụng heuristic để định hướng quá trình tìm kiếm, tập trung vào các ứng viên có tiềm năng thay vì duyệt toàn bộ không gian nghiệm.
+
+Chạy với cấu hình mặc định:
 
 ```powershell
-.\.venv\Scripts\python.exe -m phylo_network "$caseDir/tree_1.nwk" "$caseDir/tree_2.nwk" --search guided
-.\.venv\Scripts\python.exe -m phylo_network "$caseDir/tree_1.nwk" "$caseDir/tree_2.nwk" --search guided --beam-width 1
+.\.venv\Scripts\python.exe -m phylo_network `
+    "$caseDir/tree_1.nwk" `
+    "$caseDir/tree_2.nwk" `
+    --search guided
 ```
 
-Guided Search có thể cắt nhánh và trả `incomplete`, kể cả khi đã tìm được
-nghiệm. Không diễn giải `incomplete` là `no_solution` hay chứng minh tính tối ưu.
+Có thể giới hạn số lượng ứng viên được giữ lại thông qua tham số `--beam-width`:
 
-Thêm `--class-mode general` để xét lớp mạng nhị phân tổng quát, không áp
-dụng normality hoặc nhất quán thời gian. Không dùng `--search` đồng thời
-với `--network`; tìm kiếm luôn cần đủ hai tệp cây. API Python chỉ chấp
-nhận `class_mode="normal"` hoặc `class_mode="general"`.
+```powershell
+.\.venv\Scripts\python.exe -m phylo_network `
+    "$caseDir/tree_1.nwk" `
+    "$caseDir/tree_2.nwk" `
+    --search guided `
+    --beam-width 1
+```
 
-Trong `SearchStats`, `runtime_sec` đo phần tìm kiếm sau kiểm tra đầu vào.
-Hàm tự bật/tắt `tracemalloc` khi chưa có phiên đo. Nếu bên gọi đã bật
-theo dõi bộ nhớ, hàm giữ nguyên phiên đó và trả `peak_memory_bytes=None`;
-bên gọi cần dùng phép đo của mình, không diễn giải `None` là 0 byte.
+**Lưu ý:** Guided Search có thể cắt bỏ các nhánh tìm kiếm chưa được mở rộng. Vì vậy, kết quả có trạng thái `incomplete` không đồng nghĩa với `no_solution`. Trạng thái này cũng không chứng minh nghiệm tìm được là tối ưu, kể cả khi chương trình đã tìm thấy một nghiệm hợp lệ.
 
-Các kiểm thử hồi quy đối chiếu nghiệm khi đổi thứ tự hai cây, bao gồm mạng
-có vị trí phía trên gốc. Chứng minh đầy đủ phạm vi bộ sinh vẫn là yêu cầu
-riêng trước khi trình bày phương pháp cơ sở như một kết quả lý thuyết đã chứng minh.
+### 3. Chế độ phân lớp mạng
+
+Tham số `--class-mode` cho phép lựa chọn lớp mạng cần xét:
+
+- `normal` (mặc định): Xét các mạng thỏa mãn tính normal và tính nhất quán thời gian.
+- `general`: Xét lớp mạng nhị phân tổng quát, không áp dụng các ràng buộc normality và tính nhất quán thời gian.
+
+Ví dụ:
+
+```powershell
+.\.venv\Scripts\python.exe -m phylo_network `
+    "$caseDir/tree_1.nwk" `
+    "$caseDir/tree_2.nwk" `
+    --search exhaustive `
+    --class-mode general
+```
+
+**Các ràng buộc khi sử dụng:**
+
+- Chế độ tìm kiếm yêu cầu cung cấp đầy đủ hai tệp cây đầu vào.
+- Không sử dụng đồng thời `--search` và `--network`.
+- API Python chỉ chấp nhận hai giá trị `class_mode`: `"normal"` và `"general"`.
+
+### 4. Thống kê quá trình tìm kiếm
+
+Kết quả tìm kiếm có thể đi kèm `SearchStats`, cung cấp thông tin về hiệu năng thực thi, bao gồm:
+
+- `runtime_sec`: Thời gian thực hiện tìm kiếm, tính từ sau bước kiểm tra đầu vào.
+- `peak_memory_bytes`: Bộ nhớ cực đại được ghi nhận trong quá trình tìm kiếm (byte).
+
+Cơ chế đo bộ nhớ sử dụng `tracemalloc`:
+
+- Nếu chưa có phiên theo dõi bộ nhớ, hàm sẽ tự khởi tạo và kết thúc phiên đo.
+- Nếu bên gọi đã bật `tracemalloc`, hàm giữ nguyên trạng thái theo dõi hiện tại và trả về `peak_memory_bytes=None`.
+
+Trong trường hợp thứ hai, `None` có nghĩa là hàm không cung cấp số liệu bộ nhớ cực đại độc lập; không được diễn giải giá trị này là 0 byte. Bên gọi cần tự thực hiện phép đo nếu muốn thu thập thống kê bộ nhớ.
+
+### 5. Kiểm thử và giới hạn hiện tại
+
+Các kiểm thử hồi quy được sử dụng để đối chiếu tính nhất quán của kết quả khi thay đổi thứ tự hai cây đầu vào. Phạm vi kiểm thử bao gồm cả các trường hợp mạng có vị trí lai ghép (reticulation) nằm phía trên gốc.
+
+Tuy nhiên, các kiểm thử này chưa thay thế cho một chứng minh đầy đủ về tính bao quát của không gian mạng được bộ sinh tạo ra. Do đó, tính đầy đủ của phương pháp tìm kiếm vét cạn vẫn là một vấn đề cần được chứng minh riêng trước khi có thể xem đây là một kết quả lý thuyết đã được xác lập.
 
 ## Dữ liệu Heliconius
 
