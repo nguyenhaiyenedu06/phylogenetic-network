@@ -694,8 +694,8 @@ không dùng kết quả công bố của tác giả làm kết quả chạy c�
 
 Khung báo cáo ở [docs/report](report/README.md) chứa các đoạn cần hoàn
 thiện; thay bằng nội dung và kết quả đã thực hiện. Không trình bày kế
-hoạch thực nghiệm như kết quả đo. Thông tin tác giả, mã sinh viên và
-phân công cần được nhóm bổ sung theo thực tế.
+hoạch thực nghiệm như kết quả đo. Nhóm bổ sung họ tên, mã sinh viên và
+minh chứng đóng góp theo phân công ở mục 13.3.
 
 ### 12.2. Demo và slide cần chuẩn bị
 
@@ -745,18 +745,16 @@ Không cần đợi mô phỏng lớn hoàn tất mới bắt đầu phương ph
 nhưng phải có phương pháp cơ sở và ví dụ nhỏ để kiểm tra chéo. Khi tài
 nguyên hạn chế, ưu tiên tính đúng đắn và tái lập trên dữ liệu nhỏ.
 
-### 13.3. Gợi ý phân công bốn thành viên
+### 13.3. Phân công theo đề cương báo cáo
 
-| Thành viên | Trách nhiệm chính | Kiểm tra chéo |
-|---|---|---|
-| 1 | Lý thuyết, đặc tả, validator, chứng minh đúng đắn/đầy đủ | Cùng thành viên 3 đối chiếu lập luận với mã |
-| 2 | Dữ liệu, Newick, mô phỏng, nguồn và chuẩn bị Heliconius | Cùng thành viên 4 xác minh dữ liệu |
-| 3 | Vét cạn, phương pháp theo cấu trúc, loại trùng, độ phức tạp | Đối chiếu kết quả với kiểm thử độc lập |
-| 4 | Trích cây, kiểm thử, benchmark, hình và notebook | Kiểm tra tính tái lập và cặp cây thực tế |
+Số mục trong bảng theo [đề cương báo cáo](report/outline.tex).
 
-Đây là gợi ý theo proposal, không phải ghi nhận khối lượng đã đóng góp.
-Các thành viên cùng viết báo cáo và chuẩn bị thuyết trình; cập nhật trách
-nhiệm khi nhóm chốt người thực hiện.
+| Thành viên | Trách nhiệm chính |
+|---|---|
+| Y | Mục 2 Cơ sở lý thuyết, mục 3 Phát biểu bài toán và quy ước xử lý. Tổng hợp báo cáo. |
+| L | Mục 4 Thiết kế và cài đặt thuật toán, phụ trách phần vét cạn. Chuẩn bị slide. |
+| M | Structured guided search (mục 4.3) và mục 5 Dữ liệu và thiết kế thực nghiệm. |
+| H | Mục 6 Kết quả thực nghiệm. Chuẩn bị demo. |
 
 <a id="phu-luc"></a>
 

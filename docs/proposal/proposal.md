@@ -175,14 +175,16 @@ Kế hoạch tương đối gồm 6 tuần, điều chỉnh theo lịch nộp ch
 | 5 | Chạy thí nghiệm; tổng hợp số liệu và trực quan hóa | Bảng kết quả, biểu đồ, nhật ký |
 | 6 | Hoàn thiện báo cáo, notebook và slide; chạy lại demo | Bộ sản phẩm có thể tái lập |
 
-| Thành viên | Trách nhiệm chính | Tỷ lệ dự kiến |
-|---|---|---:|
-| 1 | Lý thuyết, mô hình, validator, lập luận đúng đắn | 25% |
-| 2 | Nguồn dữ liệu, Newick, mô phỏng và mô tả dữ liệu | 25% |
-| 3 | Hai thuật toán tìm kiếm, loại trùng, độ phức tạp | 25% |
-| 4 | Displayed trees, kiểm thử, đo hiệu suất, trực quan hóa | 25% |
+Số mục trong bảng theo đề cương báo cáo hiện tại.
 
-Các thành viên cùng viết báo cáo, kiểm tra chéo kết quả và chuẩn bị thuyết trình. Thành viên 1 và 3 đối chiếu lập luận với mã; thành viên 2 và 4 kiểm tra độc lập dữ liệu thực nghiệm. Mỗi phần việc cần có ví dụ chạy và tiêu chí hoàn thành trước khi tích hợp.
+| Thành viên | Trách nhiệm chính |
+|---|---|
+| Y | Mục 2 Cơ sở lý thuyết, mục 3 Phát biểu bài toán và quy ước xử lý. Tổng hợp báo cáo. |
+| L | Mục 4 Thiết kế và cài đặt thuật toán, phụ trách phần vét cạn. Chuẩn bị slide. |
+| M | Structured guided search (mục 4.3) và mục 5 Dữ liệu và thiết kế thực nghiệm. |
+| H | Mục 6 Kết quả thực nghiệm. Chuẩn bị demo. |
+
+Nhóm kiểm tra chéo kết quả trước khi tích hợp. Mỗi phần việc có ví dụ chạy và tiêu chí hoàn thành.
 
 ## 9. Sản phẩm, tiêu chí hoàn thành và rủi ro
 

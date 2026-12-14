@@ -22,9 +22,9 @@ pháp hay kết luận ứng dụng Heliconius. API chưa có timeout/`incomplet
 `peak_memory_bytes=None` khi bên gọi đã bật `tracemalloc` không phải 0 byte.
 
 Đây là bản cập nhật tiến độ để tiếp tục phát triển thành báo cáo cuối kỳ.
-Nhóm cần điền thông tin giảng viên, họ tên, MSSV và đóng góp thực tế trên
-bìa/trong phần phân công, đồng thời bổ sung kết quả khi có thuật toán và
-thí nghiệm. Xem thêm [hướng dẫn toàn bộ project](../project_guide.vi.md).
+Phân công Y, L, M và H nằm ở mục 9.1. Nhóm bổ sung thông tin giảng viên,
+họ tên, MSSV, minh chứng đóng góp và kết quả thí nghiệm khi hoàn thành.
+Xem thêm [hướng dẫn toàn bộ project](../project_guide.vi.md).
 
 ## Compile
 

@@ -232,6 +232,7 @@ Việc đã sửa trường hợp này chưa chứng minh bao phủ cho mọi đ
 \texttt{SearchResult} chứa trạng thái, $h$ tối ưu nếu tìm thấy, danh sách mạng nghiệm, mã chuẩn khi $h=0$ và \texttt{SearchStats}. Thống kê gồm số ứng viên, số qua từng bộ lọc, số khớp cây, số nghiệm không đẳng cấu, thời gian, bộ nhớ và lý do bị loại. Trong general, số qua normality/thời gian bằng 0 là do không chạy bộ lọc, không phải mọi ứng viên thất bại. Chứng cứ lựa chọn cạnh có thể lấy lại từ bộ trích trên từng nghiệm.
 
 \subsection{Tìm kiếm dựa trên cấu trúc chung}
+\label{sec:guided}
 \textit{Trạng thái: dự kiến, chưa triển khai.} Phương pháp sẽ xác định cây con treo chung, kể cả cây một lá, cắt và rút gọn phần còn lại của hai cây, rồi so sánh cây nền. Nếu cây nền giống nhau, xét các vị trí gắn để tạo ứng viên và dùng cùng bộ kiểm tra. Mỗi quy tắc cắt tỉa cần lập luận không bỏ nghiệm; nếu chưa chứng minh được thì gọi là heuristic. Tập nghiệm phải được đối chiếu với phương pháp cơ sở trên dữ liệu nhỏ trước khi đánh giá hiệu suất.
 
 \subsection{Bộ kiểm tra và loại trùng nghiệm}
@@ -366,20 +367,20 @@ Project đã có nền tảng đọc/so sánh cây, kiểm tra mạng, trích c�
 Ưu tiên tiếp theo là lập luận đầy đủ cho bộ sinh đã cài đặt, mở rộng dữ liệu kiểm chứng, sinh mô phỏng ngẫu nhiên, phương pháp theo cấu trúc và benchmark. Chuẩn bị cặp Heliconius có thể làm song song và phải xác minh trước khi chạy. Notebook, slide và báo cáo hiệu năng sẽ hoàn thiện sau đó. Mở rộng nhiều nút lai, nhiều cây hoặc độ dài nhánh vẫn nằm ngoài phạm vi hiện tại.
 
 \section{Phân công và khả năng tái lập}
-\subsection{Phân công thực tế}
+\subsection{Phân công theo đề cương báo cáo}
 \begin{center}
 \begin{tabular}{P{2.4cm}P{9.5cm}}
 \toprule
-Thành viên & Phạm vi dự kiến, cần cập nhật theo đóng góp thực tế\\
+Thành viên & Trách nhiệm chính\\
 \midrule
-Thành viên 1 & Lý thuyết, mô hình, validator và lập luận đúng đắn.\\
-Thành viên 2 & Dữ liệu, Newick, mô phỏng và hồ sơ nguồn.\\
-Thành viên 3 & Hai thuật toán, loại trùng và độ phức tạp.\\
-Thành viên 4 & Displayed trees, kiểm thử, hiệu suất và trực quan hóa.\\
+Y & Mục~\ref{sec:theory} Cơ sở lý thuyết, mục~\ref{sec:problem} Phát biểu bài toán và quy ước xử lý. Tổng hợp báo cáo.\\
+L & Mục~\ref{sec:methods} Thiết kế và cài đặt thuật toán, phụ trách phần vét cạn. Chuẩn bị slide.\\
+M & Structured guided search (mục~\ref{sec:guided}) và mục~\ref{sec:experiments} Dữ liệu và thiết kế thực nghiệm.\\
+H & Mục~\ref{sec:results} Kết quả thực nghiệm. Chuẩn bị demo.\\
 \bottomrule
 \end{tabular}
 \end{center}
-Bảng trên là phân công dự kiến, chưa phải xác nhận đóng góp cá nhân. Họ tên, MSSV và khối lượng thực tế chưa được cung cấp nên không tự điền. Khi nhóm chốt, bổ sung liên kết sản phẩm hoặc commit cho từng thành viên; tất cả cùng kiểm tra báo cáo và demo trước khi nộp.
+Nhóm bổ sung họ tên, MSSV và minh chứng đóng góp của từng thành viên trước khi nộp.
 
 \begin{samepage}
 \subsection{Cấu trúc thư mục và quy trình chạy lại}
