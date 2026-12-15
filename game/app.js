@@ -9,16 +9,14 @@
     E: ['#C4B5FD', '#FFFFFF'], F: ['#FDBA74', '#FFFFFF'], G: ['#5EEAD4', '#FFFFFF'],
   };
 
-  // Tree pairs from the project: simulated example, test fixtures, search benchmark, plus hand-made ones.
+  // Tree pairs from the project (simulated example, test fixtures, benchmark trees) plus hand-made ones.
+  // Every level has one hybridization arrow that passes all four conditions.
   const LEVELS = [
-    { id: 'demo', t1: '((A,C),B);', t2: '(A,(B,C));', name: 'C đổi bạn', bench: 'demo-normal', src: 'data/simulated/one_reticulation_3taxa', hint: 'Ở T1, C ngồi cạnh A. Ở T2, C ngồi cạnh B. Vậy ai là con lai, và gen thứ hai của nó đến từ dòng nào?' },
-    { id: 'twins', t1: '(A,(B,C));', t2: '((C:0.3,B:0.2)95:0.1,A:0.4);', name: 'Sinh đôi', src: 'tests/fixtures/tree_a.nwk và tree_a_reordered.nwk', hint: 'Hai cây chỉ khác thứ tự cành, độ dài nhánh và con số hỗ trợ. Bỏ những thứ đó đi, hai cây có còn khác nhau không?' },
-    { id: 'swap', t1: '(A,(B,C));', t2: '(B,(A,C));', name: 'A hay B?', src: 'tests/fixtures/tree_a.nwk và tree_b.nwk', hint: 'Ở T2, A và C thành một đôi. Con lai là ai, và nó nhận gen từ dòng nào?' },
-    { id: 'flip', t1: '(A,(B,C));', t2: '((A,B),C);', name: 'Lật bộ ba', src: 'cặp cây của case general-regression trong benchmark, chơi ở lớp normal', hint: 'Ở T2, A và B thành đôi còn C đứng riêng. Ai cần dời chỗ?' },
+    { id: 'demo', t1: '((A,C),B);', t2: '(A,(B,C));', name: 'C đổi bạn', bench: 'demo-normal', src: 'data/simulated/one_reticulation_3taxa', hint: 'Ở cây thứ nhất, C đi cùng A. Ở cây thứ hai, C đi cùng B. Vậy ai là con lai, và gen thứ hai của nó đến từ dòng nào?' },
+    { id: 'swap', t1: '(A,(B,C));', t2: '(B,(A,C));', name: 'A hay B?', src: 'tests/fixtures/tree_a.nwk và tree_b.nwk', hint: 'Ở cây thứ hai, A và C thành một nhóm loài. Con lai là ai, và nó nhận gen từ dòng nào?' },
+    { id: 'flip', t1: '(A,(B,C));', t2: '((A,B),C);', name: 'Lật bộ ba', src: 'cặp cây của case general-regression trong benchmark', hint: 'Ở cây thứ hai, A và B thành một nhóm còn C đứng riêng. Ai cần đổi chỗ?' },
     { id: 'four', t1: '(((A,C),B),D);', t2: '((A,B),(C,D));', name: 'Bốn bướm', src: 'ví dụ dựng tay', hint: 'Bỏ bướm C đi thì hai cây giống hệt nhau. Vậy C là con lai; gen thứ hai của C đến từ đâu?' },
-    { id: 'neg', t1: '(((A,B),C),D);', t2: '(((B,C),D),A);', name: 'Bẫy đường tắt', bench: 'normal-negative', src: 'case normal-negative trong results/tables/search_benchmark.csv', hint: 'Để A đứng ngoài cùng như T2, cầu phải xuất phát từ thân cây. Xem điểm của cầu đó, rồi xem cổng Normal nói gì.' },
-    { id: 'flock', t1: '(((A,(D,E)),B),C);', t2: '((A,B),(C,(D,E)));', name: 'Cả đàn bay', src: 'ví dụ dựng tay', hint: 'Con lai có thể là cả một nhóm: thử cành ngay dưới cụm D, E.' },
-    { id: 'cross', t1: '((A,B),(C,D));', t2: '((A,C),(B,D));', name: 'Chéo cánh', src: 'ví dụ dựng tay', hint: 'Xem điểm dẫn đường của vài cầu: có cầu nào khớp đúng 2/2 không? Nếu không có thì sao?' },
+    { id: 'flock', t1: '(((A,(D,E)),B),C);', t2: '((A,B),(C,(D,E)));', name: 'Cả đàn bay', src: 'ví dụ dựng tay', hint: 'Con lai có thể là cả một nhóm loài: thử cành ngay dưới nhóm D, E.' },
   ];
   const levels = [...LEVELS];
 
@@ -33,17 +31,17 @@
   };
   const STAR = (on) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z" style="fill:${on ? 'var(--gold)' : 'var(--line)'}"/></svg>`;
   const GATES = [
-    { key: 'structure', name: 'Cấu trúc', q: 'Mạng có vẽ đúng luật không?', rule: 'Không có vòng lặp (đi theo mũi tên không bao giờ quay lại chỗ cũ). Chỉ đúng một điểm có hai bố mẹ: con lai v. Mọi điểm tách khác có đúng hai nhánh con, và ngọn nào cũng có bướm.' },
-    { key: 'normal', name: 'Normal', q: 'Mạng có gọn, không thừa cạnh không?', rule: 'Hai luật. Tree-child: điểm tách nào cũng còn ít nhất một nhánh con không phải con lai. Không cạnh tắt: nếu đã đi vòng được từ X xuống Y thì không được có thêm cạnh thẳng X → Y.' },
-    { key: 'time', name: 'Thời gian', q: 'Hai bố mẹ của con lai có sống cùng lúc không?', rule: 'Gán cho mỗi điểm một mốc thời gian t. Đi xuống một cành thường thì t phải tăng; còn con lai và hai bố mẹ của nó phải cùng một mốc, vì có cùng sống một lúc thì mới lai được.' },
-    { key: 'displayed', name: 'Kể lại T1, T2', q: 'Mạng có kể lại được cả hai cây không?', rule: 'Mỗi lần chỉ giữ một bố mẹ của con lai: bỏ cầu được một cây, qua cầu được một cây (displayed trees). Hai cây này phải là T1 và T2.' },
+    { key: 'structure', name: 'Vẽ đúng luật', tech: 'structure', q: 'Mạng có vẽ đúng luật không?', rule: 'Không có vòng lặp: đi theo các cành và mũi tên thì không bao giờ quay lại chỗ cũ. Chỉ đúng một điểm có hai bố mẹ, đó là con lai v. Mọi chỗ tách khác có đúng hai nhánh con, và ngọn nào cũng có bướm.' },
+    { key: 'normal', name: 'Cấu trúc hợp lệ', tech: 'normal', q: 'Mạng có gọn, không thừa đường không?', rule: 'Hai luật. Một: chỗ tách nào cũng còn ít nhất một nhánh con không phải con lai (tree-child). Hai: không có cạnh tắt (shortcut), tức là nếu đã đi vòng được từ X xuống Y thì không được có thêm đường thẳng X → Y.' },
+    { key: 'time', name: 'Đúng thời gian', tech: 'time consistency', q: 'Hai bố mẹ của con lai có sống cùng lúc không?', rule: 'Gán cho mỗi điểm một mốc thời gian t. Đi xuống một cành thường thì t phải tăng; còn con lai và hai bố mẹ của nó phải cùng một mốc, vì có sống cùng lúc thì mới lai được với nhau.' },
+    { key: 'displayed', name: 'Tái tạo đúng hai cây', tech: 'displayed trees', q: 'Mạng có tái tạo được cả cây thứ nhất và cây thứ hai không?', rule: 'Mỗi lần chỉ giữ một bố mẹ của con lai: bỏ mũi tên được một cây, đi theo mũi tên được một cây. Đó là hai cây được tái tạo; chúng phải đúng là cây thứ nhất và cây thứ hai.' },
   ];
-  const STAGE_LABEL = { structure: 'trượt cấu trúc', normal: 'trượt normal', time: 'trượt thời gian', displayed: 'sai cây', ok: 'nghiệm' };
-  const STAGE_GATE = { structure: 'Cấu trúc', normal: 'Normal', time: 'Thời gian', displayed: 'Kể lại T1, T2' };
-  const STATUS = { found_h1: 'found_h1 · chắc chắn', no_solution: 'no_solution · chắc chắn', incomplete: 'incomplete · chưa chắc' };
+  const STAGE_LABEL = { structure: 'vẽ sai luật', normal: 'cấu trúc sai', time: 'sai thời gian', displayed: 'sai cây', ok: 'lời giải' };
+  const GATE_NAME = Object.fromEntries(GATES.map((g) => [g.key, g.name]));
+  const STATUS = { found_h1: 'Tìm thấy · chắc chắn', no_solution: 'Không có lời giải · chắc chắn', incomplete: 'Chưa kiểm tra hết' };
 
   // ---------- state ----------
-  const KEY = 'vuonbuomlai.v2';
+  const KEY = 'vuonbuomlai.v3';
   let G = { lv: 0, stars: {}, tutDone: false };
   let tab = 'play';
   const fresh = () => ({ v: null, u: null, order: null, tickets: 0, hint: 0, msg: null, won: false, peek: false, scored: [], checked: {} });
@@ -59,7 +57,7 @@
 
   const level = () => levels[G.lv];
 
-  // Every candidate bridge of the level, with its filter result and its guided_search score.
+  // Every candidate of the level, with its filter result and its guided_search score.
   function data(lv) {
     if (cache.has(lv.id)) return cache.get(lv.id);
     const t1 = P.parseNewick(lv.t1), t2 = P.parseNewick(lv.t2);
@@ -112,7 +110,7 @@
     if (x === 'u' || x === 'v') return 'điểm ' + x;
     if (x === d.tnet.root) return 'gốc cây';
     if (d.tnet.labels[x] !== undefined) return 'bướm ' + d.tnet.labels[x];
-    return 'chỗ tách nhóm ' + under(d.tnet, x).join(', ');
+    return 'chỗ tách của nhóm ' + under(d.tnet, x).join(', ');
   }
 
   // ---------- drawing ----------
@@ -159,7 +157,7 @@
         s += `<path class="lf" d="M0 0C5 -7 14 -7 18 0C14 7 5 7 0 0Z" transform="translate(${lx.toFixed(1)},${ly.toFixed(1)}) rotate(${k++ % 2 ? -40 : 220})"/>`;
       }
     }
-    for (const v of tnet.nodes) if (ch[v].length) s += `<circle class="knot" cx="${X(v)}" cy="${Y(v)}" r="${v === tnet.root ? 7 : 5.5}"/>`;
+    for (const v of tnet.nodes) if (ch[v].length) s += `<circle class="knot" ${o.interactive ? `data-fork="${esc([...below[v]].sort().join(','))}" ` : ''}cx="${X(v)}" cy="${Y(v)}" r="${v === tnet.root ? 7 : 5.5}"/>`;
     const pk = o.pick;
     if (pk && pk.v) {
       const same = pk.u && pk.u === pk.v, vab = pk.order === 'v_above_u';
@@ -187,102 +185,95 @@
   }
   const miniTree = (t, aria) => garden(P.treeToNet(t, 'k'), { mini: true, aria });
   const fmtCl = (x) => '{' + x.split(',').join(', ') + '}';
-  const chips = (set, ref) => (set.size ? [...set].sort().map((x) => `<span class="chip ${ref.has(x) ? 'in' : ''}">${esc(fmtCl(x))}</span>`).join('') : '<span class="chip none">không có cụm</span>');
+  const chips = (set, ref) => (set.size ? [...set].sort().map((x) => `<span class="chip ${ref.has(x) ? 'in' : ''}">${esc(fmtCl(x))}</span>`).join('') : '<span class="chip none">không có nhóm nào</span>');
 
   // ---------- texts ----------
   function sayText(d, c) {
     if (!play.v) return 'Bấm cành ngay dưới loài bạn nghĩ là con lai, tức loài nhận gen từ hai dòng tổ tiên.';
     if (!play.u) return `Con lai: ${hybName(d, play.v)}. Giờ bấm cành của dòng thứ hai đã cho ${hybName(d, play.v)} gen.`;
-    if (!play.checked[c.k]) return `Cầu lai: ${donorName(d, play.u)} → ${hybName(d, play.v)}. Xem điểm dẫn đường, thấy hứa hẹn thì bấm Kiểm tra.`;
-    if (play.won) return 'Tuyệt vời! Cầu này qua đủ 4 cổng.';
-    return 'Bấm hai cành khác để bắc cầu mới, hoặc chọn lại một cầu trong bảng điểm của bạn.';
+    if (!play.checked[c.k]) return `Mũi tên lai: ${donorName(d, play.u)} → ${hybName(d, play.v)}. Xem điểm dẫn đường, thấy hứa hẹn thì bấm Kiểm tra.`;
+    if (play.won) return 'Tuyệt vời! Phương án này qua đủ 4 điều kiện.';
+    return 'Bấm hai cành khác để thử phương án mới, hoặc chọn lại một phương án trong danh sách đã thử.';
   }
 
   function hintText(lv, d) {
-    if (play.hint === 1 || d.same) return lv.hint;
-    const N = d.list.length, best = d.ranked[0].score[0];
-    if (!d.sol) {
-      if (play.hint === 2) return `Mẹo dẫn đường: kiểm tra cầu điểm cao nhất trước. Ở màn này điểm cao nhất là khớp ${best}/2${best < 2 ? ', tức không cầu nào kể lại được T2' : ''}.`;
-      return `Máy đã chấm và kiểm tra cả ${N} cầu: không cầu nào qua đủ 4 cổng.`;
-    }
+    if (play.hint === 1 || !d.sol) return lv.hint;
     if (play.hint === 2) {
-      const lead = d.top === 1 ? 'Chỉ 1 cầu đạt điểm cao nhất' : `Có ${d.top} cầu cùng đạt điểm cao nhất`;
-      return `${lead} (khớp ${best}/2). Con lai của cầu đúng là ${hybName(d, edgeId(d.sol.e2))}; cành đó đang nhấp nháy.`;
+      const lead = d.top === 1 ? 'Chỉ 1 phương án đạt điểm cao nhất' : `Có ${d.top} phương án cùng đạt điểm cao nhất`;
+      return `${lead} (tái tạo đúng ${d.ranked[0].score[0]}/2 cây). Con lai của phương án đúng là ${hybName(d, edgeId(d.sol.e2))}; cành đó đang nhấp nháy.`;
     }
-    return `Cầu đúng: ${donorName(d, edgeId(d.sol.e1))} → ${hybName(d, edgeId(d.sol.e2))}. Cả hai cành đang nhấp nháy.`;
+    return `Phương án đúng: ${donorName(d, edgeId(d.sol.e1))} → ${hybName(d, edgeId(d.sol.e2))}. Cả hai cành đang nhấp nháy.`;
   }
 
-  // Why the bridge passes or fails each gate, in the order exhaustive_search and guided_search apply them.
+  // Why the candidate passes or fails each condition, in the order exhaustive_search and guided_search apply them.
   function gateNotes(d, c) {
     const r = c.res, { ch, pa } = P.adj(c.net);
     const nm = (x) => nodeName(d, x);
     const same = c.e1[0] === c.e2[0] && c.e1[1] === c.e2[1];
     const out = ['', '', '', ''];
     if (r.stage === 'structure') {
-      if (same && c.order === 'u_above_v') out[0] = 'u và v nằm trên cùng một cành, nên cầu u → v trùng với đoạn cành nối hai điểm đó. u chỉ còn một nhánh con, không phải điểm tách thật.';
-      else if (same) out[0] = 'v nằm trên u ở cùng một cành, nên cầu u → v quay ngược lên: đi theo mũi tên v → u → v sẽ chạy vòng mãi.';
-      else if (r.probs.some((p) => p.code === 'cycle' || p.code === 'root')) out[0] = 'Dòng cho gen (u) lại nằm bên dưới con lai (v): từ v đi xuống tới u rồi theo cầu quay lên v, thành vòng lặp. Con lai không thể nhận gen từ chính con cháu của mình.';
+      if (same && c.order === 'u_above_v') out[0] = 'u và v nằm trên cùng một cành, nên mũi tên u → v trùng với đoạn cành nối hai điểm đó. u chỉ còn một nhánh con, không phải chỗ tách thật.';
+      else if (same) out[0] = 'v nằm trên u ở cùng một cành, nên mũi tên u → v quay ngược lên: đi theo v → u → v sẽ chạy vòng mãi.';
+      else if (r.probs.some((p) => p.code === 'cycle' || p.code === 'root')) out[0] = 'Dòng cho gen (u) lại nằm bên dưới con lai (v): từ v đi xuống tới u rồi theo mũi tên quay lên v, thành vòng lặp. Con lai không thể nhận gen từ chính con cháu của mình.';
       else out[0] = r.probs[0].msg;
       return out;
     }
-    out[0] = `Không có vòng lặp. Chỉ v có hai bố mẹ (${pa.v.map(nm).join(' và ')}); mọi điểm tách khác có đúng hai nhánh con.`;
+    out[0] = `Không có vòng lặp. Chỉ v có hai bố mẹ (${pa.v.map(nm).join(' và ')}); mọi chỗ tách khác có đúng hai nhánh con.`;
     if (r.stage === 'normal') {
       if (r.shortcuts.length) {
         const [a, b] = r.shortcuts[0];
         const p = pa.v.find((x) => x !== 'u');
-        if (b === 'v' && a !== 'u') out[1] = `Có cạnh tắt. Từ ${nm(a)} đi thẳng xuống v được, mà đi vòng qua u rồi qua cầu cũng tới v, nên cạnh thẳng ${nm(a)} → v là thừa. Nói cách khác, bố mẹ cũ của con lai lại là tổ tiên của dòng cho gen.`;
-        else if (a === 'u' && b === 'v') out[1] = `Có cạnh tắt. Từ u đã đi xuống được ${nm(p)} rồi tới v, nên chính cầu u → v là đường tắt thừa: dòng cho gen lại là tổ tiên của bố mẹ cũ của con lai.`;
-        else out[1] = `Có cạnh tắt: từ ${nm(a)} đã có đường khác đi tới ${nm(b)}, nên cạnh ${nm(a)} → ${nm(b)} là thừa.`;
+        if (b === 'v' && a !== 'u') out[1] = `Có cạnh tắt. Từ ${nm(a)} đi thẳng xuống v được, mà đi vòng qua u rồi theo mũi tên cũng tới v, nên đường thẳng ${nm(a)} → v là thừa. Nói cách khác, bố mẹ cũ của con lai lại là tổ tiên của dòng cho gen.`;
+        else if (a === 'u' && b === 'v') out[1] = `Có cạnh tắt. Từ u đã đi xuống được ${nm(p)} rồi tới v, nên chính mũi tên u → v là đường tắt thừa: dòng cho gen lại là tổ tiên của bố mẹ cũ của con lai.`;
+        else out[1] = `Có cạnh tắt: từ ${nm(a)} đã có đường khác đi tới ${nm(b)}, nên đường ${nm(a)} → ${nm(b)} là thừa.`;
       } else out[1] = `${nm(r.treeChild[0])} chỉ còn con là v (con lai), không còn nhánh con thường nào. Luật tree-child cấm điều này.`;
       return out;
     }
-    out[1] = `Mọi điểm tách còn ít nhất một nhánh con thường (u còn nhánh tới ${nm(ch.u.find((x) => x !== 'v'))}). Không có cạnh tắt.`;
+    out[1] = `Mọi chỗ tách còn ít nhất một nhánh con thường (u còn nhánh tới ${nm(ch.u.find((x) => x !== 'v'))}). Không có cạnh tắt.`;
     if (r.stage === 'time') {
       out[2] = 'Không gán được mốc thời gian: hai bố mẹ của v phải cùng mốc, nhưng một bên lại là tổ tiên của bên kia.';
       return out;
     }
-    out[2] = r.time ? `Gán được: v và hai bố mẹ của nó (${pa.v.map(nm).join(', ')}) cùng ở mốc t = ${r.time.time.v}; đi xuống mọi cành thường thì t đều tăng.` : 'Lớp mạng tổng quát không xét cổng này.';
+    out[2] = r.time ? `Gán được: v và hai bố mẹ của nó (${pa.v.map(nm).join(', ')}) cùng ở mốc t = ${r.time.time.v}; đi xuống mọi cành thường thì t đều tăng.` : 'Lớp mạng tổng quát không xét điều kiện này.';
     const over = r.displayed.find((x) => x.keep.some(([a, b]) => a === 'u' && b === 'v'));
     const old = r.displayed.find((x) => x !== over);
-    const said = (x) => (x.canon === d.c1 && x.canon === d.c2 ? ' (= T1 = T2)' : x.canon === d.c1 ? ' (= T1)' : x.canon === d.c2 ? ' (= T2)' : '');
+    const said = (x) => (x.canon === d.c1 ? ' (= cây thứ nhất)' : x.canon === d.c2 ? ' (= cây thứ hai)' : '');
     const has1 = r.displayed.some((x) => x.canon === d.c1), has2 = r.displayed.some((x) => x.canon === d.c2);
-    const miss = [!has1 && 'T1', !has2 && 'T2'].filter(Boolean).join(' và ');
-    out[3] = `Bỏ cầu ra ${old.canon}${said(old)}; qua cầu ra ${over.canon}${said(over)}. ` + (miss ? `Thiếu ${miss}${has2 ? '' : ` (T2 là ${d.c2})`}.` : 'Có đủ cả T1 và T2!');
+    const miss = [!has1 && 'cây thứ nhất', !has2 && 'cây thứ hai'].filter(Boolean).join(' và ');
+    out[3] = `Bỏ mũi tên ra ${old.canon}${said(old)}; theo mũi tên ra ${over.canon}${said(over)}. ` + (miss ? `Thiếu ${miss}${has2 ? '' : ` (cây thứ hai là ${d.c2})`}.` : 'Tái tạo đủ cả hai cây!');
     return out;
   }
 
-  function failMsg(d, c) {
-    const lead = `Trượt cổng ${STAGE_GATE[c.res.stage]}.`;
-    if (c.score[0] === 2) return `${lead} Cầu này khớp 2/2 mà vẫn trượt: điểm dẫn đường chỉ là dự đoán, cổng mới là phán quyết.`;
-    return `${lead} Đọc lý do ở cổng màu đỏ, rồi thử cầu khác.`;
+  function failMsg(c) {
+    const lead = `Trượt điều kiện “${GATE_NAME[c.res.stage]}”.`;
+    if (c.score[0] === 2) return `${lead} Phương án này tái tạo đúng cả hai cây mà vẫn trượt: điểm dẫn đường chỉ là dự đoán, bốn điều kiện mới là phán quyết.`;
+    return `${lead} Đọc lý do ở điều kiện màu đỏ, rồi thử phương án khác.`;
   }
 
   // ---------- play view ----------
   function scoreCard(d, c) {
-    const head = '<h2>Điểm dẫn đường</h2><p class="sub">Thuật toán dẫn đường chấm điểm mọi cầu trước, rồi chỉ đem những cầu điểm cao nhất đi kiểm tra.</p>';
-    if (!c) return `<section class="card" id="scoreCard">${head}<p class="empty">Bắc một cầu trên cây T1 để xem điểm của nó.</p></section>`;
+    const head = '<h2>Điểm dẫn đường</h2><p class="sub">Máy dẫn đường chấm điểm mọi phương án trước, rồi chỉ đem những phương án điểm cao nhất đi kiểm tra.</p>';
+    if (!c) return `<section class="card" id="scoreCard">${head}<p class="empty">Vẽ một mũi tên lai trên cây thứ nhất để xem điểm của nó.</p></section>`;
     const N = d.list.length, r = rankOf(d, c), ties = tiesOf(d, c);
-    const rank = `<p class="rank" id="rankLine">Xếp hạng <b>${r}/${N}</b>${ties ? ` · cùng điểm với ${ties} cầu khác` : ''}</p>`;
+    const rank = `<p class="rank" id="rankLine">Xếp hạng <b>${r}</b> trong ${N} phương án${ties ? ` · cùng điểm với ${ties} phương án khác` : ''}</p>`;
     const done = play.checked[c.k];
-    const btn = `<div class="row checkrow"><button class="main" data-act="check" ${done ? 'disabled' : ''}>${SVG(IC.ticket)} ${done ? 'Đã kiểm tra' : 'Kiểm tra · 1 vé'}</button><span class="src">1 vé: 3 sao · 2–3 vé: 2 sao · nhiều hơn: 1 sao</span></div>`;
-    if (c.score[0] < 0) return `<section class="card" id="scoreCard">${head}<p class="msg bad">Cầu này làm mạng hỏng (vòng lặp, hoặc có điểm tách thiếu nhánh), nên không tách ra được cây nào: điểm −1, xếp cuối bảng.</p>${rank}${btn}</section>`;
+    const btn = `<div class="row checkrow"><button class="main" data-act="check" ${done ? 'disabled' : ''}>${SVG(IC.ticket)} ${done ? 'Đã kiểm tra' : 'Kiểm tra · 1 vé'}</button><span class="src">Xem điểm thì miễn phí, kiểm tra mới tốn vé.</span></div>`;
+    if (c.score[0] < 0) return `<section class="card" id="scoreCard">${head}<p class="msg bad">Phương án này làm mạng vẽ sai luật (vòng lặp, hoặc có chỗ tách thiếu nhánh), nên không tái tạo được cây nào: điểm −1, xếp cuối bảng.</p>${rank}${btn}</section>`;
     const over = c.res.displayed.find((x) => x.keep.some(([a, b]) => a === 'u' && b === 'v'));
     const old = c.res.displayed.find((x) => x !== over);
-    const badge = (t) => {
-      const eq = [t.canon === d.c1 && 'T1', t.canon === d.c2 && 'T2'].filter(Boolean);
-      return eq.length ? `<span class="badge ok">= ${eq.join(' = ')}</span>` : '<span class="badge">khác T1, T2</span>';
-    };
+    const badge = (t) => (t.canon === d.c1 ? '<span class="badge ok">= cây thứ nhất</span>' : t.canon === d.c2 ? '<span class="badge ok">= cây thứ hai</span>' : '<span class="badge">khác cả hai</span>');
     const fig = (cap, t) => `<figure><figcaption>${cap} ${badge(t)}</figcaption>${miniTree(t.tree, cap + ': ' + t.canon)}<code>${esc(t.canon)};</code><div class="chips">${chips(P.nontrivialClusters(t.tree), d.cl2)}</div></figure>`;
     const hit = (name, on) => `<span class="hitc ${on ? 'on' : ''}">${SVG(on ? IC.ok : IC.no)}${name}</span>`;
     const shown = new Set(c.res.displayed.map((x) => x.canon));
     return `<section class="card" id="scoreCard">${head}
-      <div class="paths">${fig('Bỏ cầu', old)}${fig('Qua cầu', over)}</div>
-      <div class="score">
-        <div class="sl"><span>① Khớp đúng</span><span class="hits">${hit('T1', shown.has(d.c1))}${hit('T2', shown.has(d.c2))}</span><b>${c.score[0]}/2</b></div>
-        <div class="sl"><span>② Giống T1</span><span class="meter"><span style="width:${pct(c.score[2])}%"></span></span><b>${pct(c.score[2])}%</b></div>
-        <div class="sl"><span>③ Giống T2</span><span class="meter"><span style="width:${pct(c.score[3])}%"></span></span><b>${pct(c.score[3])}%</b></div>
+      <p class="cap">Hai cây được tái tạo <span class="tech">displayed trees</span></p>
+      <div class="paths" id="recon">${fig('Bỏ mũi tên', old)}${fig('Theo mũi tên', over)}</div>
+      <div class="score" id="scoreLines">
+        <div class="sl"><span>① Tái tạo đúng</span><span class="hits">${hit('Cây thứ nhất', shown.has(d.c1))}${hit('Cây thứ hai', shown.has(d.c2))}</span><b>${c.score[0]}/2</b></div>
+        <div class="sl"><span>② Giống cây thứ nhất</span><span class="meter"><span style="width:${pct(c.score[2])}%"></span></span><b>${pct(c.score[2])}%</b></div>
+        <div class="sl"><span>③ Giống cây thứ hai</span><span class="meter"><span style="width:${pct(c.score[3])}%"></span></span><b>${pct(c.score[3])}%</b></div>
       </div>
-      <p class="small">Máy so ① trước, bằng nhau mới so tổng ② + ③. Cụm là nhóm bướm chung một cành; giống = số cụm chung ÷ số cụm khác nhau của hai cây. Cụm xanh là cụm cũng có trong T2.</p>
+      <p class="small">Máy so ① trước, bằng nhau mới so tổng ② + ③. Điểm giống nhau <span class="tech">Jaccard</span> = số nhóm loài chung ÷ số nhóm loài khác nhau của hai cây. Nhóm loài tô xanh là nhóm cũng có trong cây thứ hai.</p>
       ${rank}${btn}</section>`;
   }
 
@@ -292,58 +283,65 @@
     const notes = done ? gateNotes(d, c) : null;
     const items = GATES.map((g, i) => {
       const st = !done ? '' : i < failAt ? 'pass' : i === failAt ? 'fail' : 'skip';
-      const res = !done ? '' : st === 'skip' ? 'Không xét: máy đã dừng ở cổng trượt phía trước.' : notes[i];
+      const res = !done ? '' : st === 'skip' ? 'Không xét: máy đã dừng ở điều kiện trượt phía trên.' : notes[i];
       return `<li class="gate ${st}" style="--i:${i}"><span class="gn">${st === 'pass' ? SVG(IC.ok) : st === 'fail' ? SVG(IC.no) : i + 1}</span>
-        <div><div class="gh"><b>${g.name}</b><span class="gq">${g.q}</span></div>${res ? `<p class="gr">${esc(res)}</p>` : ''}
+        <div><div class="gh"><b>${g.name}</b><span class="tech">${g.tech}</span></div><p class="gq">${g.q}</p>${res ? `<p class="gr">${esc(res)}</p>` : ''}
         <details data-rule="${g.key}" ${openRules.has(g.key) ? 'open' : ''}><summary>Cách chấm</summary><p>${g.rule}</p></details></div></li>`;
     }).join('');
-    const intro = !c ? 'Bắc cầu và xem điểm xong, bấm Kiểm tra để đưa cầu qua 4 cổng.' : !done ? 'Cầu này chưa kiểm tra. Bấm “Kiểm tra · 1 vé” ở ô điểm để xem nó qua được mấy cổng.' : '';
-    const msg = play.msg && play.msg.at === 'gates' ? `<p class="msg ${play.msg.kind}" role="status">${esc(play.msg.text)}</p>` : '';
-    return `<section class="card" id="gatesCard" aria-label="Bốn cổng kiểm tra"><h2>Bốn cổng kiểm tra</h2><p class="sub">Máy kiểm tra lần lượt từ cổng 1; trượt cổng nào thì dừng ở cổng đó.</p>
+    const intro = !c ? 'Vẽ mũi tên lai và xem điểm xong, bấm Kiểm tra để xét 4 điều kiện.' : !done ? 'Phương án này chưa kiểm tra. Bấm “Kiểm tra · 1 vé” ở ô điểm để xem nó qua được mấy điều kiện.' : '';
+    const msg = play.msg ? `<p class="msg ${play.msg.kind}" role="status">${esc(play.msg.text)}</p>` : '';
+    return `<section class="card" id="gatesCard" aria-label="Bốn điều kiện"><h2>Bốn điều kiện</h2><p class="sub">Máy xét lần lượt từ điều kiện 1; trượt điều kiện nào thì dừng ở đó.</p>
       ${intro ? `<p class="empty">${intro}</p>` : ''}${msg}<ol class="gates ${gatesFresh ? 'fresh' : ''}" id="gates">${items}</ol></section>`;
   }
 
   function myBoard(d, c) {
     if (!play.scored.length) return '';
     const rows = play.scored.map((k) => d.list[k - 1]).sort((a, b) => P.cmpScore(b, a)).slice(0, 8).map((x) => {
-      const st = play.checked[x.k] ? (x.res.stage === 'ok' ? '<span class="pill ok">qua 4 cổng</span>' : `<span class="pill bad">trượt ${STAGE_GATE[x.res.stage]}</span>`) : '<span class="pill">chưa kiểm tra</span>';
-      const sc = x.score[0] < 0 ? 'điểm −1' : `khớp ${x.score[0]}/2 · giống T2 ${pct(x.score[3])}%`;
-      return `<button class="mrow ${c && c.k === x.k ? 'on' : ''}" data-act="mine:${x.k}" aria-label="Cầu ${esc(bridgeShort(d, x))}, ${sc}"><b>${esc(bridgeShort(d, x))}</b><span class="ms">${sc}</span>${st}</button>`;
+      const st = play.checked[x.k] ? (x.res.stage === 'ok' ? '<span class="pill ok">qua đủ 4 điều kiện</span>' : `<span class="pill bad">trượt: ${GATE_NAME[x.res.stage].toLowerCase()}</span>`) : '<span class="pill">chưa kiểm tra</span>';
+      const sc = x.score[0] < 0 ? 'điểm −1' : `đúng ${x.score[0]}/2 cây · giống cây thứ hai ${pct(x.score[3])}%`;
+      return `<button class="mrow ${c && c.k === x.k ? 'on' : ''}" data-act="mine:${x.k}" aria-label="Phương án ${esc(bridgeShort(d, x))}, ${sc}"><b>${esc(bridgeShort(d, x))}</b><span class="ms">${sc}</span>${st}</button>`;
     }).join('');
-    return `<section class="card" id="myBoard"><h2>Bảng điểm của bạn</h2><p class="sub">Các cầu bạn đã bắc, điểm cao ở trên (u → v). Máy dẫn đường cũng kiểm tra từ trên xuống như vậy. Bấm một dòng để đặt lại cầu đó.</p><div class="mlist">${rows}</div></section>`;
+    return `<section class="card" id="myBoard"><h2>Phương án bạn đã thử</h2><p class="sub">Xếp theo điểm, cao ở trên; mỗi dòng ghi u → v. Máy dẫn đường cũng kiểm tra từ trên xuống như vậy. Bấm một dòng để vẽ lại phương án đó.</p><div class="mlist">${rows}</div></section>`;
   }
+
+  const RULES = `<section class="card rules" id="rules"><h2>Luật chơi</h2><ol>
+    <li><b>Mục tiêu:</b> vẽ một mũi tên lai để mạng tái tạo được cả cây thứ nhất lẫn cây thứ hai.</li>
+    <li><b>Cách vẽ:</b> bấm cành của con lai (v), rồi bấm cành của dòng cho gen (u).</li>
+    <li><b>Xem điểm:</b> miễn phí. Mỗi phương án được chấm điểm và xếp hạng ngay.</li>
+    <li><b>Kiểm tra:</b> tốn 1 vé. Phương án phải qua đủ 4 điều kiện mới thắng.</li>
+    <li><b>Sao:</b> thắng với 1 vé được 3 sao, 2–3 vé được 2 sao, nhiều hơn được 1 sao. Từ gợi ý thứ hai trở đi tối đa 2 sao; lấy phương án từ Máy dẫn đường chỉ được 1 sao.</li>
+  </ol></section>`;
 
   function viewPlay() {
     const lv = level(), d = data(lv);
     const c = current(d);
     const hl = new Set();
-    if (d.sol && !d.same && play.hint >= 2) hl.add(edgeId(d.sol.e2));
-    if (d.sol && !d.same && play.hint >= 3) hl.add(edgeId(d.sol.e1));
+    if (d.sol && play.hint >= 2) hl.add(edgeId(d.sol.e2));
+    if (d.sol && play.hint >= 3) hl.add(edgeId(d.sol.e1));
     const stage = !play.v ? 1 : !play.u ? 2 : !play.checked[c.k] ? 3 : 4;
-    const steps = ['Chọn con lai (v)', 'Chọn dòng cho gen (u)', 'Xem điểm', 'Kiểm tra 4 cổng'].map((t, i) => {
+    const steps = ['Chọn con lai (v)', 'Chọn dòng cho gen (u)', 'Xem điểm', 'Kiểm tra'].map((t, i) => {
       const isDone = i + 1 < stage || (play.won && stage === 4);
       return `<div class="step ${i + 1 === stage && !isDone ? 'now' : isDone ? 'done' : ''}"><b>${isDone ? SVG(IC.ok) : i + 1}</b><span>${t}</span></div>`;
     }).join('');
     const hint = play.hint ? `<p class="hintbox">${SVG(IC.bulb)}<span>${esc(hintText(lv, d))}</span></p>` : '';
-    const cmsg = play.msg && play.msg.at === 'claims' ? `<p class="msg ${play.msg.kind}" role="status">${esc(play.msg.text)}</p>` : '';
     return `<div class="steps">${steps}</div>
       <div class="cols">
         <div class="col">
-          <section class="card board" id="boardCard" aria-label="Cây T1">
-            <div class="bh"><h2>Cây T1 · màn ${G.lv + 1}: ${esc(lv.name)}</h2><span class="tagline">${SVG(IC.ticket)} Vé đã dùng: ${play.tickets}</span></div>
+          <section class="card board" id="boardCard" aria-label="Cây thứ nhất">
+            <div class="bh"><h2>Cây thứ nhất · màn ${G.lv + 1}: ${esc(lv.name)}</h2><span class="tagline">${SVG(IC.ticket)} Vé đã dùng: ${play.tickets}</span></div>
             <div class="say"><svg class="mini-bi" viewBox="-28 -26 56 50" aria-hidden="true"><use href="#bfly" x="-28" y="-26" width="56" height="50" style="--w1:#F9A8D4;--w2:#FFFFFF"/></svg><p>${esc(sayText(d, c))}</p></div>
             ${hint}
-            ${garden(d.tnet, { interactive: true, pick: play, hl, party: play.won, aria: 'Cây T1. Bấm vào cành để bắc cầu lai.' })}
-            <p class="legend"><span><i class="lg v">v</i>con lai nhận gen</span><span><i class="lg u">u</i>dòng cho gen</span><span><i class="lg ar"></i>cầu lai u → v</span></p>
-            <div class="row"><button data-act="clear" ${play.v ? '' : 'disabled'}>Xóa cầu</button><button data-act="hint">${SVG(IC.bulb)} Gợi ý${play.hint ? ` (${play.hint}/3)` : ''}</button></div>
+            ${garden(d.tnet, { interactive: true, pick: play, hl, party: play.won, aria: 'Cây thứ nhất. Bấm vào cành để vẽ mũi tên lai.' })}
+            <div class="chips" id="boardChips">Nhóm loài của cây thứ nhất: ${chips(d.cl1, d.cl2)}</div>
+            <p class="legend"><span><i class="lg v">v</i>con lai nhận gen</span><span><i class="lg u">u</i>dòng cho gen</span><span><i class="lg ar"></i>mũi tên lai u → v</span></p>
+            <div class="row"><button data-act="clear" ${play.v ? '' : 'disabled'}>Xóa mũi tên</button><button data-act="hint">${SVG(IC.bulb)} Gợi ý${play.hint ? ` (${play.hint}/3)` : ''}</button></div>
             <p class="src">Nguồn: ${esc(lv.src)}</p>
           </section>
           ${myBoard(d, c)}
-          <section class="card claims" id="claims"><h2>Không cần bắc cầu?</h2><p>Khi hai cây vốn giống nhau, hoặc khi không cầu nào làm cả hai cây cùng đúng.</p>
-            <div class="row"><button data-act="claim:h0">Hai cây giống nhau</button><button data-act="claim:none">Một cầu là không đủ</button></div>${cmsg}</section>
+          ${RULES}
         </div>
         <div class="col">
-          <section class="card mini" id="targetCard" aria-label="Cây T2 mục tiêu"><h2>Cây T2 mục tiêu</h2>${miniTree(d.t2, 'Cây T2: ' + d.c2)}<code>${esc(lv.t2)}</code><div class="chips">Cụm của T2: ${chips(d.cl2, d.cl2)}</div></section>
+          <section class="card mini" id="targetCard" aria-label="Cây thứ hai"><h2>Cây thứ hai (mục tiêu)</h2>${miniTree(d.t2, 'Cây thứ hai: ' + d.c2)}<code>${esc(lv.t2)}</code><div class="chips">Nhóm loài: ${chips(d.cl2, d.cl2)}</div></section>
           ${scoreCard(d, c)}
           ${gatesCard(d, c)}
         </div>
@@ -353,11 +351,11 @@
   // ---------- solver view: guided search, with exhaustive search as the baseline ----------
   function statusText(run, d, k) {
     const s = run.stats, N = s.generated;
-    if (run.status === 'found_h1') return ['Tìm thấy nghiệm, h = 1 (found_h1)', `Beam ${k} ≥ ${N} nên không cắt tỉa cầu nào: kết quả chắc chắn. Còn ${s.unique} mạng sau khi loại trùng.`];
-    if (run.status === 'no_solution') return ['Không có nghiệm (no_solution)', `Beam ${k} giữ đủ cả ${N} cầu mà không cầu nào qua 4 cổng: chắc chắn không có mạng normal, nhất quán thời gian với h ≤ 1.`];
-    if (s.unique) return ['Có nghiệm nhưng chưa chắc chắn (incomplete)', `Gặp nghiệm ở lần kiểm tra thứ ${firstHit(run.kept)}. Nhưng ${s.pruned} cầu điểm thấp đã bị cắt tỉa, nên không chứng minh được là đã thấy mọi nghiệm.`];
-    if (d.sol) return ['Bỏ sót nghiệm (incomplete)', `Nghiệm thật đứng thứ ${d.solPos} trong bảng xếp hạng, nằm dưới vạch beam ${k}. Tăng beam lên ít nhất ${d.solPos} để máy gặp nó.`];
-    return ['Chưa kết luận được (incomplete)', `Không thấy nghiệm trong ${run.kept.length} cầu được giữ, nhưng ${s.pruned} cầu bị cắt tỉa chưa xét, nên chưa được nói là không có.`];
+    if (run.status === 'found_h1') return ['Tìm thấy lời giải, chắc chắn (found_h1)', `Giữ lại cả ${N} phương án (k = ${k} ≥ ${N}) nên không loại bỏ phương án nào: kết quả chắc chắn. Còn ${s.unique} mạng sau khi bỏ trùng.`];
+    if (run.status === 'no_solution') return ['Không có lời giải (no_solution)', `Đã giữ và kiểm tra đủ cả ${N} phương án mà không phương án nào qua 4 điều kiện: chắc chắn không có mạng một mũi tên lai nào thỏa.`];
+    if (s.unique) return ['Có lời giải nhưng chưa kiểm tra hết (incomplete)', `Gặp lời giải ở lần kiểm tra thứ ${firstHit(run.kept)}. Nhưng ${s.pruned} phương án điểm thấp đã bị loại bỏ, nên chưa chắc đã thấy mọi lời giải.`];
+    if (d.sol) return ['Bỏ sót lời giải: chưa kiểm tra hết (incomplete)', `Lời giải thật đứng thứ ${d.solPos} trong bảng xếp hạng, nằm dưới vạch giữ lại k = ${k}. Tăng k lên ít nhất ${d.solPos} để máy gặp nó.`];
+    return ['Chưa kiểm tra hết (incomplete)', `Không thấy lời giải trong ${run.kept.length} phương án được giữ, nhưng ${s.pruned} phương án bị loại bỏ chưa xét, nên chưa được nói là không có.`];
   }
 
   const scoreBar = (c) => (c.score[0] < 0 ? '<span class="sc bad">điểm −1</span>' : `<span class="sc"><i class="${c.score[0] > 0 ? 'on' : ''}"></i><i class="${c.score[0] > 1 ? 'on' : ''}"></i><span class="sb"><span style="width:${c.score[1] / 20}%"></span></span></span>`);
@@ -365,18 +363,18 @@
   function viewSolver() {
     const lv = level(), d = data(lv), N = d.list.length, k = solver.beam;
     const title = `<h2>Máy dẫn đường · màn ${G.lv + 1}: ${esc(lv.name)}</h2>`;
-    if (d.same) return `<section class="card">${title}<p class="msg ok">Hai cây cùng topology có gốc, nên máy dẫn đường dừng ngay ở bước đầu với found_h0, h = 0: không sinh, không chấm, không kiểm tra cầu nào. Vét cạn cũng vậy.</p></section>`;
+    if (d.same) return `<section class="card">${title}<p class="msg ok">Hai cây giống nhau nên máy dừng ngay ở bước đầu (found_h0): không cần mũi tên lai nào.</p></section>`;
     const run = guided(d, k), kept = run.kept.length;
     const step = Math.min(solver.step, 1 + kept), scored = step >= 1, nCheck = Math.max(0, step - 1);
     const finished = step >= 1 + kept;
     const phase = !scored ? 0 : finished ? 4 : 3;
-    const pipe = [['Sinh cầu', `${N} cầu u → v trên cây T1`], ['Chấm điểm', 'khớp đúng, rồi độ giống cụm'], ['Giữ top k', k >= N ? `beam ${k} ≥ ${N}: giữ hết` : `beam ${k}: cắt tỉa ${N - kept} cầu`], ['Kiểm tra 4 cổng', `chỉ ${kept} cầu được giữ`]]
+    const pipe = [['Sinh phương án', `${N} phương án lai trên cây thứ nhất`], ['Chấm điểm', 'tái tạo đúng, rồi điểm giống nhau'], ['Giữ lại k', k >= N ? `giữ cả ${N} phương án` : `giữ ${kept}, loại bỏ ${N - kept}`], ['Kiểm tra 4 điều kiện', `chỉ ${kept} phương án được giữ`]]
       .map(([a, b], i) => `<li class="${i < phase ? 'done' : i === phase ? 'now' : ''}"><b>${i + 1}. ${a}</b><small>${b}</small></li>`).join('');
     const head = `<section class="card">${title}
-      <p class="sub">Đây là thuật toán chính của bài (guided.py). Nó không kiểm tra lần lượt mọi cầu, mà chấm điểm từng cầu bằng hai cây nó kể lại, xếp hạng, rồi chỉ kiểm tra k cầu điểm cao nhất.</p>
+      <p class="sub">Đây là thuật toán chính của bài: tìm kiếm dẫn đường theo cấu trúc <span class="tech">structure-guided search, guided.py</span>. Máy không kiểm tra lần lượt mọi phương án. Nó chấm điểm từng phương án bằng hai cây được tái tạo, xếp hạng, rồi chỉ kiểm tra k phương án điểm cao nhất.</p>
       <ol class="pipe">${pipe}</ol>
-      <div class="row ctl"><span class="lbl">Beam k</span><div class="stepper"><button data-act="beamDec" aria-label="Giảm beam">−</button><b aria-live="polite">${k}</b><button data-act="beamInc" aria-label="Tăng beam">+</button></div>
-        <div class="seg" role="group" aria-label="Beam có sẵn">${[1, 3, 8, 128].map((b) => `<button data-act="beam:${b}" aria-pressed="${k === b}">${b}</button>`).join('')}</div><span class="src">Benchmark dùng beam 1, 8 và 128.</span></div>
+      <div class="row ctl"><span class="lbl">Số phương án được giữ lại k <span class="tech">beam width</span></span><div class="stepper"><button data-act="beamDec" aria-label="Giảm k">−</button><b aria-live="polite">${k}</b><button data-act="beamInc" aria-label="Tăng k">+</button></div>
+        <div class="seg" role="group" aria-label="Giá trị k có sẵn">${[1, 3, 8, 128].map((b) => `<button data-act="beam:${b}" aria-pressed="${k === b}">${b}</button>`).join('')}</div><span class="src">Benchmark của bài dùng k = 1, 8 và 128.</span></div>
       <div class="row" style="margin-top:12px">
         <button class="main" data-act="run">${solver.timer ? SVG(IC.pause, 'icon', true) + ' Tạm dừng' : SVG(IC.play, 'icon', true) + (finished ? ' Chạy lại' : ' Chạy')}</button>
         <button data-act="stepOne" ${finished ? 'disabled' : ''}>Từng bước</button><button data-act="runAll" ${finished ? 'disabled' : ''}>Xem kết quả</button><button data-act="restart">Làm lại</button></div></section>`;
@@ -384,12 +382,12 @@
     const mine = current(d);
     const tiles = [];
     (scored ? run.order : run.list).forEach((c, i) => {
-      if (scored && i === kept && kept < N) tiles.push(`<div class="cut" role="separator">Vạch beam k = ${k}: ${N - kept} cầu bên dưới bị cắt tỉa, máy không kiểm tra</div>`);
+      if (scored && i === kept && kept < N) tiles.push(`<div class="cut" role="separator">Vạch giữ lại k = ${k}: ${N - kept} phương án bên dưới bị loại bỏ, máy không kiểm tra</div>`);
       const isKept = scored && i < kept, isDone = isKept && i < nCheck, pruned = scored && !isKept;
-      const lab = !scored ? 'chưa chấm' : isDone ? (c.res.stage === 'ok' && !c.unique ? 'trùng' : STAGE_LABEL[c.res.stage]) : isKept ? 'chờ kiểm tra' : 'cắt tỉa';
+      const lab = !scored ? 'chưa chấm' : isDone ? (c.res.stage === 'ok' && !c.unique ? 'trùng' : STAGE_LABEL[c.res.stage]) : isKept ? 'chờ kiểm tra' : 'bị loại bỏ';
       const cls = ['tile', isDone ? 's-' + c.res.stage : '', pruned ? 'skip' : '', isDone && i === nCheck - 1 ? 'cur' : '', mine && mine.k === c.k ? 'mine' : ''].join(' ');
       const same = c.e1[0] === c.e2[0] && c.e1[1] === c.e2[1];
-      tiles.push(`<button class="${cls}" data-act="cand:${c.k}" aria-label="${scored ? 'Hạng ' + (i + 1) : 'Cầu ' + c.k}: u ${esc(edgeShort(d, edgeId(c.e1)))}, v ${esc(edgeShort(d, edgeId(c.e2)))}, ${lab}"><b>${scored ? i + 1 : 'cầu ' + c.k}</b><span>${esc(bridgeShort(d, c))}${same ? ' (cùng cành)' : ''}</span>${scored ? scoreBar(c) : ''}<span class="r">${lab}</span></button>`);
+      tiles.push(`<button class="${cls}" data-act="cand:${c.k}" aria-label="${scored ? 'Hạng ' + (i + 1) : 'Phương án ' + c.k}: u ${esc(edgeShort(d, edgeId(c.e1)))}, v ${esc(edgeShort(d, edgeId(c.e2)))}, ${lab}"><b>${scored ? i + 1 : '#' + c.k}</b><span>${esc(bridgeShort(d, c))}${same ? ' (cùng cành)' : ''}</span>${scored ? scoreBar(c) : ''}<span class="r">${lab}</span></button>`);
     });
 
     const cnt = { s: 0, n: 0, t: 0, d: 0, u: 0 };
@@ -401,12 +399,12 @@
       if (r >= 3) cnt.t++;
       if (r === 4) { cnt.d++; if (c.unique) cnt.u++; }
     }
-    const rows = [['Sinh ra', N, 'var(--violet)'], ['Chấm điểm', scored ? N : 0, 'var(--violet)'], ['Giữ lại (top k)', scored ? kept : 0, 'var(--violet)'], ['Đã kiểm tra', nCheck, 'var(--bridge)'], ['Qua cấu trúc', cnt.s, 'var(--bridge)'], ['Qua normal', cnt.n, 'var(--bridge)'], ['Qua thời gian', cnt.t, 'var(--bridge)'], ['Kể lại T1, T2', cnt.d, 'var(--bridge)'], ['Nghiệm (loại trùng)', cnt.u, 'var(--ok)']];
+    const rows = [['Sinh ra', N, 'var(--violet)'], ['Chấm điểm', scored ? N : 0, 'var(--violet)'], ['Giữ lại (k)', scored ? kept : 0, 'var(--violet)'], ['Đã kiểm tra', nCheck, 'var(--bridge)'], ['Vẽ đúng luật', cnt.s, 'var(--bridge)'], ['Cấu trúc hợp lệ', cnt.n, 'var(--bridge)'], ['Đúng thời gian', cnt.t, 'var(--bridge)'], ['Tái tạo đúng hai cây', cnt.d, 'var(--bridge)'], ['Lời giải (bỏ trùng)', cnt.u, 'var(--ok)']];
     const funnel = rows.map(([name, v, col]) => `<div class="fr"><span>${name}</span><span class="bar"><span style="width:${(v / N) * 100}%;background:${col}"></span></span><b>${v}</b></div>`).join('');
-    const [st, sx] = finished ? statusText(run, d, k) : scored ? ['Đang kiểm tra…', `Đã kiểm tra ${nCheck}/${kept} cầu được giữ.`] : ['Chưa chạy', 'Bấm Chạy: máy sẽ chấm điểm và xếp hạng cả bảng, rồi kiểm tra từng cầu phía trên vạch beam.'];
-    const bench = lv.bench && finished ? `<p class="src">${[1, 8, 128].includes(k) ? `Số liệu trùng dòng ${esc(lv.bench)} · guided · beam ${k} trong results/tables/search_benchmark.csv.` : `Case ${esc(lv.bench)} trong benchmark có các dòng guided với beam 1, 8 và 128.`}</p>` : '';
+    const [st, sx] = finished ? statusText(run, d, k) : scored ? ['Đang kiểm tra…', `Đã kiểm tra ${nCheck}/${kept} phương án được giữ.`] : ['Chưa chạy', 'Bấm Chạy: máy sẽ chấm điểm và xếp hạng cả bảng, rồi kiểm tra từng phương án phía trên vạch giữ lại.'];
+    const bench = lv.bench && finished ? `<p class="src">${[1, 8, 128].includes(k) ? `Số liệu trùng dòng ${esc(lv.bench)} · guided · beam ${k} trong results/tables/search_benchmark.csv.` : `Case ${esc(lv.bench)} trong benchmark có các dòng guided với k = 1, 8 và 128.`}</p>` : '';
     return head + `<div class="solver-cols">
-        <section class="card" aria-label="Bảng xếp hạng"><h2>${scored ? `Bảng xếp hạng ${N} cầu` : `${N} cầu chưa chấm điểm`}</h2><p class="src">${scored ? 'Điểm cao ở trên; số là thứ tự kiểm tra. Hai chấm là số cây khớp đúng, thanh tím là độ giống cụm.' : 'Các cầu theo thứ tự sinh.'} Bấm một ô để đặt cầu đó lên cây T1.</p><div class="tiles">${tiles.join('')}</div></section>
+        <section class="card" aria-label="Bảng xếp hạng"><h2>${scored ? `Bảng xếp hạng ${N} phương án` : `${N} phương án chưa chấm điểm`}</h2><p class="src">${scored ? 'Điểm cao ở trên; số là thứ tự kiểm tra. Hai chấm là số cây tái tạo đúng, thanh tím là điểm giống nhau.' : 'Các phương án theo thứ tự sinh.'} Bấm một ô để vẽ phương án đó lên cây thứ nhất.</p><div class="tiles">${tiles.join('')}</div></section>
         <section class="card" aria-label="Phễu lọc"><h2>Phễu lọc</h2><div class="funnel">${funnel}</div>
           <div class="status" role="status"><h3>${st}</h3>${esc(sx)}</div>${bench}</section>
       </div>${compareCard(d)}`;
@@ -417,26 +415,26 @@
     const s = Math.min(race.step, N), gDone = Math.min(s, kept);
     const exHit = d.exFirst, gHit = firstHit(run.kept);
     const cells = (seq, lim, upto) => seq.map((c, i) => {
-      const cut = i === lim && lim < N ? '<i class="cell cutm" title="vạch beam"></i>' : '';
+      const cut = i === lim && lim < N ? '<i class="cell cutm" title="vạch giữ lại"></i>' : '';
       return `${cut}<i class="${['cell', i < upto ? 's-' + c.res.stage : '', i >= lim ? 'skip' : ''].join(' ')}"></i>`;
     }).join('');
-    const exText = `Đã kiểm tra ${s}/${N}` + (exHit && s >= exHit ? ` · gặp nghiệm ở lần thứ ${exHit}` : '') + (s >= N ? ' · xong, chắc chắn' : '');
-    const gText = `Đã kiểm tra ${gDone}/${kept}` + (gHit && gDone >= gHit ? ` · gặp nghiệm ở lần thứ ${gHit}` : '') + (gDone >= kept ? (kept < N ? ` · dừng, ${N - kept} cầu bị cắt tỉa` : ' · xong, chắc chắn') : '');
+    const exText = `Đã kiểm tra ${s}/${N}` + (exHit && s >= exHit ? ` · gặp lời giải ở lần thứ ${exHit}` : '') + (s >= N ? ' · xong, chắc chắn' : '');
+    const gText = `Đã kiểm tra ${gDone}/${kept}` + (gHit && gDone >= gHit ? ` · gặp lời giải ở lần thứ ${gHit}` : '') + (gDone >= kept ? (kept < N ? ` · dừng, ${N - kept} phương án bị loại bỏ` : ' · xong, chắc chắn') : '');
     const beams = [...new Set([1, 3, 8, 128, k])].sort((a, b) => a - b);
     const trs = beams.map((b) => {
       const r = guided(d, b), hit = firstHit(r.kept);
-      return `<tr class="${b === k ? 'on' : ''}"><th scope="row">Dẫn đường, beam ${b}</th><td>${r.kept.length}</td><td>${hit || '—'}</td><td>${r.stats.unique}</td><td>${STATUS[r.status]}</td></tr>`;
+      return `<tr class="${b === k ? 'on' : ''}"><th scope="row">Dẫn đường, giữ ${b}</th><td>${r.kept.length}</td><td>${hit || '—'}</td><td>${r.stats.unique}</td><td>${STATUS[r.status]}</td></tr>`;
     }).join('');
-    const key = [['s-structure', 'hỏng cấu trúc'], ['s-normal', 'trượt normal'], ['s-displayed', 'sai cây'], ['s-ok', 'nghiệm'], ['', 'chưa kiểm tra'], ['skip', 'cắt tỉa']].map(([c, t]) => `<span><i class="cell ${c}"></i>${t}</span>`).join('');
+    const key = [['s-structure', 'vẽ sai luật'], ['s-normal', 'cấu trúc sai'], ['s-displayed', 'sai cây'], ['s-ok', 'lời giải'], ['', 'chưa kiểm tra'], ['skip', 'bị loại bỏ']].map(([c, t]) => `<span><i class="cell ${c}"></i>${t}</span>`).join('');
     return `<section class="card compare" id="compare"><h2>So với vét cạn</h2>
-      <p class="sub">Vét cạn (exhaustive.py) không chấm điểm: nó kiểm tra lần lượt cả ${N} cầu theo thứ tự sinh. Bấm Đua để hai máy cùng kiểm tra, mỗi nhịp một cầu.</p>
+      <p class="sub">Vét cạn <span class="tech">exhaustive search, exhaustive.py</span> không chấm điểm: nó kiểm tra lần lượt cả ${N} phương án theo thứ tự sinh. Bấm Đua để hai máy cùng kiểm tra, mỗi nhịp một phương án.</p>
       <div class="row"><button class="main" data-act="race">${race.timer ? SVG(IC.pause, 'icon', true) + ' Tạm dừng' : SVG(IC.play, 'icon', true) + (s >= N ? ' Đua lại' : ' Đua')}</button><button data-act="raceAll" ${s >= N ? 'disabled' : ''}>Xem kết quả</button><button data-act="raceReset">Làm lại</button></div>
-      <div class="lane"><div class="lh"><b>Dẫn đường · beam ${k}</b><span>${gText}</span></div><div class="cells" aria-hidden="true">${cells(run.order, kept, gDone)}</div></div>
+      <div class="lane"><div class="lh"><b>Máy dẫn đường · giữ ${k}</b><span>${gText}</span></div><div class="cells" aria-hidden="true">${cells(run.order, kept, gDone)}</div></div>
       <div class="lane"><div class="lh"><b>Vét cạn</b><span>${exText}</span></div><div class="cells" aria-hidden="true">${cells(d.ex.list, N, s)}</div></div>
       <div class="key">${key}</div>
-      <div class="tablewrap"><table class="cmp"><thead><tr><th scope="col">Cách tìm</th><th scope="col">Cầu phải kiểm tra</th><th scope="col">Gặp nghiệm ở lần</th><th scope="col">Nghiệm tìm được</th><th scope="col">Kết luận</th></tr></thead>
+      <div class="tablewrap"><table class="cmp"><thead><tr><th scope="col">Cách tìm</th><th scope="col">Phương án phải kiểm tra</th><th scope="col">Gặp lời giải ở lần</th><th scope="col">Lời giải tìm được</th><th scope="col">Kết luận</th></tr></thead>
         <tbody><tr><th scope="row">Vét cạn</th><td>${N}</td><td>${exHit || '—'}</td><td>${d.ex.stats.unique}</td><td>${STATUS[d.ex.status]}</td></tr>${trs}</tbody></table></div>
-      <p class="small">Dẫn đường gặp nghiệm sớm và kiểm tra ít cầu hơn, nhưng chỉ chắc chắn khi beam ≥ ${N}. Vét cạn luôn chắc chắn, đổi lại phải kiểm tra hết.</p></section>`;
+      <p class="small">Máy dẫn đường gặp lời giải sớm và kiểm tra ít hơn, nhưng chỉ chắc chắn khi giữ lại đủ ${N} phương án. Vét cạn luôn chắc chắn, đổi lại phải kiểm tra hết.</p></section>`;
   }
 
   // ---------- actions ----------
@@ -447,21 +445,19 @@
     play.checked[c.k] = true;
     play.tickets++;
     gatesFresh = true;
-    if (c.res.stage !== 'ok') play.msg = { at: 'gates', kind: 'bad', text: failMsg(d, c) };
-    else if (d.same) play.msg = { at: 'gates', kind: 'bad', text: 'Cầu này qua được 4 cổng nhưng thừa: hai cây vốn giống nhau nên không cần cầu lai nào (h = 0).' };
-    else win('gates', `Cả 4 cổng đều xanh! Bạn dùng ${play.tickets} vé.`);
+    if (c.res.stage !== 'ok') play.msg = { kind: 'bad', text: failMsg(c) };
+    else if (d.same) play.msg = { kind: 'bad', text: 'Phương án này qua được 4 điều kiện nhưng thừa: hai cây vốn giống nhau nên không cần mũi tên lai nào.' };
+    else win(`Cả 4 điều kiện đều xanh! Bạn dùng ${play.tickets} vé.`);
     tutEvent('check');
   }
 
   function compareNote(d) {
-    const N = d.list.length;
-    if (d.same) return '';
-    if (d.sol) return `Máy dẫn đường gặp nghiệm ở lần kiểm tra thứ ${d.solPos}; vét cạn phải kiểm tra ${d.exFirst} cầu mới gặp, và cả ${N} cầu để chắc chắn.`;
-    return `Muốn kết luận chắc chắn, cả hai máy đều phải kiểm tra hết ${N} cầu.`;
+    if (!d.sol) return '';
+    return `Máy dẫn đường gặp lời giải ở lần kiểm tra thứ ${d.solPos}; vét cạn phải kiểm tra ${d.exFirst} phương án mới gặp, và cả ${d.list.length} phương án để chắc chắn.`;
   }
 
-  function win(at, text) {
-    play.msg = { at, kind: 'ok', text };
+  function win(text) {
+    play.msg = { kind: 'ok', text };
     if (play.won) return;
     play.won = true;
     const lv = level();
@@ -481,22 +477,6 @@
     $('#winNext').focus();
   }
   const hideWin = () => { $('#win').hidden = true; };
-
-  function claim(kind) {
-    const d = data(level());
-    if (kind === 'h0') {
-      if (d.same) return win('claims', 'Đúng! Hai cây chỉ khác thứ tự cành, độ dài nhánh và số hỗ trợ; topology có gốc giống nhau nên h = 0. Máy dẫn đường cũng dừng ngay ở bước đầu (found_h0) mà không chấm cầu nào.');
-      play.tickets++;
-      play.msg = { at: 'claims', kind: 'bad', text: 'Hai cây này khác nhau đấy (tốn 1 vé). So xem mỗi bướm ngồi cạnh ai ở T1 và ở T2.' };
-      return;
-    }
-    if (d.ex.status === 'no_solution') {
-      const s = d.ex.stats, N = s.generated;
-      return win('claims', `Chính xác! Trong ${N} cầu: ${N - s.structure} hỏng cấu trúc, ${s.structure - s.normal} trượt normal, ${s.normal - s.time} trượt thời gian, ${s.time - s.displayed} không kể lại được T2. Máy dẫn đường chỉ được kết luận no_solution khi beam ≥ ${N}, tức không cắt tỉa cầu nào; beam nhỏ hơn thì nó chỉ báo incomplete. Cần nhiều hơn một cầu lai.`);
-    }
-    play.tickets++;
-    play.msg = { at: 'claims', kind: 'bad', text: d.same ? 'Hai cây giống nhau nên không cần cầu nào cả (tốn 1 vé).' : 'Vẫn có một cầu lai qua được cả 4 cổng (tốn 1 vé). Thử tiếp nhé!' };
-  }
 
   function setBridge(c) {
     play.v = edgeId(c.e2); play.u = edgeId(c.e1); play.order = c.order;
@@ -523,17 +503,17 @@
     setBridge(d.list[k - 1]);
     stopTimers();
     tab = 'play';
-    if (!play.won && !d.same) {
+    if (!play.won) {
       play.peek = true;
-      play.msg = { at: 'gates', kind: '', text: `Đã đặt cầu ${bridgeShort(d, d.list[k - 1])} từ máy dẫn đường lên cây. Đã xem máy giải nên màn này tối đa 1 sao.` };
+      play.msg = { kind: '', text: `Đã vẽ phương án ${bridgeShort(d, d.list[k - 1])} từ Máy dẫn đường lên cây. Vì đã xem máy giải nên màn này tối đa 1 sao.` };
     }
   }
 
   function addRandom() {
     const rnd = Math.random;
-    const p = P.randomPuzzle(rnd() < 0.5 ? 4 : 5, rnd, rnd() < 0.25) || P.randomPuzzle(4, rnd, false);
+    const p = P.randomPuzzle(rnd() < 0.5 ? 4 : 5, rnd, false) || P.randomPuzzle(4, rnd, false);
     const k = levels.filter((l) => l.random).length + 1;
-    levels.push({ id: 'rand-' + Date.now(), t1: P.canon(p.t1) + ';', t2: P.canon(p.t2) + ';', name: 'Ngẫu nhiên ' + k, src: 'sinh ngẫu nhiên trong trình duyệt', hint: 'Tìm bướm hay nhóm bướm ngồi ở hai chỗ khác nhau trong T1 và T2.', random: true });
+    levels.push({ id: 'rand-' + Date.now(), t1: P.canon(p.t1) + ';', t2: P.canon(p.t2) + ';', name: 'Ngẫu nhiên ' + k, src: 'sinh ngẫu nhiên trong trình duyệt', hint: 'Tìm bướm hay nhóm loài ngồi ở hai chỗ khác nhau trong hai cây.', random: true });
     goLevel(levels.length - 1);
   }
 
@@ -585,7 +565,6 @@
       case 'check': check(); break;
       case 'clear': play.v = play.u = play.order = null; play.msg = null; break;
       case 'hint': play.hint = Math.min(3, play.hint + 1); break;
-      case 'claim': claim(arg); break;
       case 'mine': setBridge(data(level()).list[+arg - 1]); play.msg = null; break;
       case 'lv': goLevel(+arg); break;
       case 'rand': addRandom(); break;
@@ -604,7 +583,7 @@
       case 'raceReset': if (race.timer) { clearInterval(race.timer); race.timer = null; } race.step = 0; break;
       case 'cand': loadCandidate(+arg); lastAct = null; break;
       case 'tut': tutStart(); return;
-      case 'tutNext': tutGo(1); return;
+      case 'tutNext': if (!TUT[tut.i].wait) tutGo(1); return;
       case 'tutBack': tutGo(-1); return;
       case 'tutSkip': tutEnd(); return;
       default: return;
@@ -632,20 +611,31 @@
     if (tut) tutPlace();
   }
 
-  // ---------- tutorial ----------
+  // ---------- tutorial: read the tree, draw the arrow, scoring, conditions, rules ----------
+  const CHAP = ['Đọc cây gia phả', 'Vẽ mũi tên lai', 'Máy chấm điểm', 'Bốn điều kiện', 'Luật chơi'];
   const TUT = [
-    { text: 'Chào bạn! Mình là Bi. Mỗi màn có hai cây gia phả, T1 và T2, kể hai chuyện họ hàng khác nhau của cùng một đàn bướm. Nếu trong đàn có một con lai thì cả hai chuyện có thể cùng đúng. Mình cùng đi tìm nhé!' },
-    { sel: '#boardCard', text: 'Đây là cây T1. Gốc ở dưới, mỗi bướm đậu trên một ngọn cành. Hai bướm chung một cành là họ hàng gần: ở T1, C gần A nhất.' },
-    { sel: '#targetCard', text: 'Cây T2 lại nói C gần B nhất. Có thể C là con lai: một phần gen của C đến từ dòng A, một phần từ dòng B.' },
-    { sel: '[data-edge="C"]', need: 'C', wait: 'pickV', text: 'Bước 1, chọn con lai: bấm vào cành ngay dưới bướm C. Một chấm hồng tên v sẽ hiện trên cành đó.' },
-    { sel: '[data-edge="B"]', need: 'B', wait: 'pickU', text: 'Bước 2, chọn dòng cho gen: bấm cành ngay dưới bướm B. Mũi tên hồng đi từ u (dòng B) tới v (con lai C) gọi là cầu lai.' },
-    { sel: '#scoreCard', text: 'Thuật toán dẫn đường chưa kiểm tra vội. Nó chấm điểm trước: bỏ cầu ra cây nào, qua cầu ra cây nào, và hai cây đó giống T1, T2 bao nhiêu. Cầu này kể lại đúng cả 2 cây!' },
-    { sel: '#rankLine', text: (d) => { const c = current(d); if (!c) return 'Máy chấm mọi cầu như vậy rồi xếp hạng.'; const t = tiesOf(d, c); return `Máy chấm mọi cầu như vậy rồi xếp hạng. Cầu này đứng hạng ${rankOf(d, c)}/${d.list.length}${t ? `, nhưng còn ${t} cầu khác cùng điểm` : ''}. Điểm cao chỉ là dự đoán, chưa chắc đã đúng.`; } },
-    { sel: '[data-act="check"]', wait: 'check', text: 'Bấm Kiểm tra để đưa cầu qua 4 cổng. Mỗi lần kiểm tra tốn 1 vé, càng ít vé càng nhiều sao. Máy dẫn đường cũng chỉ kiểm tra vài cầu điểm cao nhất.' },
-    { sel: '#gates', text: 'Mỗi cổng hỏi một câu và ghi rõ vì sao qua hay trượt. Máy kiểm tra từ cổng 1, trượt cổng nào thì dừng ở đó. Bấm “Cách chấm” để xem luật của từng cổng.' },
-    { sel: '#claims', text: 'Có màn hai cây vốn giống nhau, có màn không cầu nào đủ. Khi đó hãy bấm một trong hai nút này.' },
-    { sel: '[data-act="tab:solver"]', text: 'Tab Máy dẫn đường cho xem máy chấm điểm cả bảng, giữ top k (beam), kiểm tra, rồi đua với thuật toán vét cạn.' },
-    { text: 'Xong rồi! Bí thì bấm Gợi ý, quên cách chơi thì bấm Hướng dẫn. Chúc bạn chơi vui!' },
+    { ch: 0, text: 'Chào bạn! Mình là Bi. Mình sẽ dẫn bạn đi từng bước: đọc cây gia phả, vẽ một mũi tên lai, xem máy dẫn đường chấm điểm, rồi kiểm tra. Chỉ mất khoảng hai phút thôi.' },
+    { ch: 0, sel: '#boardCard', text: 'Đây là cây thứ nhất: cây gia phả của ba loài bướm A, B, C. Hãy đọc từ dưới lên như một cái cây thật: gốc ở dưới, các cành tách dần, mỗi ngọn cành có một loài bướm đang sống ngày nay.' },
+    { ch: 0, sel: '[data-fork="A,B,C"]', text: 'Đây là gốc: tổ tiên xa nhất, chung của cả A, B và C. Đi từ gốc lên ngọn là đi từ quá khứ tới hôm nay.' },
+    { ch: 0, sel: '[data-fork="A,C"]', text: 'Chỗ cành tách đôi này là tổ tiên chung gần nhất của A và C. Hai loài mọc ra từ cùng một cành là họ hàng gần. Vậy theo cây thứ nhất, C gần A hơn gần B.' },
+    { ch: 0, sel: '#boardChips', text: 'Các loài cùng mọc ra từ một cành gọi là một nhóm loài. Cây thứ nhất có nhóm loài {A, C}. Không tính từng loài lẻ và cả đàn, vì cây nào cũng có những nhóm đó.' },
+    { ch: 0, sel: '#targetCard', text: 'Đây là cây thứ hai, cũng của A, B, C nhưng dựng từ một đoạn gen khác. Ở đây C lại đi cùng B: nhóm loài là {B, C}. Hai cây kể hai chuyện họ hàng khác nhau!' },
+    { ch: 0, text: 'Vì sao hai cây khác nhau? Có thể C là con lai: tổ tiên của C nhận gen từ hai dòng, nên đoạn gen này giống A, đoạn gen kia giống B. Nhiệm vụ của bạn là vẽ một mũi tên lai để một sơ đồ duy nhất kể được cả hai chuyện.' },
+    { ch: 1, sel: '[data-edge="C"]', need: 'C', wait: 'pickV', text: 'Bước 1, chọn con lai: bấm vào cành ngay dưới bướm C. Chấm hồng v sẽ hiện ra, đánh dấu chỗ con lai nhận thêm gen.' },
+    { ch: 1, sel: '[data-edge="B"]', need: 'B', wait: 'pickU', text: 'Bước 2, chọn dòng cho gen: bấm vào cành ngay dưới bướm B. Chấm tím u sẽ hiện ra trên cành đó.' },
+    { ch: 1, sel: '#boardCard', text: 'Mũi tên hồng đi từ u tới v là mũi tên lai: gen chảy từ dòng của B sang C. Cây có thêm mũi tên lai gọi là mạng phát sinh. Mỗi cách chọn hai cành là một phương án lai; với 3 loài có 30 phương án.' },
+    { ch: 2, sel: '#recon', text: 'Một mạng có mũi tên lai tái tạo được hai cây. Bỏ mũi tên đi thì C ở lại với A: ra cây thứ nhất. Đi theo mũi tên thì C sang với B. Đó là hai cây được tái tạo.' },
+    { ch: 2, sel: '#scoreLines', text: 'Máy dẫn đường chấm điểm phương án. ① Hai cây được tái tạo có đúng là cây thứ nhất và cây thứ hai không. ② ③ Điểm giống nhau: số nhóm loài chung chia cho số nhóm loài khác nhau. Phương án này đúng cả hai cây, giống 100%!' },
+    { ch: 2, sel: '#rankLine', text: (d) => { const c = current(d), N = d.list.length; if (!c) return `Máy chấm cả ${N} phương án như vậy rồi xếp hạng.`; const t = tiesOf(d, c); return `Máy chấm cả ${N} phương án như vậy rồi xếp hạng. Phương án của bạn đứng hạng ${rankOf(d, c)}/${N}${t ? `, nhưng còn ${t} phương án khác cùng điểm` : ''}. Điểm cao mới chỉ là dự đoán, chưa chắc đã đúng.`; } },
+    { ch: 2, sel: '[data-act="check"]', wait: 'check', text: 'Máy không kiểm tra kỹ mọi phương án. Nó chỉ giữ lại vài phương án điểm cao nhất, còn lại bị loại bỏ. Bấm Kiểm tra để kiểm tra phương án này. Mỗi lần kiểm tra tốn 1 vé.' },
+    { ch: 3, sel: '#gates', text: 'Phương án phải qua 4 điều kiện, xét lần lượt từ trên xuống: vẽ đúng luật, cấu trúc hợp lệ, đúng thời gian, tái tạo đúng hai cây. Trượt điều kiện nào thì máy dừng ngay ở đó.' },
+    { ch: 3, sel: '#gates .gate', text: 'Mỗi điều kiện có một câu hỏi, và dòng chữ bên dưới giải thích vì sao phương án của bạn qua hay trượt. Bấm “Cách chấm” để xem luật đầy đủ. Chữ nhỏ màu tím là tên gốc trong bài. Lần này cả 4 điều kiện đều xanh!' },
+    { ch: 4, sel: '#rules', text: 'Đây là luật chơi. Mỗi màn có một mũi tên lai đúng; hãy tìm nó với càng ít vé càng tốt. Thắng với 1 vé được 3 sao, 2–3 vé được 2 sao, nhiều hơn được 1 sao.' },
+    { ch: 4, sel: '#myBoard', text: 'Các phương án bạn đã thử được xếp ở đây theo điểm, giống cách máy xếp hàng. Mẹo: xem điểm thì miễn phí, nên hãy thử vài phương án rồi kiểm tra cái điểm cao trước.' },
+    { ch: 4, sel: '[data-act="hint"]', text: 'Bí thì bấm Gợi ý. Gợi ý đầu tiên chỉ là một câu nhắc. Từ gợi ý thứ hai, cành đúng sẽ nhấp nháy, nhưng màn đó chỉ còn tối đa 2 sao.' },
+    { ch: 4, sel: '[data-act="tab:solver"]', text: 'Tab Máy dẫn đường cho xem máy tự làm cả quá trình: chấm điểm 30 phương án, giữ lại vài cái, kiểm tra, rồi đua với cách vét cạn (kiểm tra hết từng cái một).' },
+    { ch: 4, sel: '#glossary', text: 'Quên một từ? Cuối trang có Từ điển nhỏ giải thích mọi từ trong game, kèm tên gốc trong bài.' },
+    { ch: 4, text: 'Xong rồi! Bấm “Chơi thôi” để nhận sao màn 1, rồi sang màn tiếp. Muốn xem lại hướng dẫn thì bấm nút Hướng dẫn ở trên cùng.' },
   ];
 
   function tutStart() {
@@ -659,14 +649,18 @@
   function tutShow() {
     const s = TUT[tut.i];
     $('#tut').hidden = false;
+    $('#tutChap').textContent = `Phần ${s.ch + 1}/${CHAP.length} · ${CHAP[s.ch]}`;
+    $('#tutCount').textContent = `${tut.i + 1}/${TUT.length}`;
+    $('#tutBar').style.width = ((tut.i + 1) / TUT.length) * 100 + '%';
     $('#tutText').textContent = typeof s.text === 'function' ? s.text(data(level())) : s.text;
     $('#tutNudge').hidden = true;
-    $('#tutDots').innerHTML = TUT.map((_, i) => `<i class="${i === tut.i ? 'on' : ''}"></i>`).join('');
     $('#tutNext').hidden = !!s.wait;
     $('#tutNext').textContent = tut.i === TUT.length - 1 ? 'Chơi thôi' : 'Tiếp';
     $('#tutBack').disabled = tut.i === 0 || !!TUT[tut.i - 1].wait;
     const el = s.sel && document.querySelector(s.sel);
-    if (el) el.scrollIntoView({ block: 'center' });
+    // On phones the bubble sits above the target, so scroll the target to just below the bubble.
+    if (el && innerWidth < 600) scrollBy(0, el.getBoundingClientRect().top - ($('#tutBox').offsetHeight + 44));
+    else if (el) el.scrollIntoView({ block: 'center' });
     tutPlace();
     setTimeout(tutPlace, 420);
     if (!s.wait) $('#tutNext').focus({ preventScroll: true });
@@ -683,17 +677,23 @@
       return;
     }
     $('#tutDim').hidden = true; spot.hidden = false;
-    const r = el.getBoundingClientRect(), pad = 8;
-    Object.assign(spot.style, { left: r.left - pad + 'px', top: r.top - pad + 'px', width: r.width + pad * 2 + 'px', height: r.height + pad * 2 + 'px' });
+    const r = el.getBoundingClientRect(), pad = 8, min = 44;
+    let { left, top: rt, width, height } = r;
+    if (width < min) { left -= (min - width) / 2; width = min; }
+    if (height < min) { rt -= (min - height) / 2; height = min; }
+    const bottom = rt + height;
+    Object.assign(spot.style, { left: left - pad + 'px', top: rt - pad + 'px', width: width + pad * 2 + 'px', height: height + pad * 2 + 'px' });
     let top;
-    if (vw < 600) top = r.top + r.height / 2 > vh / 2 ? 12 : vh - bh - 12;
-    else {
-      top = r.bottom + pad + 14;
-      if (top + bh > vh - 12) top = r.top - pad - 14 - bh;
-      if (top < 12) top = Math.min(vh - bh - 12, Math.max(12, r.top + 12));
+    if (vw < 600) {
+      const gap = pad + 10, above = rt - gap - bh, belowTop = bottom + gap;
+      top = above >= 12 ? above : belowTop + bh <= vh - 12 ? belowTop : rt + height / 2 > vh / 2 ? 12 : vh - bh - 12;
+    } else {
+      top = bottom + pad + 14;
+      if (top + bh > vh - 12) top = rt - pad - 14 - bh;
+      if (top < 12) top = Math.min(vh - bh - 12, Math.max(12, rt + 12));
     }
     box.style.top = top + 'px';
-    box.style.left = Math.min(vw - bw - 16, Math.max(16, r.left)) + 'px';
+    box.style.left = Math.min(vw - bw - 16, Math.max(16, left)) + 'px';
   }
   function tutGo(dir) {
     tut.i += dir;
@@ -736,6 +736,9 @@
   }, true);
   addEventListener('resize', () => tutPlace());
   addEventListener('scroll', () => tutPlace(), { passive: true });
+  // Web fonts and late layout shift the page under the spotlight; place it again when they settle.
+  if (window.ResizeObserver) new ResizeObserver(() => tutPlace()).observe(document.body);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => tutPlace());
 
   function start(hot) {
     const saved = (hot && hot.G) || load();
