@@ -78,6 +78,15 @@ the intended case-study topologies; see the article's Figure 2 and the
 supplementary tables. A project-ready Newick pair has not yet been verified
 and is not supplied by this download step.
 
+Update 2026-12-15: supplementary tables S6/S7 in `supplement/tables.xlsx`
+list the MAP species trees (BPP, analysis A01) for each 100/200-locus block,
+indexed i–x as in Figure 2. `scripts/prepare_heliconius_pairs.py` checks this
+file's SHA-256 against the manifest, copies those trees verbatim and selects
+benchmark pairs into `data/processed/heliconius/`. To fetch only the
+supplement, run the downloader with `--supplement-only` (skips the ~300 MB
+archives; the manifest records `verified_this_run` per file and keeps known
+SHA-256 values for files not fetched again).
+
 Before adding that pair to `data/processed/`, record the exact figure or
 table/file location for each topology, an explicit mapping of species labels,
 and the published rooting. If transcription from a figure is required, the

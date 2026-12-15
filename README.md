@@ -46,8 +46,9 @@ docs/proposal/       Proposal
 docs/theory/         Lý thuyết, chứng minh và giả mã
 docs/report/         Báo cáo cuối kỳ
 data/raw/heliconius/ Dữ liệu gốc và thông tin nguồn
-data/processed/     Newick đã chuẩn hóa
-data/simulated/     Dữ liệu mô phỏng, mạng nguồn và seed
+data/processed/     Newick đã chuẩn hóa (heliconius/: cặp cây cho benchmark)
+data/simulated/     Dữ liệu mô phỏng, mạng nguồn và seed (benchmark/: 39 cặp)
+docs/results/       Kết quả benchmark (tables/ do script sinh)
 src/phylo_network/  Các module Python
 tests/fixtures/     Ví dụ nhỏ đã kiểm chứng đáp án
 notebooks/          Demo và phân tích
@@ -63,7 +64,8 @@ Giữ nguyên dữ liệu trong `data/raw/`; lưu dữ liệu đã xử lý ở 
 Hiện dự án có bộ đọc Newick, so sánh topology, kiểm tra mạng và trích displayed trees.
 Đã có tìm kiếm vét cạn cơ sở và tìm kiếm theo cấu trúc heuristic cho tối đa một
 nút lai. Guided search có thể không duyệt đủ ứng viên và trả trạng thái
-`incomplete`; benchmark tổng thể chưa được triển khai.
+`incomplete`. Benchmark hai phương pháp trên 39 cặp Synthetic và 10 cặp cây
+Heliconius đã công bố nằm ở [docs/results](docs/results/README.md).
 
 ## Cài đặt và chạy thử (PowerShell)
 
@@ -225,6 +227,10 @@ Cơ chế đo bộ nhớ sử dụng `tracemalloc`:
 
 Trong trường hợp thứ hai, `None` có nghĩa là hàm không cung cấp số liệu bộ nhớ cực đại độc lập; không được diễn giải giá trị này là 0 byte. Bên gọi cần tự thực hiện phép đo nếu muốn thu thập thống kê bộ nhớ.
 
+Truyền `trace_memory=False` để không bật `tracemalloc`: thời gian không bị
+chậm do đo bộ nhớ và `peak_memory_bytes=None`. Vét cạn ghi
+`candidates_examined` bằng số ứng viên sinh ra vì mọi ứng viên đều được kiểm tra đầy đủ.
+
 ### 5. Kiểm thử và giới hạn hiện tại
 
 Các kiểm thử hồi quy được sử dụng để đối chiếu tính nhất quán của kết quả khi thay đổi thứ tự hai cây đầu vào. Phạm vi kiểm thử bao gồm cả các trường hợp mạng có vị trí lai ghép (reticulation) nằm phía trên gốc.
@@ -239,11 +245,35 @@ Zenodo được Dryad liên kết, đối chiếu SHA-256 của các tệp gốc
 và lưu manifest nguồn/checksum. Các archive lớn không được đưa vào Git.
 
 ```powershell
-.\.venv\Scripts\python.exe scripts/download_heliconius.py
+.\.venv\Scripts\python.exe scripts/download_heliconius.py                    # toàn bộ, ~306 MB
+.\.venv\Scripts\python.exe scripts/download_heliconius.py --supplement-only  # chỉ tables.xlsx và SI PDF
 ```
 
-Đây là dữ liệu gốc của nghiên cứu; cặp Newick tree i/ii cho chương trình
-cần được trích và kiểm chứng riêng trước khi lưu vào `data/processed/`.
+Cây loài đã công bố nằm trong bảng bổ sung S6/S7 (`supplement/tables.xlsx`):
+cây MAP do tác giả ước lượng bằng BPP cho từng khối 100/200 locus. Script
+sau trích các cây đó (không sửa topology, không đổi gốc), thống kê và chọn
+10 cặp có topology đa dạng, bắt đầu từ cặp tree i/ii của đề xuất:
+
+```powershell
+.\.venv\Scripts\python.exe scripts/prepare_heliconius_pairs.py
+```
+
+Kết quả ở [data/processed/heliconius](data/processed/heliconius/README.vi.md):
+10 topology, 6 loài, 45 cặp cùng tập loài; danh sách cặp đã chọn trong
+`selected_pairs.json` để tái lập thực nghiệm.
+
+## Benchmark
+
+```powershell
+.\.venv\Scripts\python.exe scripts/generate_synthetic_benchmark.py  # 39 cặp có seed, ca âm xác nhận bằng vét cạn
+.\.venv\Scripts\python.exe scripts/prepare_heliconius_pairs.py
+.\.venv\Scripts\python.exe scripts/benchmark_search.py              # ghi docs/results/tables/
+```
+
+So sánh Exhaustive Search với Guided Search (beam width 1, 8, 16, 64, 128),
+3 lần mỗi cấu hình, phân biệt có nghiệm / chứng minh không nghiệm / chưa
+kết luận. Định nghĩa cột và cách đo: [docs/results/README.md](docs/results/README.md);
+bảng số liệu: [docs/results/tables/summary.md](docs/results/tables/summary.md).
 
 ## Xuất lại bản Word
 

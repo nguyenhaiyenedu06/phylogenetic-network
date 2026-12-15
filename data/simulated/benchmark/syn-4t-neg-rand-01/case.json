@@ -1,0 +1,23 @@
+{
+  "case_id": "syn-4t-neg-rand-01",
+  "dataset": "synthetic",
+  "taxa": 4,
+  "taxa_group": "3-4 taxa",
+  "kind": "negative_random",
+  "case_seed": 4025453283,
+  "tree_1": "(((D,B),C),A);",
+  "tree_2": "((B,(A,D)),C);",
+  "expected_status": "no_solution",
+  "ground_truth": "exhaustive_no_solution",
+  "source_network": null,
+  "verification": {
+    "method": "exhaustive",
+    "class_mode": "normal",
+    "status": "no_solution",
+    "complete": true,
+    "candidates_generated": 56,
+    "unique_solutions": 0,
+    "general_class_status": "found_h1",
+    "general_class_solutions": 1
+  }
+}

@@ -1,0 +1,7 @@
+﻿Nhóm dữ liệu,Số cặp,Phương pháp,Beam width,c_guided TB,Candidate sinh/chấm TB,Runtime TB (s),Có nghiệm,Recall TB,Cặp hoàn tất,Chứng minh không nghiệm,Chưa kết luận,Kết luận sai,Số cặp tính recall,Candidate sinh TB,Candidate chấm TB,Giảm ứng viên TB (%),Peak memory TB (KiB)
+Heliconius,10,Exhaustive,—,132.0,132.0 / —,0.0598,4,1.000,10,6,0,0,4,132.0,0.0,0.0,1316.2
+Heliconius,10,Guided,1,1.0,132.0 / 132.0,0.0723,0,0.000,0,0,10,0,4,132.0,132.0,99.2,454.0
+Heliconius,10,Guided,8,8.0,132.0 / 132.0,0.0752,4,1.000,0,0,6,0,4,132.0,132.0,93.9,703.3
+Heliconius,10,Guided,16,16.0,132.0 / 132.0,0.0779,4,1.000,0,0,6,0,4,132.0,132.0,87.9,1017.5
+Heliconius,10,Guided,64,64.0,132.0 / 132.0,0.0942,4,1.000,0,0,6,0,4,132.0,132.0,51.5,1189.1
+Heliconius,10,Guided,128,128.0,132.0 / 132.0,0.1031,4,1.000,0,0,6,0,4,132.0,132.0,3.0,1394.9

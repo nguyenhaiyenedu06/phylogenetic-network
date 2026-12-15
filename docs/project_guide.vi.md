@@ -251,6 +251,12 @@ Script ghi lại ba tệp được sinh với nội dung cố định. `random_s
 
 ### 5.3. Mô phỏng lớn hơn — dự kiến
 
+**Cập nhật 15/12/2026:** đã có bộ 39 cặp có seed cho 3–6 loài
+(`scripts/generate_synthetic_benchmark.py`, xem
+[data/simulated/benchmark](../data/simulated/benchmark/README.vi.md)): ca có
+nghiệm sinh từ mạng nguồn, ca âm chỉ nhận khi vét cạn hoàn tất trả
+`no_solution`. Kích thước 8–12 loài vẫn là kế hoạch.
+
 Sinh mạng trước rồi mới trích cây, thay vì lấy hai cây ngẫu nhiên độc lập
 và mặc định chúng luôn có nghiệm một nút lai. Quy trình cần triển khai:
 
@@ -572,8 +578,11 @@ làm kiểm thử thành công khi chưa xác minh lại định nghĩa.
 
 ## 10. Thí nghiệm và benchmark
 
-**Dự kiến.** Benchmark đo hai phương pháp trên cùng trường hợp dữ liệu,
-với cùng điều kiện chạy. Chưa có bảng số liệu hiệu năng trong repository.
+**Đã có bản đầu (15/12/2026).** `scripts/benchmark_search.py` chạy vét cạn
+và Guided Search (beam 1, 8, 16, 64, 128), 3 lần mỗi cấu hình, trên 39 cặp
+Synthetic và 10 cặp Heliconius; kết quả và định nghĩa cột ở
+[docs/results](results/README.md). Các mục dưới đây vẫn là thiết kế đầy đủ
+(nhiều kích thước hơn, 5 lần lặp, giới hạn thời gian) cho các vòng sau.
 
 ### 10.1. Thiết kế thí nghiệm
 
@@ -642,7 +651,12 @@ mô hình với một ví dụ sinh học công bố.
 Theo đề xuất, chọn cây i được dữ liệu nhiễm sắc thể thường ưu tiên và
 cây ii được dữ liệu nhiễm sắc thể Z ưu tiên. Nguồn bài báo, dữ liệu và
 phiên bản tài liệu bổ sung nằm trong [hồ sơ xuất xứ](../data/raw/heliconius/README.vi.md).
-Chưa có cặp Newick đã được xác minh trong `data/processed/`.
+Cập nhật 15/12/2026: cây i/ii và tám topology khác lấy nguyên văn từ bảng
+bổ sung S6/S7 (cây MAP của BPP theo khối locus), 10 cặp được chọn lưu ở
+[data/processed/heliconius](../data/processed/heliconius/README.vi.md).
+Chép từ bảng máy đọc được nên không cần chép từ hình; cặp `hel-i-ii` có
+cùng topology với `tree_i.nwk`/`tree_ii.nwk` nhóm chép từ Hình 2. Hai thành
+viên vẫn nên đối chiếu nhãn loài và chỉ số Hình 2 trước khi đưa vào báo cáo.
 
 ### 11.2. Trích và xác minh cặp Newick — cần thực hiện
 
@@ -674,7 +688,8 @@ bằng bộ kiểm tra độc lập với quyết định chọn ứng viên.
 Nếu có nghiệm, mô tả vị trí nút lai và cách mỗi lựa chọn cạnh cho lại
 từng cây. Nếu tìm kiếm đầy đủ không có nghiệm, chỉ kết luận trong lớp
 mạng đã chọn. Nếu timeout hoặc chỉ dùng heuristic thì chưa kết luận
-được không tồn tại. Chưa có kết quả nào của project cho cặp Heliconius;
+được không tồn tại. Kết quả chạy của project cho 10 cặp nằm trong
+[docs/results/tables](results/tables/summary.md);
 không dùng kết quả công bố của tác giả làm kết quả chạy của chương trình.
 
 <a id="bao-cao"></a>
@@ -791,10 +806,15 @@ Số mục trong bảng theo [đề cương báo cáo](report/outline.tex).
 | Tái dựng mẫu normal | `-m phylo_network tests/fixtures/tree_a.nwk tests/fixtures/tree_b.nwk --search exhaustive` |
 | Tái dựng lớp tổng quát | Thêm `--class-mode general` vào lệnh tìm kiếm |
 | Tạo lại ví dụ cố định | `scripts/generate_demo_data.py` |
-| Tải/kiểm tra dữ liệu nguồn | `scripts/download_heliconius.py` |
+| Tải/kiểm tra dữ liệu nguồn | `scripts/download_heliconius.py` (thêm `--supplement-only` để chỉ lấy bảng bổ sung) |
+| Tái dựng bằng Guided Search | Thay `--search exhaustive` bằng `--search guided --beam-width 16` |
+| Sinh 39 cặp Synthetic | `scripts/generate_synthetic_benchmark.py` |
+| Trích và chọn cặp Heliconius | `scripts/prepare_heliconius_pairs.py` |
+| Chạy benchmark | `scripts/benchmark_search.py` (ghi `docs/results/tables/`) |
 
-Đã có lệnh tìm kiếm vét cạn. Chưa có lệnh tìm kiếm theo cấu trúc, mô phỏng
-ngẫu nhiên hoặc benchmark; các bước đó vẫn là hướng dẫn phát triển.
+Đã có lệnh tìm kiếm vét cạn, Guided Search, sinh dữ liệu Synthetic có seed
+và benchmark (cập nhật 15/12/2026). Mô phỏng 8–12 loài và giới hạn thời gian
+vẫn là hướng dẫn phát triển.
 
 ### 14.3. Định dạng mạng đang dùng
 

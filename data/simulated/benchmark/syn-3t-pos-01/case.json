@@ -1,0 +1,77 @@
+{
+  "case_id": "syn-3t-pos-01",
+  "dataset": "synthetic",
+  "taxa": 3,
+  "taxa_group": "3-4 taxa",
+  "kind": "positive",
+  "case_seed": 1865166898,
+  "tree_1": "(C,(A,B));",
+  "tree_2": "(A,(B,C));",
+  "expected_status": "found_h1",
+  "ground_truth": "source_network",
+  "source_network": {
+    "root": "v0",
+    "nodes": [
+      "A",
+      "B",
+      "C",
+      "h",
+      "u",
+      "v0",
+      "v1"
+    ],
+    "edges": [
+      [
+        "h",
+        "B"
+      ],
+      [
+        "u",
+        "A"
+      ],
+      [
+        "u",
+        "h"
+      ],
+      [
+        "v0",
+        "u"
+      ],
+      [
+        "v0",
+        "v1"
+      ],
+      [
+        "v1",
+        "C"
+      ],
+      [
+        "v1",
+        "h"
+      ]
+    ],
+    "leaf_labels": {
+      "A": "A",
+      "B": "B",
+      "C": "C"
+    },
+    "time_assignment": {
+      "A": 2,
+      "B": 2,
+      "C": 2,
+      "h": 1,
+      "u": 1,
+      "v0": 0,
+      "v1": 1
+    }
+  },
+  "verification": {
+    "method": "exhaustive",
+    "class_mode": "normal",
+    "status": "found_h1",
+    "complete": true,
+    "candidates_generated": 30,
+    "unique_solutions": 1,
+    "source_network_recovered": true
+  }
+}

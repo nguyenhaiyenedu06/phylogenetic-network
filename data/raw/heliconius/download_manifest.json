@@ -1,5 +1,5 @@
 {
-  "retrieved_at_utc": "2026-12-09T08:33:09.998312+00:00",
+  "retrieved_at_utc": "2026-12-15T04:48:26.798558+00:00",
   "dryad_doi": "10.5061/dryad.dfn2z3526",
   "dryad_metadata_version": 161794,
   "dryad_files_api": "https://datadryad.org/api/v2/versions/161794/files",
@@ -20,6 +20,7 @@
       "checksum_algorithm": "sha256",
       "repository_checksum": "370c220b5370f8ab963018e525e9a0021aee7c12d45cfedc18d184c6d9122315",
       "mirror_checksum": "md5:4d65cc4cea26c529d7444b34ca43377f",
+      "verified_this_run": false,
       "sha256": "370c220b5370f8ab963018e525e9a0021aee7c12d45cfedc18d184c6d9122315"
     },
     {
@@ -30,6 +31,7 @@
       "checksum_algorithm": "sha256",
       "repository_checksum": "fcf25aa95c7466f829b6f34b2d42825069509bf9b7de6c4bd88c60c08d87a4e4",
       "mirror_checksum": "md5:2f16d68a622789ee1b01b91725f9825f",
+      "verified_this_run": false,
       "sha256": "fcf25aa95c7466f829b6f34b2d42825069509bf9b7de6c4bd88c60c08d87a4e4"
     },
     {
@@ -40,6 +42,7 @@
       "checksum_algorithm": "sha256",
       "repository_checksum": "8ef7db16fc39d9608f94eabc3f093425d68fca08b343cf0a7cacab46e1eacfaf",
       "mirror_checksum": "md5:2a33c65720ac96472904a7c265261115",
+      "verified_this_run": false,
       "sha256": "8ef7db16fc39d9608f94eabc3f093425d68fca08b343cf0a7cacab46e1eacfaf"
     },
     {
@@ -50,6 +53,7 @@
       "checksum_algorithm": "sha256",
       "repository_checksum": "4827308709ba45680e0c41d13b05e88787d2252ec31c7d6a4ce3555c4cdeb42e",
       "mirror_checksum": "md5:454f346ca1ebe00cd57d19f9a424312e",
+      "verified_this_run": false,
       "sha256": "4827308709ba45680e0c41d13b05e88787d2252ec31c7d6a4ce3555c4cdeb42e"
     },
     {
@@ -60,7 +64,8 @@
       "checksum_algorithm": "sha256",
       "repository_checksum": "41d39f7664760f0339572d20573047c548b2a18d64785808ba7d8a3da65fc33a",
       "mirror_checksum": "md5:0b69a289ef68728269810e4feccbaecf",
-      "sha256": "41d39f7664760f0339572d20573047c548b2a18d64785808ba7d8a3da65fc33a"
+      "sha256": "41d39f7664760f0339572d20573047c548b2a18d64785808ba7d8a3da65fc33a",
+      "verified_this_run": true
     },
     {
       "path": "supplement/erato-gene-flow.SI.pdf",
@@ -69,7 +74,8 @@
       "bytes": 3653789,
       "checksum_algorithm": "md5",
       "repository_checksum": "bf169dc3d4905dfdf55b76417bec6ddc",
-      "sha256": "2f4dcc46e184c47e3308b4d9c5a3afed0850d3a881e168e23bff8abb09f490ea"
+      "sha256": "2f4dcc46e184c47e3308b4d9c5a3afed0850d3a881e168e23bff8abb09f490ea",
+      "verified_this_run": true
     },
     {
       "path": "supplement/tables.xlsx",
@@ -78,7 +84,8 @@
       "bytes": 125971,
       "checksum_algorithm": "md5",
       "repository_checksum": "f1796ce8eafce74f215cb60aab13f077",
-      "sha256": "a20b79ad19d62209c683e4327e2d2ddfa081d52b9a6fe7c7552198fe26c70cda"
+      "sha256": "a20b79ad19d62209c683e4327e2d2ddfa081d52b9a6fe7c7552198fe26c70cda",
+      "verified_this_run": true
     }
   ],
   "unavailable_files": []

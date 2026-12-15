@@ -1,0 +1,218 @@
+{
+  "description": "Heliconius tree pairs from published BPP MAP species trees (tables S6/S7).",
+  "generator": "scripts/prepare_heliconius_pairs.py",
+  "source_sha256": "a20b79ad19d62209c683e4327e2d2ddfa081d52b9a6fe7c7552198fe26c70cda",
+  "selection_rule": "Start with tree i vs tree ii; greedily add pairs that cover unused topologies, then new RF distances, then larger RF distance, then better block support.",
+  "pairs": [
+    {
+      "case_id": "hel-i-ii",
+      "dataset": "heliconius",
+      "taxa": 6,
+      "tree_1_figure2": "i",
+      "tree_2_figure2": "ii",
+      "tree_1": "((Dem, Sar), ((Era, Him), (Sia, Tel)));",
+      "tree_2": "((Dem, Sar), (((Era, Him), Sia), Tel));",
+      "rf_distance": 2,
+      "blocks_b100": [
+        842,
+        761
+      ],
+      "blocks_b200": [
+        457,
+        379
+      ],
+      "selection_reason": "proposal pair: tree i (autosomes) vs tree ii (Z chromosome)",
+      "expected_status": null,
+      "ground_truth": "completed exhaustive search in the benchmark"
+    },
+    {
+      "case_id": "hel-iv-vi",
+      "dataset": "heliconius",
+      "taxa": 6,
+      "tree_1_figure2": "iv",
+      "tree_2_figure2": "vi",
+      "tree_1": "(((Dem, Sar), (Sia, Tel)), (Era, Him));",
+      "tree_2": "((Dem, Sar), (((Era, Him), Tel), Sia));",
+      "rf_distance": 4,
+      "blocks_b100": [
+        30,
+        24
+      ],
+      "blocks_b200": [
+        8,
+        4
+      ],
+      "selection_reason": "covers 2 unused topologies; new RF distance 4",
+      "expected_status": null,
+      "ground_truth": "completed exhaustive search in the benchmark"
+    },
+    {
+      "case_id": "hel-iii-x",
+      "dataset": "heliconius",
+      "taxa": 6,
+      "tree_1_figure2": "iii",
+      "tree_2_figure2": "x",
+      "tree_1": "(((Dem, Sar), Tel), ((Era, Him), Sia));",
+      "tree_2": "((Dem, ((Era, Him), (Sia, Tel))), Sar);",
+      "rf_distance": 6,
+      "blocks_b100": [
+        16,
+        3
+      ],
+      "blocks_b200": [
+        5,
+        0
+      ],
+      "selection_reason": "covers 2 unused topologies; new RF distance 6",
+      "expected_status": null,
+      "ground_truth": "completed exhaustive search in the benchmark"
+    },
+    {
+      "case_id": "hel-v-vii",
+      "dataset": "heliconius",
+      "taxa": 6,
+      "tree_1_figure2": "v",
+      "tree_2_figure2": "vii",
+      "tree_1": "(((Dem, ((Era, Him), Sia)), Tel), Sar);",
+      "tree_2": "(((Dem, Sar), Sia), ((Era, Him), Tel));",
+      "rf_distance": 6,
+      "blocks_b100": [
+        1,
+        1
+      ],
+      "blocks_b200": [
+        1,
+        0
+      ],
+      "selection_reason": "covers 2 unused topologies",
+      "expected_status": null,
+      "ground_truth": "completed exhaustive search in the benchmark"
+    },
+    {
+      "case_id": "hel-viii-ix",
+      "dataset": "heliconius",
+      "taxa": 6,
+      "tree_1_figure2": "viii",
+      "tree_2_figure2": "ix",
+      "tree_1": "(((Dem, Sar), ((Era, Him), Sia)), Tel);",
+      "tree_2": "((Dem, (((Era, Him), Sia), Tel)), Sar);",
+      "rf_distance": 4,
+      "blocks_b100": [
+        3,
+        1
+      ],
+      "blocks_b200": [
+        0,
+        0
+      ],
+      "selection_reason": "covers 2 unused topologies",
+      "expected_status": null,
+      "ground_truth": "completed exhaustive search in the benchmark"
+    },
+    {
+      "case_id": "hel-i-iv",
+      "dataset": "heliconius",
+      "taxa": 6,
+      "tree_1_figure2": "i",
+      "tree_2_figure2": "iv",
+      "tree_1": "((Dem, Sar), ((Era, Him), (Sia, Tel)));",
+      "tree_2": "(((Dem, Sar), (Sia, Tel)), (Era, Him));",
+      "rf_distance": 2,
+      "blocks_b100": [
+        842,
+        30
+      ],
+      "blocks_b200": [
+        457,
+        8
+      ],
+      "selection_reason": "balances RF distance 2; min support 30 blocks",
+      "expected_status": null,
+      "ground_truth": "completed exhaustive search in the benchmark"
+    },
+    {
+      "case_id": "hel-ii-iv",
+      "dataset": "heliconius",
+      "taxa": 6,
+      "tree_1_figure2": "ii",
+      "tree_2_figure2": "iv",
+      "tree_1": "((Dem, Sar), (((Era, Him), Sia), Tel));",
+      "tree_2": "(((Dem, Sar), (Sia, Tel)), (Era, Him));",
+      "rf_distance": 4,
+      "blocks_b100": [
+        761,
+        30
+      ],
+      "blocks_b200": [
+        379,
+        8
+      ],
+      "selection_reason": "balances RF distance 4; min support 30 blocks",
+      "expected_status": null,
+      "ground_truth": "completed exhaustive search in the benchmark"
+    },
+    {
+      "case_id": "hel-i-vi",
+      "dataset": "heliconius",
+      "taxa": 6,
+      "tree_1_figure2": "i",
+      "tree_2_figure2": "vi",
+      "tree_1": "((Dem, Sar), ((Era, Him), (Sia, Tel)));",
+      "tree_2": "((Dem, Sar), (((Era, Him), Tel), Sia));",
+      "rf_distance": 2,
+      "blocks_b100": [
+        842,
+        24
+      ],
+      "blocks_b200": [
+        457,
+        4
+      ],
+      "selection_reason": "balances RF distance 2; min support 24 blocks",
+      "expected_status": null,
+      "ground_truth": "completed exhaustive search in the benchmark"
+    },
+    {
+      "case_id": "hel-viii-x",
+      "dataset": "heliconius",
+      "taxa": 6,
+      "tree_1_figure2": "viii",
+      "tree_2_figure2": "x",
+      "tree_1": "(((Dem, Sar), ((Era, Him), Sia)), Tel);",
+      "tree_2": "((Dem, ((Era, Him), (Sia, Tel))), Sar);",
+      "rf_distance": 6,
+      "blocks_b100": [
+        3,
+        3
+      ],
+      "blocks_b200": [
+        0,
+        0
+      ],
+      "selection_reason": "balances RF distance 6; min support 3 blocks",
+      "expected_status": null,
+      "ground_truth": "completed exhaustive search in the benchmark"
+    },
+    {
+      "case_id": "hel-ii-vi",
+      "dataset": "heliconius",
+      "taxa": 6,
+      "tree_1_figure2": "ii",
+      "tree_2_figure2": "vi",
+      "tree_1": "((Dem, Sar), (((Era, Him), Sia), Tel));",
+      "tree_2": "((Dem, Sar), (((Era, Him), Tel), Sia));",
+      "rf_distance": 2,
+      "blocks_b100": [
+        761,
+        24
+      ],
+      "blocks_b200": [
+        379,
+        4
+      ],
+      "selection_reason": "balances RF distance 2; min support 24 blocks",
+      "expected_status": null,
+      "ground_truth": "completed exhaustive search in the benchmark"
+    }
+  ]
+}

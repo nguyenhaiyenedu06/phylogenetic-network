@@ -1,0 +1,11 @@
+tree_index,figure2_index,newick,canonical,blocks_b100,blocks_b200,chromosomes,regions
+1,i,"((Dem, Sar), ((Era, Him), (Sia, Tel)));","(('Dem','Sar'),(('Era','Him'),('Sia','Tel')));",842,457,1;10;11;12;13;14;15a;15c;16;17;18;19;20;2a;2c;3;4;5;6;7;8;9,coding;noncoding
+2,ii,"((Dem, Sar), (((Era, Him), Sia), Tel));","(('Dem','Sar'),('Tel',('Sia',('Era','Him'))));",761,379,1;10;11;12;13;14;15a;15c;16;17;18;19;20;21;2a;2c;3;4;5;6;7;8,coding;noncoding
+3,iii,"(((Dem, Sar), Tel), ((Era, Him), Sia));","(('Sia',('Era','Him')),('Tel',('Dem','Sar')));",16,5,1;10;19;21;2b,coding;noncoding
+4,iv,"(((Dem, Sar), (Sia, Tel)), (Era, Him));","(('Era','Him'),(('Dem','Sar'),('Sia','Tel')));",30,8,11;12;15a;15b;15c;20;2c;4;5;7,coding;noncoding
+5,v,"(((Dem, ((Era, Him), Sia)), Tel), Sar);","('Sar',('Tel',('Dem',('Sia',('Era','Him')))));",1,1,17,coding
+6,vi,"((Dem, Sar), (((Era, Him), Tel), Sia));","(('Dem','Sar'),('Sia',('Tel',('Era','Him'))));",24,4,1;10;12;13;16;17;18;19;20;6;7;9,coding;noncoding
+7,vii,"(((Dem, Sar), Sia), ((Era, Him), Tel));","(('Sia',('Dem','Sar')),('Tel',('Era','Him')));",1,0,13,coding
+8,viii,"(((Dem, Sar), ((Era, Him), Sia)), Tel);","('Tel',(('Dem','Sar'),('Sia',('Era','Him'))));",3,0,1;18;19,coding
+9,ix,"((Dem, (((Era, Him), Sia), Tel)), Sar);","('Sar',('Dem',('Tel',('Sia',('Era','Him')))));",1,0,14,coding
+10,x,"((Dem, ((Era, Him), (Sia, Tel))), Sar);","('Sar',('Dem',(('Era','Him'),('Sia','Tel'))));",3,0,16;17;20,coding

@@ -1,0 +1,48 @@
+{
+  "source_file": "data/raw/heliconius/supplement/tables.xlsx",
+  "source_sheets": [
+    "S6-msc-a01-b100",
+    "S7-msc-a01-b200"
+  ],
+  "datasets": {
+    "b100": {
+      "table_rows": 132,
+      "block_tree_estimates": 1682,
+      "distinct_topologies": 10,
+      "chromosomal_regions": 25,
+      "block_pairs_same_taxa": 1413721,
+      "block_pairs_same_taxa_different_topology": 769643
+    },
+    "b200": {
+      "table_rows": 91,
+      "block_tree_estimates": 854,
+      "distinct_topologies": 6,
+      "chromosomal_regions": 25,
+      "block_pairs_same_taxa": 364231,
+      "block_pairs_same_taxa_different_topology": 188360
+    }
+  },
+  "distinct_topologies_total": 10,
+  "taxa_per_tree": [
+    6
+  ],
+  "distinct_taxa_sets": 1,
+  "taxa": {
+    "Dem": "Heliconius demeter",
+    "Era": "Heliconius erato demophoon",
+    "Him": "Heliconius himera",
+    "Sar": "Heliconius sara magdalena",
+    "Sia": "Heliconius hecalesia formosus",
+    "Tel": "Heliconius telesiphe telesiphe"
+  },
+  "topology_pairs_total": 45,
+  "topology_pairs_same_taxa": 45,
+  "rf_distance_histogram": {
+    "2": 12,
+    "4": 24,
+    "6": 9
+  },
+  "source_sha256": "a20b79ad19d62209c683e4327e2d2ddfa081d52b9a6fe7c7552198fe26c70cda",
+  "selected_pairs": 10,
+  "selected_topologies_covered": 10
+}

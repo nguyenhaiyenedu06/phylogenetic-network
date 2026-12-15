@@ -1,0 +1,23 @@
+{
+  "case_id": "syn-5t-neg-rand-03",
+  "dataset": "synthetic",
+  "taxa": 5,
+  "taxa_group": "5-6 taxa",
+  "kind": "negative_random",
+  "case_seed": 3934038847,
+  "tree_1": "(B,((A,E),(C,D)));",
+  "tree_2": "((C,(E,(D,B))),A);",
+  "expected_status": "no_solution",
+  "ground_truth": "exhaustive_no_solution",
+  "source_network": null,
+  "verification": {
+    "method": "exhaustive",
+    "class_mode": "normal",
+    "status": "no_solution",
+    "complete": true,
+    "candidates_generated": 90,
+    "unique_solutions": 0,
+    "general_class_status": "no_solution",
+    "general_class_solutions": 0
+  }
+}
