@@ -1,4 +1,4 @@
-# Vườn Bướm Lai
+# ButterflAI
 
 A browser game that illustrates the project's main method, the
 structure-guided search of `src/phylo_network/guided.py`, with exhaustive
@@ -23,43 +23,57 @@ The interface speaks plain Vietnamese and glosses each technical term once
 | Cấu trúc hợp lệ | normal (tree-child, no shortcut) |
 | Chưa kiểm tra hết | incomplete |
 
-The player sees the first tree as a garden tree, with a butterfly on each
-leaf, and the second tree as the target. The first tap picks the hybrid
-(point `v`), the second tap the donor lineage (point `u`), and the game draws
-the arrow `u -> v`. This is the candidate `_build_candidate_from_edge_pair`
-builds; the trunk below the root is the stem edge of its "Mode B".
+The play tab reads in the order of a round. A step bar (pick the hybrid, pick
+the donor, read the score, check) matches numbered cards, and the card of the
+current step is outlined:
 
-Play follows the two phases of `guided_search`:
+- **Bàn vẽ** (left, stays in view while the right column scrolls on a desktop
+  screen): the first tree as a garden tree with a butterfly on each leaf. The
+  first tap picks the hybrid (point `v`), the second the donor lineage (point
+  `u`); a tap on a butterfly picks the branch right below it. Once `v` is
+  picked, hovering a branch shows a faint preview of the arrow. The mascot Bi
+  says what to do next: before a check it reads the free score (a candidate
+  that does not display both trees cannot pass), after a failed check it reads
+  the failed condition and suggests what to try. The arrow `u -> v` is the
+  candidate `_build_candidate_from_edge_pair` builds; the trunk below the root
+  is the stem edge of its "Mode B".
+- **Đề bài**: both input trees side by side with their clusters, the clusters
+  only one tree has in yellow, and a sentence naming them.
+- **③ Máy chấm điểm**: the two displayed trees ("bỏ mũi tên", "theo mũi
+  tên"), each placed under the input tree it should match and marked ✓ or ✗,
+  then the score of `_candidate_guidance_score` (exact matches, then cluster
+  similarity) and the candidate's rank among all candidates. How the score is
+  computed sits behind "Máy chấm thế nào?".
+- **④ Bốn điều kiện**: before a check only the four names; after it, in the
+  order of the code (structure, normality, time consistency, displayed
+  trees), each condition's question, why this candidate passed or failed, and
+  on request the rule it applies.
 
-1. **Score, for free.** Each candidate is scored the way
-   `_candidate_guidance_score` does it: how many of the two input trees appear
-   among its two displayed trees ("bỏ mũi tên" and "theo mũi tên"), then the
-   cluster similarity to each tree. The card shows both displayed trees with
-   their clusters, the score and the candidate's rank among all candidates.
-   The player's candidates are listed sorted by score, like the heap.
-2. **Check, one ticket.** Validation costs a ticket, as the search only
-   validates its top `beam_width` candidates. The four conditions run in the
-   order of the code (structure, normality, time consistency, displayed
-   trees); each states its question, why this candidate passed or failed, and
-   on request the rule it applies.
+Play follows the two phases of `guided_search`: scoring is free, a check costs
+a ticket, as the search only validates its top `beam_width` candidates. Below
+the board, the player's candidates are listed sorted by score, like the heap,
+next to the rules: win with 1 ticket for 3 stars, 2 or 3 tickets for 2 stars,
+more for 1 star; the second hint caps a level at 2 stars, and loading a
+candidate from the solver caps it at 1.
 
-Rules are shown next to the board: win with 1 ticket for 3 stars, 2 or 3
-tickets for 2 stars, more for 1 star; the second hint caps a level at 2 stars,
-and loading a candidate from the solver caps it at 1.
-
-A first-visit tutorial, led by the mascot Bi, has 22 steps in five parts:
-reading a tree (root, forks, leaves, clusters), drawing the arrow, scoring and
-ranking, the four conditions, and the rules. It waits for the player's taps
-where it asks for them, and "Hướng dẫn" replays it.
+A first-visit tutorial, led by Bi, has 22 steps in five parts: reading the
+task and the tree (root, forks, leaves, clusters), drawing the arrow, scoring
+and ranking, the four conditions, and the rules. It waits for the player's
+taps where it asks for them, and "Hướng dẫn" replays it.
 
 The "Máy dẫn đường" tab replays guided search on the current level: generate,
 score and rank all candidates, keep the top `k` (1, 3, 8, 128 or any value),
-and validate the kept ones step by step, with a filter funnel and the final
-status, including when the solution was ranked below the cut. The "So với vét
-cạn" panel races guided search against exhaustive search one check at a time
-and tabulates, for exhaustive search and several `k`, how many candidates are
-checked, when the first solution is met and what can be concluded. Tapping a
-candidate loads it onto the tree.
+and validate the kept ones step by step while Bi narrates each step. The
+ranking shows every candidate as `u → v` with its exact-match count; tapping
+one opens it in "Đang xét", which draws the network, its rank, whether it was
+checked or pruned (and, on request, how it would fare), with a button to load
+it onto the board. "Kết quả" gives the final status, including when the
+solution was ranked below the cut, and a four-row funnel. The "So với vét cạn"
+panel puts guided search and exhaustive search side by side, races them one
+check at a time, and tabulates several `k` on request.
+
+Progress is stored under `butterflai.v1`; stars from the earlier name
+(`vuonbuomlai.v3`) carry over and the new tutorial is shown once.
 
 ## Levels
 
