@@ -59,7 +59,7 @@ Thành viên & Nguyễn Hải Yến (24001728)\\
 Cây phát sinh chủng loài mô tả quan hệ tổ tiên và hậu duệ qua các nhánh. Khi có lai hóa, một nhánh có thể nhận vật liệu di truyền từ hai dòng tổ tiên. Mạng phát sinh chủng loài cho phép biểu diễn mối quan hệ đó. Hai cây khác nhau cũng có thể do các gen có lịch sử khác nhau hoặc do sai số khi dựng cây. Đề tài dùng các cây đã công bố làm đầu vào để kiểm tra xem một mạng có biểu diễn được cả hai hay không.
 
 \paragraph{Mục tiêu.}
-Đầu vào là hai cây nhị phân có gốc trên cùng một tập loài. Nhóm tìm mạng normal, nhất quán về thời gian, biểu diễn được cả hai cây với số nút lai ít nhất trong giới hạn một nút lai. Nhóm cài đặt hai phương pháp, vét cạn và tìm kiếm có hướng dẫn, rồi so sánh chúng trên ba cặp cây nhỏ. Hai cây của nhóm bướm \textit{Heliconius erato-sara} dùng để minh họa cách áp dụng mô hình vào dữ liệu đã công bố~\cite{thaworn2022}.
+Đầu vào là hai cây nhị phân có gốc trên cùng một tập loài. Nhóm tìm mạng normal, nhất quán về thời gian, biểu diễn được cả hai cây với số nút lai ít nhất trong giới hạn một nút lai. Nhóm cài đặt hai phương pháp, vét cạn và tìm kiếm có hướng dẫn, rồi so sánh chúng trên 39 cặp cây nhân tạo từ 3 đến 6 loài và 10 cặp cây \textit{Heliconius}. Hai cây của nhóm bướm \textit{Heliconius erato-sara} dùng để minh họa cách áp dụng mô hình vào dữ liệu đã công bố~\cite{thaworn2022}.
 
 \paragraph{Câu hỏi nghiên cứu.}
 \begin{enumerate}[label=RQ\arabic*.]
@@ -244,7 +244,90 @@ Tìm kiếm có hướng dẫn vẫn chấm điểm đủ $M$ ứng viên nhưng
 
 \section{Dữ liệu và kết quả thực nghiệm}
 \label{sec:experiments}
-\subsection{Các cặp cây dùng trong phép đo thử}
+\subsection{Dữ liệu thực nghiệm}
+Phép đo dùng 49 cặp cây, gồm 39 cặp nhân tạo (synthetic) và 10 cặp \textit{Heliconius}. Script \path{scripts/benchmark_search.py} dựng mọi cặp trong bộ nhớ và không ghi vào \path{data/}. Danh sách cặp, hai cây Newick và kết quả từng lượt chạy được lưu trong \path{docs/results/tables/benchmark_runs.csv}.
+
+\paragraph{Cặp synthetic.}
+Các cặp có từ 3 đến 6 loài, chia thành nhóm 3--4 loài và nhóm 5--6 loài. Mỗi cặp có seed riêng suy ra từ seed chính 20261215, nên có thể sinh lại đúng như cũ. Cặp dương gồm hai cây hiển thị của một mạng ngẫu nhiên. Mạng này được dựng bằng cách thêm một cạnh lai vào một cây ngẫu nhiên. Mạng chỉ được giữ khi là mạng normal, nhất quán thời gian, có đúng một nút lai và hiển thị hai cây khác nhau. Vét cạn phải tìm lại đúng mạng nguồn này, tính đến đẳng cấu.
+
+Cặp âm có hai loại. Loại \texttt{negative\_spr1} ghép một cây ngẫu nhiên với cây thu được sau một phép cắt rồi ghép lại một cây con (SPR) làm đổi cấu trúc. Loại \texttt{negative\_random} ghép hai cây ngẫu nhiên độc lập. Một cặp âm chỉ được giữ khi vét cạn xét hết ứng viên và trả \texttt{no\_solution}. Không có cặp âm 3 loài, vì hai cây 3 loài khác nhau luôn có nghiệm. Hai cặp có cùng cấu trúc cây chỉ được giữ một lần. Bảng~\ref{tab:synthetic-pairs} cho số cặp theo từng nhóm.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{llrrrrr}
+\toprule
+Nhóm & Số loài & Ứng viên $M$ & Dương & Âm SPR & Âm ngẫu nhiên & Tổng\\
+\midrule
+3--4 loài & 3 & 30 & 3 & 0 & 0 & 3\\
+ & 4 & 56 & 6 & 3 & 3 & 12\\
+5--6 loài & 5 & 90 & 6 & 3 & 3 & 12\\
+ & 6 & 132 & 6 & 3 & 3 & 12\\
+\midrule
+Tổng & & & 21 & 9 & 9 & 39\\
+\bottomrule
+\end{tabular}
+\caption[Số cặp synthetic theo số loài và loại cặp]{Số cặp synthetic theo số loài và loại cặp. $M$ là số ứng viên bộ sinh tạo ra cho mỗi cặp. Nguồn: \path{docs/results/tables/benchmark_runs.csv}.}
+\label{tab:synthetic-pairs}
+\end{table}
+
+\paragraph{Nhận xét.}
+Số ứng viên tăng nhanh theo số loài, từ 30 với 3 loài lên 132 với 6 loài, đúng công thức $M=2n(2n-1)$ ở Mục~\ref{sec:methods}. Cặp dương chiếm 21 trong 39 cặp. Ở mỗi mức 4, 5 và 6 loài, hai loại cặp âm có số lượng bằng nhau. Chín cặp \texttt{negative\_spr1} cho thấy hai cây chỉ cách nhau một phép SPR vẫn có thể không có mạng normal, nhất quán thời gian với một nút lai. Nhóm 5--6 loài có 24 cặp, nhiều hơn nhóm 3--4 loài với 15 cặp, nên các giá trị trung bình của toàn bộ synthetic nghiêng về cây lớn hơn.
+
+
+\paragraph{Cặp \textit{Heliconius}.}
+Cặp đầu tiên gồm cây i và cây ii trong Hình 2 của Thawornwattana và cộng sự~\cite{thaworn2022}. Gốc của cả hai cây tách cặp \textit{H.~demeter} và \textit{H.~sara} khỏi bốn loài còn lại. Trong cây i, \textit{H.~hecalesia} gần nhất với \textit{H.~telesiphe}. Trong cây ii, nó nhóm với nhánh gồm \textit{H.~erato} và \textit{H.~himera}.
+
+Hai bản chép Newick, bảng ánh xạ sáu nhãn và lệnh chạy nằm trong \path{data/processed/heliconius/}. Nhóm dùng cấu trúc phân nhánh từ hình và giữ gốc như công bố. Phân tích chi tiết ở Mục~\ref{sec:results} chạy trên hai cây này. Dữ liệu hệ gen gốc và tài liệu bổ sung được lưu riêng theo nguồn và checksum trong \path{data/raw/heliconius/}~\cite{dryad2022,zenododata,zenodosi}.
+
+Trong phép đo, cả mười cặp lấy từ các cây loài MAP do BPP ước lượng, ghi trong bảng bổ sung S6 và S7 (\path{data/raw/heliconius/supplement/tables.xlsx})~\cite{zenodosi}. Script kiểm tra checksum của tệp này trước khi đọc. Mười cặp dùng đủ mười cấu trúc cây, đánh số i đến x theo Hình 2 của bài báo. Cây i và cây ii lấy từ bảng trùng cấu trúc với hai bản chép trong \path{data/processed/heliconius/}. Cặp i và ii được chọn trước. Script chọn tiếp theo cách tham lam: ưu tiên cặp chứa cây chưa dùng, rồi cặp có khoảng cách Robinson--Foulds (RF) còn ít đại diện. RF ở đây là số cụm không tầm thường chỉ có ở một trong hai cây. Mọi cặp đều có 6 loài. Bảng~\ref{tab:heliconius-pairs} liệt kê mười cặp theo thứ tự chọn.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{llcl}
+\toprule
+Mã cặp & Cặp cây & RF & Có nghiệm\\
+\midrule
+\path{hel-i-ii} & i và ii & 2 & Có (\texttt{found\_h1})\\
+\path{hel-iv-vi} & iv và vi & 4 & Không (\texttt{no\_solution})\\
+\path{hel-iii-x} & iii và x & 6 & Không (\texttt{no\_solution})\\
+\path{hel-v-vii} & v và vii & 6 & Không (\texttt{no\_solution})\\
+\path{hel-viii-ix} & viii và ix & 4 & Không (\texttt{no\_solution})\\
+\path{hel-i-iv} & i và iv & 2 & Có (\texttt{found\_h1})\\
+\path{hel-ii-iv} & ii và iv & 4 & Không (\texttt{no\_solution})\\
+\path{hel-i-vi} & i và vi & 2 & Có (\texttt{found\_h1})\\
+\path{hel-viii-x} & viii và x & 6 & Không (\texttt{no\_solution})\\
+\path{hel-ii-vi} & ii và vi & 2 & Có (\texttt{found\_h1})\\
+\bottomrule
+\end{tabular}
+\caption[Mười cặp cây \textit{Heliconius}]{Mười cặp cây \textit{Heliconius} theo thứ tự chọn. Cột cuối là kết quả vét cạn sau khi xét hết 132 ứng viên. Nguồn: \path{docs/results/tables/benchmark_runs.csv}.}
+\label{tab:heliconius-pairs}
+\end{table}
+
+\paragraph{Nhận xét.}
+Mười cặp trải đều ba mức RF: bốn cặp có RF 2, ba cặp có RF 4 và ba cặp có RF 6. RF bằng 2 nghĩa là mỗi cây chỉ có một cụm không có ở cây kia. Trên mười cặp này, chỉ các cặp có RF 2 có nghiệm. Cây i xuất hiện trong ba cặp và cả ba đều có nghiệm. Cây ii xuất hiện trong ba cặp, nhưng cặp ii và iv với RF 4 không có nghiệm.
+
+
+\subsection{Cách đo và chỉ số}
+Mỗi cặp được chạy với sáu cấu hình: vét cạn và tìm kiếm có hướng dẫn với kích thước chùm $k\in\{1,8,16,64,128\}$. Mọi cấu hình dùng chế độ \texttt{normal}. Mỗi cấu hình chạy ba lần trên mỗi cặp, tổng cộng 882 lượt. Thời gian được đo trên phần thân của hàm tìm kiếm, sau khi đã đọc và kiểm tra cây, và không bật \texttt{tracemalloc}. Bộ nhớ đỉnh lấy từ một lần gọi riêng qua hàm công khai có bật \texttt{tracemalloc}, nên chỉ phản ánh phần bộ nhớ Python mà công cụ ghi nhận. Script đối chiếu trạng thái và số nghiệm của hai lần gọi này. Ở mọi cặp và cấu hình, kết quả và số ứng viên trùng nhau qua ba lần lặp.
+
+Với mỗi cặp và cấu hình, script lấy trung vị thời gian và trung vị bộ nhớ đỉnh của ba lần lặp. Bảng tổng hợp lấy trung bình các giá trị theo cặp trên các cặp trong nhóm. Đáp án của cặp dương synthetic là mạng nguồn. Với các cặp khác, đáp án là tập nghiệm của một lượt vét cạn đã xét hết ứng viên. Cả 49 cặp đều có đáp án như vậy. Các chỉ số gồm:
+\begin{itemize}
+\item \emph{Ứng viên sinh ra và được chấm điểm.} Bộ sinh tạo $M=2n(2n-1)$ ứng viên từ cây thứ nhất, tức 30, 56, 90 và 132 ứng viên với 3, 4, 5 và 6 loài. Tìm kiếm có hướng dẫn chấm điểm đủ $M$ ứng viên ở mọi cấu hình.
+\item \emph{Số ứng viên kiểm tra đầy đủ} ($c_{\mathrm{guided}}$). Đây là số ứng viên được đưa vào bước kiểm tra cấu trúc, normal, thời gian và cây hiển thị. Vét cạn đưa cả $M$ ứng viên vào bước này. Tìm kiếm có hướng dẫn chỉ đưa $\min(k,M)$ ứng viên.
+\item \emph{Mức giảm ứng viên}, bằng $100\,(1-c_{\mathrm{guided}}/M)$ phần trăm, lấy trung bình trên các cặp.
+\item \emph{Recall}, là tỉ lệ nghiệm đáp án được tìm lại, đối chiếu theo đẳng cấu. Recall chỉ tính trên các cặp có nghiệm.
+\item \emph{Số cặp hoàn tất}, là số cặp mà cả ba lần chạy đều xét hết ứng viên, không cắt tỉa.
+\item \emph{Số cặp chứng minh không nghiệm}, là số cặp trả \texttt{no\_solution} sau khi xét hết ứng viên. Như đã nêu ở phần quy ước trạng thái, kết luận này chỉ đúng trong phạm vi bộ sinh.
+\item \emph{Số cặp chưa kết luận}, là số cặp không tìm thấy nghiệm và đã cắt tỉa, nên có trạng thái \texttt{incomplete}. Cặp tìm thấy nghiệm sau khi cắt tỉa vẫn được tính là có nghiệm.
+\item \emph{Số cặp kết luận sai}, là số cặp báo có nghiệm khi đáp án không có nghiệm, hoặc trả \texttt{no\_solution} sau khi xét hết khi đáp án có nghiệm.
+\item \emph{Thời gian} (ms) và \emph{bộ nhớ đỉnh} (KiB), đo như trên.
+\end{itemize}
+
+\subsection{Kiểm chứng tính đúng đắn}
+Lệnh \texttt{pytest -q -ra} ngày 14/12/2026 đạt 115/115 kiểm thử trên revision \texttt{7ab6b2e}, trong đó có 12 trường hợp về tìm kiếm có hướng dẫn. Môi trường chạy là Windows, Python 3.14.8, Biopython 1.88, NetworkX 3.6.1 và pytest 9.2.0. Các bản ghi ngày 10/12/2026 được giữ trong \path{results/logs/}.
+
 \begin{table}[htbp]
 \centering
 \begin{tabular}{P{4.4cm}ccP{6.5cm}}
@@ -256,67 +339,84 @@ Mã ca & Số loài & Chế độ & Mục đích\\
 \path{normal-negative} & 4 & normal & Kiểm tra cặp cây dạng sâu bướm không có nghiệm normal một nút lai~\cite{bordewich2026}.\\
 \bottomrule
 \end{tabular}
-\caption{Ba cặp cây dùng để so sánh hai phương pháp.}
+\caption{Ba cặp cây dùng để kiểm chứng tính đúng đắn. Các cặp này không còn dùng để đo hiệu suất.}
+\label{tab:checks}
 \end{table}
 
-\path{scripts/generate_demo_data.py} dựng mạng mẫu và trích hai cây trong \path{data/simulated/one_reticulation_3taxa/}. Bộ sinh dùng cấu hình cố định. Hai cặp còn lại được khai báo cùng cấu hình đo trong \path{scripts/benchmark_search.py}.
-
-\subsection{Dữ liệu \textit{Heliconius}}
-Hai cây đầu vào là cây i và cây ii trong Hình 2 của Thawornwattana và cộng sự~\cite{thaworn2022}. Gốc của cả hai cây tách cặp \textit{H.~demeter} và \textit{H.~sara} khỏi bốn loài còn lại. Trong cây i, \textit{H.~hecalesia} gần nhất với \textit{H.~telesiphe}. Trong cây ii, nó nhóm với nhánh gồm \textit{H.~erato} và \textit{H.~himera}.
-
-Hai bản chép Newick, bảng ánh xạ sáu nhãn và lệnh chạy nằm trong \path{data/processed/heliconius/}. Nhóm dùng cấu trúc phân nhánh từ hình và giữ gốc như công bố. Phân tích chạy trên hai cây này. Dữ liệu hệ gen gốc và tài liệu bổ sung được lưu riêng theo nguồn và checksum trong \path{data/raw/heliconius/}~\cite{dryad2022,zenododata,zenodosi}.
-
-\subsection{Cách đo và chỉ số}
-Với mỗi cặp cây, nhóm chạy vét cạn và ba cấu hình tìm kiếm có hướng dẫn ($k=128$, $8$ và $1$). Mỗi cấu hình chạy ba lần. Bảng kết quả ghi trung vị thời gian và trung vị của mức bộ nhớ Python cực đại trên ba lần chạy. Phép đo bắt đầu sau khi đọc cây. Cả hai phương pháp được đo khi bật \texttt{tracemalloc}, nên thời gian bao gồm chi phí theo dõi và con số bộ nhớ chỉ phản ánh phần Python mà công cụ ghi nhận.
-
-Nhóm ghi riêng số ứng viên sinh ra và số ứng viên được kiểm tra đầy đủ. Ở ca có nghiệm, tập nghiệm vét cạn là mốc để xem phương pháp có hướng dẫn tìm lại được bao nhiêu nghiệm. Việc đối chiếu dựa trên đẳng cấu mạng. Ở ca âm, nhóm xem trạng thái dừng để biết phương pháp đã xét hết các ứng viên hay đã cắt tỉa.
-
-\subsection{Kiểm chứng tính đúng đắn}
-Lệnh \texttt{pytest -q -ra} ngày 14/12/2026 đạt 115/115 kiểm thử trên revision \texttt{7ab6b2e}, trong đó có 12 trường hợp về tìm kiếm có hướng dẫn. Môi trường chạy là Windows, Python 3.14.8, Biopython 1.88, NetworkX 3.6.1 và pytest 9.2.0. Các bản ghi ngày 10/12/2026 được giữ trong \path{results/logs/}.
+\path{scripts/generate_demo_data.py} dựng mạng mẫu và trích hai cây trong \path{data/simulated/one_reticulation_3taxa/}. Bộ sinh dùng cấu hình cố định. Hai cặp còn lại nằm trong bộ kiểm thử, ở \path{tests/test_exhaustive_regressions.py} và \path{tests/test_exhaustive.py}.
 
 Vét cạn phục hồi đúng một mạng normal đẳng cấu với mạng nguồn ba loài. Với cặp hồi quy ba loài khác, chế độ general trả ba lớp nghiệm và giữ nguyên tập nghiệm khi đảo hai đầu vào. Cặp cây dạng sâu bướm bốn loài cho một nghiệm general với $h=1$, còn kết quả normal là \texttt{no\_solution}, phù hợp với phản ví dụ lý thuyết~\cite{bordewich2026}.
 
-\subsection{So sánh hiệu suất hai phương pháp}
+Phép đo mới cho thêm bằng chứng trên 49 cặp. Vét cạn xét hết ứng viên ở cả 49 cặp. Ở 21 cặp dương synthetic, vét cạn tìm lại đúng mạng nguồn. Không lượt nào trong 882 lượt trả nghiệm nằm ngoài đáp án, và không cấu hình nào cho kết luận sai. Mỗi cặp có nghiệm chỉ có một lớp nghiệm. Kết quả này phù hợp với tính duy nhất của mạng normal ở Mục~\ref{sec:theory} và trả lời RQ3 trên dữ liệu đã đo.
+
+\subsection{Kết quả thực nghiệm}
+\label{sec:results}
+Bảng~\ref{tab:performance} tóm tắt kết quả của sáu cấu hình trên hai nhóm dữ liệu. Kết quả chi tiết của dữ liệu nhân tạo, tách theo số loài và theo việc cặp có nghiệm hay không, được trình bày ở Bảng~\ref{tab:synthetic-groups} trong phụ lục.
+
 \begin{table}[htbp]
 \centering
 \small
-\setlength{\tabcolsep}{4.5pt}
-\begin{tabular}{llrrr lrr}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lrrrrrr}
 \toprule
-Ca & Chế độ/$k$ & Sinh & Kiểm tra & Nghiệm & Kết thúc & ms & KiB\\
+ & Số ứng viên & \multicolumn{3}{c}{Trạng thái} & Thời gian & Bộ nhớ đỉnh\\
+\cmidrule(lr){3-5}
+Phương pháp & kiểm tra & Hoàn tất & Vô nghiệm & Chưa kết luận & (ms) & (KiB)\\
 \midrule
-Mẫu 3 loài & Vét cạn & 30 & - & 1 & Đủ & $39{,}9$ & $200{,}2$ \\
- & 128 & 30 & 30 & 1 & Đủ & $93{,}3$ & $335{,}2$ \\
- & 8 & 30 & 8 & 1 & Cắt tỉa & $75{,}6$ & $304{,}5$ \\
- & 1 & 30 & 1 & 0 & Cắt tỉa & $67{,}3$ & $287{,}6$ \\
-Hồi quy & Vét cạn & 30 & - & 3 & Đủ & $60{,}2$ & $353{,}9$ \\
- & 128 & 30 & 30 & 3 & Đủ & $71{,}8$ & $330{,}8$ \\
- & 8 & 30 & 8 & 3 & Cắt tỉa & $86{,}5$ & $310{,}3$ \\
- & 1 & 30 & 1 & 1 & Cắt tỉa & $83{,}6$ & $255{,}1$ \\
-Ca âm & Vét cạn & 56 & - & 0 & Đủ & $96{,}5$ & $494{,}9$ \\
- & 128 & 56 & 56 & 0 & Đủ & $212{,}3$ & $571{,}1$ \\
- & 8 & 56 & 8 & 0 & Cắt tỉa & $181{,}7$ & $437{,}7$ \\
- & 1 & 56 & 1 & 0 & Cắt tỉa & $170{,}2$ & $351{,}7$ \\
+\multicolumn{7}{l}{Dữ liệu nhân tạo (39 cặp; trung bình $87{,}8$ ứng viên mỗi cặp)}\\
+Vét cạn & $87{,}8$ & 39 & 18 & 0 & $26{,}4$ & $798{,}5$\\
+Có hướng dẫn, $k=1$ & $1{,}0$ & 0 & 0 & 33 & $39{,}0$ & $337{,}3$\\
+Có hướng dẫn, $k=8$ & $8{,}0$ & 0 & 0 & 18 & $41{,}0$ & $456{,}2$\\
+Có hướng dẫn, $k=16$ & $16{,}0$ & 0 & 0 & 18 & $42{,}6$ & $609{,}1$\\
+Có hướng dẫn, $k=64$ & $58{,}9$ & 15 & 6 & 12 & $51{,}0$ & $806{,}1$\\
+Có hướng dẫn, $k=128$ & $86{,}6$ & 27 & 12 & 6 & $53{,}6$ & $878{,}1$\\
+\addlinespace
+\multicolumn{7}{l}{Dữ liệu \textit{Heliconius} (10 cặp; 132 ứng viên mỗi cặp)}\\
+Vét cạn & $132{,}0$ & 10 & 6 & 0 & $56{,}4$ & $1312{,}9$\\
+Có hướng dẫn, $k=1$ & $1{,}0$ & 0 & 0 & 10 & $70{,}8$ & $455{,}0$\\
+Có hướng dẫn, $k=8$ & $8{,}0$ & 0 & 0 & 6 & $72{,}8$ & $708{,}8$\\
+Có hướng dẫn, $k=16$ & $16{,}0$ & 0 & 0 & 6 & $75{,}4$ & $1028{,}6$\\
+Có hướng dẫn, $k=64$ & $64{,}0$ & 0 & 0 & 6 & $91{,}3$ & $1201{,}3$\\
+Có hướng dẫn, $k=128$ & $128{,}0$ & 0 & 0 & 6 & $100{,}4$ & $1400{,}7$\\
 \bottomrule
 \end{tabular}
-\caption{Kết quả đo thử. Thời gian và bộ nhớ là trung vị của ba lần chạy. Dấu gạch ngang cho biết CSV không ghi bộ đếm kiểm tra riêng cho vét cạn.}
-\label{tab:pilot}
+\caption[Kết quả so sánh vét cạn và tìm kiếm có hướng dẫn]{Kết quả so sánh vét cạn và tìm kiếm có hướng dẫn với các kích thước chùm $k$ khác nhau. Mỗi cấu hình chạy ba lần trên mỗi cặp. Thời gian và bộ nhớ đỉnh của một cặp là trung vị của ba lần chạy; các giá trị trong bảng là trung bình trên các cặp. Số ứng viên kiểm tra là số ứng viên trung bình mỗi cặp được kiểm tra đầy đủ. Các cột trạng thái cho số cặp: hoàn tất (đã xét hết ứng viên), vô nghiệm (đã xét hết và không có nghiệm) và chưa kết luận (đã cắt tỉa và không tìm thấy nghiệm). Không cấu hình nào cho kết luận sai.}
+\label{tab:performance}
 \end{table}
 
-Nguồn số liệu là \path{results/tables/search_benchmark.csv}. Mọi cấu hình có hướng dẫn đều chấm điểm tất cả ứng viên đã sinh. Ở ca mẫu ba loài, $k=8$ đưa 8 trong 30 ứng viên vào bước kiểm tra đầy đủ và giữ được nghiệm duy nhất. Trung vị thời gian là 75,6\,ms, so với 39,9\,ms của vét cạn. Với $k=1$, chương trình bỏ sót nghiệm ở ca mẫu và chỉ giữ 1 trong 3 nghiệm ở ca hồi quy.
+\paragraph{Tính đúng đắn của kết luận.}
+Trên 49 cặp và sáu cấu hình, không có kết luận sai nào. Mọi mạng mà tìm kiếm có hướng dẫn trả về đều đã qua kiểm tra đầy đủ, nên cắt tỉa không tạo ra nghiệm giả. Khác biệt giữa hai phương pháp chỉ nằm ở tính đầy đủ: tìm kiếm có hướng dẫn có thể bỏ sót nghiệm hoặc dừng ở trạng thái chưa kết luận, nhưng không đưa ra khẳng định sai. Nói cách khác, khi $k<M$, phương pháp này đúng đắn (sound) nhưng không đầy đủ (complete).
 
-Với ca âm, $k=128$ đủ giữ mọi ứng viên và trả \texttt{no\_solution}. Hai chùm nhỏ cũng trả danh sách rỗng, nhưng trạng thái là \texttt{incomplete}. Trong cả ba ca, tìm kiếm có hướng dẫn chạy chậm hơn vét cạn ở mọi kích thước chùm đã thử. Trích cây và xếp hạng ứng viên tốn thêm thời gian trước khi cắt tỉa.
+\paragraph{Kích thước chùm và khả năng tìm lại nghiệm (RQ2).}
+Chùm nhỏ giảm mạnh số ứng viên phải kiểm tra đầy đủ. Với $k=1$, mỗi cặp chỉ có một ứng viên được kiểm tra, trong khi vét cạn kiểm tra trung bình $87{,}8$ ứng viên ở dữ liệu nhân tạo và 132 ứng viên ở dữ liệu \textit{Heliconius}. Đổi lại, $k=1$ chỉ tìm lại nghiệm ở 6 trong 21 cặp nhân tạo có nghiệm và không tìm được nghiệm nào trong bốn cặp \textit{Heliconius} có nghiệm. Từ $k=8$, mọi nghiệm đều được tìm lại, nghĩa là ở mọi cặp có nghiệm, nghiệm nằm trong tám ứng viên có điểm cao nhất.
 
-\subsection{Kết quả trên \textit{Heliconius}}
-Vét cạn ở chế độ normal sinh 132 ứng viên. Có 88 ứng viên qua kiểm tra cấu trúc, 44 qua điều kiện normal và thời gian, và một mạng hiển thị cả hai cây. Kết quả là \texttt{found\_h1}, với $h=1$.
+Hàm điểm ở Mục~\ref{sec:guided} giải thích hiện tượng này. Nghiệm hiển thị đúng cả hai cây đầu vào nên đạt điểm tối đa. Khi $k=1$ bỏ sót nghiệm, ứng viên đứng đầu cũng phải đạt điểm tối đa, tức cũng hiển thị cả hai cây, nhưng vi phạm ít nhất một điều kiện kiểm tra. Vì hàm điểm chỉ dựa trên cây hiển thị, mọi ứng viên hiển thị cả hai cây đều đồng hạng với nghiệm. Do đó, chùm chỉ chắc chắn giữ được nghiệm khi $k$ không nhỏ hơn số ứng viên đồng hạng này. Tóm lại cho RQ2, số ứng viên được giữ lại quyết định số lượt kiểm tra đầy đủ và khả năng tìm lại nghiệm; trên dữ liệu đã đo, $k=8$ đủ để tìm lại mọi nghiệm.
+
+\paragraph{Khả năng chứng minh vô nghiệm.}
+Cắt tỉa làm mất khả năng kết luận rằng bài toán vô nghiệm. Vét cạn chứng minh không có nghiệm cho cả 24 cặp vô nghiệm, gồm 18 cặp nhân tạo và 6 cặp \textit{Heliconius}. Tìm kiếm có hướng dẫn chỉ hoàn tất khi $k\ge M$. Với $k\le 16$, không cặp nào hoàn tất, nên mọi cặp vô nghiệm đều dừng ở trạng thái chưa kết luận. Với $k=64$, chỉ các cặp 3 và 4 loài hoàn tất, vì $M$ bằng 30 và 56. Với $k=128$, có thêm các cặp 5 loài với $M=90$. Các cặp 6 loài có $M=132>128$, nên ngay cả $k=128$ cũng không hoàn tất trên 12 cặp nhân tạo 6 loài và cả 10 cặp \textit{Heliconius}. Vì $M=2n(2n-1)$ tăng theo bình phương số loài, mọi giá trị $k$ cố định đều trở nên nhỏ hơn $M$ khi cây đủ lớn. Như vậy, muốn khẳng định hai cây không có nghiệm, cần dùng vét cạn hoặc chọn $k\ge M$, khi đó tìm kiếm có hướng dẫn không còn cắt tỉa.
+
+\paragraph{Kết quả trên dữ liệu \textit{Heliconius} (RQ4).}
+Với cặp i và ii, vét cạn ở chế độ normal sinh 132 ứng viên. Có 88 ứng viên qua kiểm tra cấu trúc, 44 qua điều kiện normal và thời gian, và một mạng hiển thị cả hai cây. Kết quả là \texttt{found\_h1}, với $h=1$.
 
 Trong mạng nghiệm, đỉnh lai dẫn đến lá \texttt{Sia}. Một cha của nó cũng dẫn tới \texttt{Tel}, còn cha kia dẫn tới cặp \texttt{Era} và \texttt{Him}. Giữ cạnh vào từ cha thứ nhất cho cây i. Giữ cạnh vào từ cha thứ hai cho cây ii. Trong phép gán thời gian do chương trình tìm được, hai cha và đỉnh lai cùng ở mốc 2. Vì hai cây đầu vào khác nhau, cần ít nhất một nút lai để biểu diễn cả hai. Mạng tìm được có đúng một nút lai nên đạt tối ưu.
+
+Trên cả mười cặp, vét cạn xét hết 132 ứng viên. Bốn cặp có nghiệm là i và ii, i và iv, i và vi, ii và vi; mỗi cặp có đúng một lớp nghiệm với $h=1$. Sáu cặp còn lại không có nghiệm. Tìm kiếm có hướng dẫn với $k\ge 8$ tìm lại cả bốn nghiệm nhưng không hoàn tất ở cặp nào. Cả bốn cặp có nghiệm đều có RF bằng 2, còn mọi cặp có RF bằng 4 hoặc 6 đều không có nghiệm. Quan sát này phù hợp với cấu trúc của mạng một nút lai: hai cây hiển thị của mạng chỉ khác nhau ở vị trí gắn của nhánh nằm dưới đỉnh lai. Tuy vậy, RF không phải tiêu chí quyết định. Trong dữ liệu nhân tạo, 6 trong 21 cặp có nghiệm có RF bằng 4 hoặc 8, còn 9 cặp \texttt{negative\_spr1} chỉ cách nhau một phép SPR mà vẫn không có nghiệm. Vì vậy, quan hệ giữa RF và sự tồn tại nghiệm ở đây chỉ mang tính mô tả cho mười cặp đã chọn.
+
+Với RQ4, hai cây i và ii có thể cùng được biểu diễn bằng một mạng normal, nhất quán thời gian, với một nút lai. Đây là một kết quả tổ hợp: mạng cho thấy khác biệt giữa hai cây có thể được giải thích bằng một sự kiện lai liên quan đến dòng dẫn tới \texttt{Sia}. Mô hình không ước lượng thời điểm lai hay tỉ lệ đóng góp di truyền, nên không thay thế các phân tích dựa trên dữ liệu hệ gen~\cite{thaworn2022}. Với sáu cặp còn lại, không ứng viên nào của bộ sinh qua đủ các bước kiểm tra. Muốn khẳng định không có mạng như vậy trong toàn bộ lớp mạng, cần chứng minh bộ sinh bao phủ lớp đó.
+
+\paragraph{Chi phí thời gian và bộ nhớ.}
+Tìm kiếm có hướng dẫn chậm hơn vét cạn ở mọi cấu hình và ở từng cặp trong 49 cặp. Trên dữ liệu nhân tạo, thời gian trung bình tăng từ $26{,}4$\,ms của vét cạn lên $39{,}0$\,ms với $k=1$ và $53{,}6$\,ms với $k=128$. Trên dữ liệu \textit{Heliconius}, các con số tương ứng là $56{,}4$\,ms, $70{,}8$\,ms và $100{,}4$\,ms. Nguyên nhân nằm ở cấu trúc chi phí của hai phương pháp. Tìm kiếm có hướng dẫn phải trích cây hiển thị để chấm điểm cả $M$ ứng viên trước khi cắt tỉa. Tính trên mọi lượt chạy với $k=8$, bước chấm điểm chiếm $88{,}2\%$ thời gian, còn bước kiểm tra đầy đủ chỉ chiếm $4{,}6\%$. Ngược lại, vét cạn kiểm tra cấu trúc, điều kiện normal và thời gian trước, rồi mới trích cây cho các ứng viên còn lại. Với cặp i và ii, chỉ 44 trong 132 ứng viên đi tới bước trích cây. Phần kiểm tra mà chùm tiết kiệm được vì vậy nhỏ hơn chi phí chấm điểm phát sinh thêm. Ở kích thước cây đang xét, lợi ích của tìm kiếm có hướng dẫn nằm ở số lượt kiểm tra đầy đủ chứ không ở thời gian chạy. Lợi thế về thời gian chỉ có thể xuất hiện khi kiểm tra đầy đủ một ứng viên tốn kém hơn nhiều so với chấm điểm nó.
+
+Về bộ nhớ, chùm nhỏ có lợi rõ rệt. Với $k=1$, bộ nhớ đỉnh trung bình là $337{,}3$\,KiB so với $798{,}5$\,KiB của vét cạn trên dữ liệu nhân tạo, và $455{,}0$\,KiB so với $1312{,}9$\,KiB trên dữ liệu \textit{Heliconius}. Bộ nhớ tăng theo $k$ vì phương pháp giữ tới $\min(k,M)$ đồ thị để kiểm tra, cùng với bộ đệm kết quả trích cây (Mục~\ref{sec:methods}). Với $k=128$, bộ nhớ đỉnh vượt vét cạn ở cả 49 cặp.
+
+\paragraph{Hạn chế của thực nghiệm.}
+Các kết luận trên chỉ áp dụng cho phạm vi đã đo. Cây có tối đa 6 loài, nên $M\le 132$ và vét cạn chỉ mất vài chục mili giây. Dữ liệu gồm 49 cặp, trong đó các cặp \textit{Heliconius} được chọn để đa dạng về cấu trúc chứ không phải mẫu ngẫu nhiên. Thời gian chạy phụ thuộc cài đặt Python và máy đo, nên chỉ nên đọc như so sánh tương đối giữa các cấu hình. Cuối cùng, kết luận vô nghiệm dựa trên giả thiết bộ sinh bao phủ toàn bộ lớp mạng đang xét, điều chưa được chứng minh.
 
 \section*{Kết luận}
 \addcontentsline{toc}{section}{Kết luận}
 Đề tài đã cài đặt hai cách tìm mạng normal, nhất quán về thời gian, từ hai cây có gốc. Vét cạn phục hồi đúng mạng mẫu ba loài và tìm được một mạng có một nút lai cho cặp cây \textit{Heliconius}. Với hai cây khác nhau, một nghiệm hợp lệ có một nút lai đã đạt số nút lai nhỏ nhất.
 
-Trên ba ca đo thử, tìm kiếm có hướng dẫn giảm số ứng viên cần kiểm tra đầy đủ khi chùm đủ hẹp. Chi phí chấm điểm khiến phương pháp này vẫn chạy chậm hơn vét cạn, và chùm chỉ giữ một ứng viên đã bỏ sót nghiệm ở cả hai ca có nghiệm. Bước tiếp theo là chứng minh bộ sinh bao phủ mọi mạng trong phạm vi đang xét và đo trên nhiều kích thước cây hơn. Có thể tạo thêm các cặp có đáp án bằng cách dựng mạng nguồn trước rồi trích hai cây hiển thị.
+Trên 49 cặp cây, tìm kiếm có hướng dẫn với $k=8$ tìm lại mọi nghiệm trong khi chỉ kiểm tra đầy đủ khoảng một phần mười số ứng viên. Tuy vậy, chi phí chấm điểm khiến phương pháp này chạy chậm hơn vét cạn ở mọi kích thước chùm đã thử. Chùm chỉ giữ một ứng viên bỏ sót nghiệm ở 19 trong 25 cặp có nghiệm. Chùm nhỏ hơn số ứng viên cũng không chứng minh được vô nghiệm. Bước tiếp theo là chứng minh bộ sinh bao phủ mọi mạng trong phạm vi đang xét và đo trên cây nhiều loài hơn.
 
 \begin{thebibliography}{9}
 \bibitem{willson2010}
@@ -401,5 +501,58 @@ Giả mã của phép quyết định thời gian đã triển khai:
 Giả mã trích cây đã triển khai: kiểm tra cấu trúc $h\leq1$; liệt kê cạnh cha; với mỗi lựa chọn, sao chép và xóa cạnh không chọn; giữ phần đi từ gốc đến lá mang nhãn; dựng cây theo thứ tự tô pô đảo và bỏ qua đỉnh một con; kiểm tra tập lá/nhị phân; chuẩn hóa, gộp topology trùng và lưu mọi chứng cứ cạnh.
 
 Hồi quy gốc giả dùng mạng có các cạnh $r\to u$, $r\to h$, $u\to A$, $u\to v$, $v\to B$, $v\to h$ và $h\to C$. Mạng này có đường tắt $r\to h$ và thuộc lớp general. Hai cây hiển thị là \texttt{(A,(B,C));} và \texttt{((A,B),C);}. Hai thứ tự đầu vào đều cho ba lớp nghiệm general.
+
+Bảng~\ref{tab:synthetic-groups} tách kết quả synthetic theo số loài và theo việc cặp có nghiệm hay không.
+
+\begin{table}[htbp]
+\centering
+\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+ & Kiểm tra & Giảm & Recall & \multicolumn{3}{c}{Số cặp} & Thời gian & Bộ nhớ\\
+\cmidrule(lr){5-7}
+Cấu hình & TB & (\%) & TB & hoàn tất & vô nghiệm & chưa kết luận & (ms) & (KiB)\\
+\midrule
+\multicolumn{9}{l}{3--4 loài (15 cặp, trung bình $50{,}8$ ứng viên sinh ra)}\\
+Vét cạn & $50{,}8$ & $0{,}0$ & $1{,}000$ & 15 & 6 & 0 & $9{,}8$ & $386{,}8$\\
+$k=1$ & $1{,}0$ & $97{,}9$ & $0{,}111$ & 0 & 0 & 14 & $16{,}4$ & $241{,}5$\\
+$k=8$ & $8{,}0$ & $83{,}2$ & $1{,}000$ & 0 & 0 & 6 & $18{,}1$ & $278{,}4$\\
+$k=16$ & $16{,}0$ & $66{,}5$ & $1{,}000$ & 0 & 0 & 6 & $19{,}3$ & $327{,}1$\\
+$k=64$ & $50{,}8$ & $0{,}0$ & $1{,}000$ & 15 & 6 & 0 & $22{,}2$ & $455{,}4$\\
+$k=128$ & $50{,}8$ & $0{,}0$ & $1{,}000$ & 15 & 6 & 0 & $22{,}0$ & $455{,}4$\\
+\addlinespace
+\multicolumn{9}{l}{5--6 loài (24 cặp, trung bình $111{,}0$ ứng viên sinh ra)}\\
+Vét cạn & $111{,}0$ & $0{,}0$ & $1{,}000$ & 24 & 12 & 0 & $36{,}7$ & $1055{,}9$\\
+$k=1$ & $1{,}0$ & $99{,}1$ & $0{,}417$ & 0 & 0 & 19 & $53{,}1$ & $397{,}1$\\
+$k=8$ & $8{,}0$ & $92{,}5$ & $1{,}000$ & 0 & 0 & 12 & $55{,}4$ & $567{,}2$\\
+$k=16$ & $16{,}0$ & $85{,}1$ & $1{,}000$ & 0 & 0 & 12 & $57{,}3$ & $785{,}3$\\
+$k=64$ & $64{,}0$ & $40{,}2$ & $1{,}000$ & 0 & 0 & 12 & $69{,}0$ & $1025{,}2$\\
+$k=128$ & $109{,}0$ & $1{,}5$ & $1{,}000$ & 12 & 6 & 6 & $73{,}3$ & $1142{,}2$\\
+\addlinespace
+\multicolumn{9}{l}{Cặp có nghiệm (21 cặp, trung bình $83{,}7$ ứng viên sinh ra)}\\
+Vét cạn & $83{,}7$ & $0{,}0$ & $1{,}000$ & 21 & 0 & 0 & $25{,}6$ & $758{,}4$\\
+$k=1$ & $1{,}0$ & $98{,}5$ & $0{,}286$ & 0 & 0 & 15 & $37{,}0$ & $326{,}7$\\
+$k=8$ & $8{,}0$ & $87{,}8$ & $1{,}000$ & 0 & 0 & 0 & $38{,}9$ & $440{,}1$\\
+$k=16$ & $16{,}0$ & $75{,}7$ & $1{,}000$ & 0 & 0 & 0 & $40{,}6$ & $586{,}7$\\
+$k=64$ & $56{,}9$ & $23{,}0$ & $1{,}000$ & 9 & 0 & 0 & $48{,}6$ & $770{,}0$\\
+$k=128$ & $82{,}6$ & $0{,}9$ & $1{,}000$ & 15 & 0 & 0 & $51{,}0$ & $837{,}2$\\
+\addlinespace
+\multicolumn{9}{l}{Cặp không nghiệm (18 cặp, trung bình $92{,}7$ ứng viên sinh ra)}\\
+Vét cạn & $92{,}7$ & $0{,}0$ & -- & 18 & 18 & 0 & $27{,}3$ & $845{,}4$\\
+$k=1$ & $1{,}0$ & $98{,}8$ & -- & 0 & 0 & 18 & $41{,}3$ & $349{,}6$\\
+$k=8$ & $8{,}0$ & $90{,}3$ & -- & 0 & 0 & 18 & $43{,}5$ & $474{,}9$\\
+$k=16$ & $16{,}0$ & $80{,}5$ & -- & 0 & 0 & 18 & $45{,}1$ & $635{,}2$\\
+$k=64$ & $61{,}3$ & $26{,}8$ & -- & 6 & 6 & 12 & $53{,}8$ & $848{,}2$\\
+$k=128$ & $91{,}3$ & $1{,}0$ & -- & 12 & 12 & 6 & $56{,}6$ & $925{,}7$\\
+\bottomrule
+\end{tabular}
+\caption[Kết quả synthetic theo nhóm]{Kết quả trên 39 cặp synthetic theo nhóm, lấy từ \path{docs/results/tables/summary_synthetic.csv}. Thời gian và bộ nhớ của mỗi cặp là trung vị ba lần chạy; các cột còn lại lấy trung bình hoặc đếm trên các cặp trong nhóm. Kiểm tra TB: số ứng viên kiểm tra đầy đủ trung bình. Giảm: tỉ lệ ứng viên không phải kiểm tra so với vét cạn. Vô nghiệm: số cặp chứng minh không nghiệm. Recall chỉ tính trên các cặp có nghiệm.}
+\label{tab:synthetic-groups}
+\end{table}
+
+\paragraph{Nhận xét.}
+Với $k=1$, recall ở nhóm 3--4 loài là $0{,}111$, thấp hơn nhóm 5--6 loài ($0{,}417$). Ở nhóm 3--4 loài, $k=64$ đã hoàn tất cả 15 cặp và cho cùng kết luận với vét cạn. Ở cặp có nghiệm, từ $k=8$ không còn cặp nào chưa kết luận, vì mọi nghiệm đều được tìm thấy. Ở cặp không nghiệm, cả 18 cặp đều chưa kết luận khi $k\le 16$. Với $k=128$ vẫn còn 6 cặp chưa kết luận, đều là cặp 6 loài. Thời gian vét cạn ở nhóm 5--6 loài là $36{,}7$\,ms, gấp khoảng $3{,}7$ lần nhóm 3--4 loài ($9{,}8$\,ms), trong khi số ứng viên trung bình chỉ gấp khoảng $2{,}2$ lần ($111{,}0$ so với $50{,}8$).
+
 
 \end{document}
