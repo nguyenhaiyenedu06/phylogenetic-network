@@ -9,7 +9,7 @@
 \usepackage{booktabs,longtable,array}
 \usepackage{enumitem}
 \usepackage[unicode,hidelinks,hypertexnames=false]{hyperref}
-\hypersetup{pdftitle={Báo cáo MAT3390: Tái dựng mạng phát sinh chủng loài},pdfsubject={Bản cập nhật tiến độ ngày 10/12/2026}}
+\hypersetup{pdftitle={Báo cáo MAT3390: Tái dựng mạng phát sinh chủng loài},pdfsubject={Báo cáo cập nhật ngày 14/12/2026}}
 \renewcommand{\contentsname}{Mục lục}
 \renewcommand{\refname}{Tài liệu tham khảo}
 \renewcommand{\tablename}{Bảng}
@@ -30,63 +30,57 @@
 {\large HỌC PHẦN MAT3390\par}
 {\large NHẬP MÔN TIN SINH HỌC\par}
 \vspace{2cm}
-{\LARGE\bfseries BÁO CÁO PROJECT\par}
+{\LARGE\bfseries BÁO CÁO HỌC PHẦN\par}
 \vspace{1cm}
 {\Large\bfseries Tái dựng mạng phát sinh chủng loài normal, nhất quán thời gian từ hai cây có gốc với tối đa một nút lai\par}
 \vspace{0.7cm}
 {\normalsize Reconstructing Rooted Normal, Time-Consistent Phylogenetic Networks from Two Rooted Trees with at Most One Reticulation\par}
 \vspace{1.5cm}
 \begin{tabular}{ll}
-Giảng viên hướng dẫn: & \rule{7cm}{0.4pt}\\[0.5cm]
-Nhóm thực hiện: & \rule{7cm}{0.4pt}\\[0.5cm]
-Thành viên 1, MSSV: & \rule{7cm}{0.4pt}\\[0.4cm]
-Thành viên 2, MSSV: & \rule{7cm}{0.4pt}\\[0.4cm]
-Thành viên 3, MSSV: & \rule{7cm}{0.4pt}\\[0.4cm]
-Thành viên 4, MSSV: & \rule{7cm}{0.4pt}
+Giảng viên hướng dẫn & Nguyễn Thị Hồng Minh\\[0.3cm]
+Nhóm thực hiện & Gr01\\[0.3cm]
+Thành viên & Nguyễn Hải Yến (24001728)\\
+           & Nguyễn Quốc Hiệu (23001520)\\
+           & Mai Ngọc Linh (24001681)\\
+           & Đỗ Thị Mây (23001536)
 \end{tabular}
 \vfill
-{\normalsize Bản cập nhật tiến độ ngày 10/12/2026\par}
-{\normalsize Đã có tái dựng vét cạn cơ sở và 103 kiểm thử; chưa có benchmark đầy đủ\par}
+{\normalsize Bản cập nhật ngày 14/12/2026\par}
+
 \end{titlepage}
 
 \pagenumbering{roman}
-\section*{Phạm vi bản cập nhật}
-Báo cáo ghi nhận trạng thái project ngày 10/12/2026 sau khi kéo bản tìm kiếm vét cạn và sửa các lỗi hồi quy. Đã có đọc cây, kiểm tra mạng, trích displayed trees, tái dựng vét cạn cơ sở và loại nghiệm đẳng cấu. Tìm kiếm theo cấu trúc chung, mô phỏng ngẫu nhiên, benchmark, xác minh cặp cây và ứng dụng Heliconius vẫn là công việc tiếp theo. Thông tin giảng viên, thành viên và MSSV cần được nhóm điền theo thực tế trước khi nộp.
-
-Mã được kiểm chứng là các bản sửa cục bộ chưa commit trên revision nền \texttt{853e35f}. Bản ghi mới lưu SHA-256 từng tệp nguồn và kiểm thử để nhận diện chính xác trạng thái này. Không gán kết quả bản vá cho riêng revision nền; 103 kiểm thử đạt không thay thế chứng minh tính đầy đủ của bộ sinh.
-
 \section*{Tóm tắt}
-Project xét tái dựng mạng phát sinh chủng loài nhị phân có gốc, normal và nhất quán thời gian, biểu diễn hai cây trên cùng tập loài với tối đa một nút lai. Đã triển khai đọc và chuẩn hóa Newick, kiểm tra mạng, trích displayed trees và tìm kiếm vét cạn cơ sở với loại trùng đẳng cấu. Ngoài chế độ normal, chương trình có lớp tổng quát đối chứng chỉ yêu cầu cấu trúc nhị phân. Bản sửa xử lý gốc giả, bảo toàn phiên theo dõi bộ nhớ và kiểm tra tham số API/CLI. Lượt kiểm thử ngày 10/12/2026 đạt 103/103 trường hợp; ví dụ normal được phục hồi đúng đến đẳng cấu và một cặp ba loài cho ba nghiệm tổng quát giống nhau khi đảo đầu vào. Trường hợp âm bốn loài được đối chiếu với đáp án lý thuyết. Bảy tệp nguồn Heliconius đã có checksum, nhưng cặp Newick chưa được xác minh. Chưa có guided search, mô phỏng ngẫu nhiên lớn hoặc benchmark hai phương pháp. Kết quả hiện tại kiểm chứng hoạt động trên các trường hợp đã xét, chưa phải chứng minh đầy đủ cho mọi đầu vào hoặc bằng chứng lai hóa thực tế.
+Đề tài tìm mạng phát sinh chủng loài normal, nhất quán thời gian, biểu diễn hai cây nhị phân có gốc trên cùng tập loài. Mô hình cho phép tối đa một nút lai. Nhóm cài đặt hai phương pháp: vét cạn và tìm kiếm có hướng dẫn. Phương pháp thứ hai chấm điểm mọi ứng viên và chỉ kiểm tra đầy đủ các ứng viên xếp hạng cao nhất.
 
-\textbf{Từ khóa:} mạng phát sinh chủng loài; normal network; time-consistency; reticulation; displayed trees.
+Bộ kiểm thử đạt 115/115 trường hợp. Trên ba cặp cây nhỏ, việc giữ ít ứng viên giúp giảm số lượt kiểm tra đầy đủ. Tuy vậy, cả ba cấu hình tìm kiếm có hướng dẫn đều chậm hơn vét cạn. Khi chỉ giữ một ứng viên, chương trình bỏ sót nghiệm ở cả hai cặp có nghiệm. Với hai cây \textit{Heliconius} chép từ Hình 2 của Thawornwattana và cộng sự~\cite{thaworn2022}, vét cạn tìm được một mạng normal, nhất quán thời gian, có một nút lai.
+
+\textbf{Từ khóa} \quad Mạng phát sinh chủng loài, mạng normal, nút lai, cây hiển thị, tìm kiếm có hướng dẫn.
+
+\begingroup
+\footnotesize
+\setlength{\parskip}{0pt}
 \tableofcontents
+\endgroup
 \clearpage
 \pagenumbering{arabic}
 
-\section{Giới thiệu}
-\label{sec:intro}
-\subsection{Bối cảnh sinh học và động cơ nghiên cứu}
-Cây phát sinh chủng loài mô tả quan hệ tổ tiên--hậu duệ dạng phân nhánh. Các quá trình như lai hóa có thể tạo quan hệ cần biểu diễn bằng mạng. Tuy nhiên, bất đồng giữa các cây còn có thể liên quan đến phân ly dòng dõi không hoàn toàn hoặc sai số suy luận; khác biệt topology tự nó chưa chứng minh lai hóa. Nghiên cứu nhóm bướm erato-sara của Heliconius cung cấp một trường hợp các dữ liệu hệ gen hỗ trợ các topology khác nhau~\cite{thaworn2022}. Project dùng các cây đã có làm đầu vào, không thực hiện lại suy luận từ trình tự.
+\section*{Mở đầu}
+\addcontentsline{toc}{section}{Mở đầu}
+Cây phát sinh chủng loài mô tả quan hệ tổ tiên và hậu duệ qua các nhánh. Khi có lai hóa, một nhánh có thể nhận vật liệu di truyền từ hai dòng tổ tiên. Mạng phát sinh chủng loài cho phép biểu diễn mối quan hệ đó. Hai cây khác nhau cũng có thể do các gen có lịch sử khác nhau hoặc do sai số khi dựng cây. Đề tài dùng các cây đã công bố làm đầu vào để kiểm tra xem một mạng có biểu diễn được cả hai hay không.
 
-\subsection{Bài toán và mục tiêu}
-Đầu vào là hai cây nhị phân có gốc trên cùng tập loài. Mục tiêu là tìm mạng normal, nhất quán thời gian, biểu diễn cả hai cây với số nút lai nhỏ nhất trong phạm vi $h\leq 1$.
-\begin{itemize}
-\item Xây dựng chương trình tái dựng và bộ kiểm tra nghiệm.
-\item So sánh vét cạn với tìm kiếm dựa trên cấu trúc chung.
-\item Kiểm chứng tính duy nhất trong lớp normal; khảo sát nhiều nghiệm ở lớp tổng quát.
-\item Đánh giá trên dữ liệu mô phỏng và một trường hợp ứng dụng Heliconius.
-\end{itemize}
+\paragraph{Mục tiêu.}
+Đầu vào là hai cây nhị phân có gốc trên cùng một tập loài. Nhóm tìm mạng normal, nhất quán về thời gian, biểu diễn được cả hai cây với số nút lai ít nhất trong giới hạn một nút lai. Nhóm cài đặt hai phương pháp, vét cạn và tìm kiếm có hướng dẫn, rồi so sánh chúng trên ba cặp cây nhỏ. Hai cây của nhóm bướm \textit{Heliconius erato-sara} dùng để minh họa cách áp dụng mô hình vào dữ liệu đã công bố~\cite{thaworn2022}.
 
-\subsection{Câu hỏi nghiên cứu và đóng góp}
+\paragraph{Câu hỏi nghiên cứu.}
 \begin{enumerate}[label=RQ\arabic*.]
-\item Khi nào tồn tại nghiệm trong lớp mạng và giới hạn đang xét?
-\item Khai thác cây con chung giảm số ứng viên và thời gian chạy đến mức nào?
-\item Kết quả có phù hợp với tính duy nhất của mạng normal không?
-\item Hai topology Heliconius được chọn có nghiệm với $h\leq1$ không?
+\item Khi nào hai cây có thể cùng được biểu diễn bằng một mạng trong giới hạn đang xét?
+\item Số ứng viên được giữ lại ảnh hưởng thế nào đến số lượt kiểm tra, thời gian chạy và khả năng tìm lại nghiệm?
+\item Các nghiệm tìm được có phù hợp với định lý về tính duy nhất của mạng normal không?
+\item Hai cây \textit{Heliconius} đã chọn có thể cùng được biểu diễn bằng một mạng normal, nhất quán thời gian, với tối đa một nút lai không?
 \end{enumerate}
-Đã có đặc tả, các module kiểm tra/trích cây, bộ vét cạn cơ sở, loại mạng nghiệm đẳng cấu, ví dụ có đáp án, kiểm thử hồi quy, bộ tải có checksum và tài liệu song ngữ. Các định nghĩa và kết quả nhận dạng normal áp dụng từ tài liệu~\cite{willson2010,bordewich2026}; phần cài đặt và kiểm chứng là sản phẩm project. RQ2 và RQ4 chưa có kết quả; tính đầy đủ của bộ sinh vẫn cần lập luận riêng.
 
-\section{Cơ sở lý thuyết}
+\section{Cơ sở lý thuyết và phát biểu bài toán}
 \label{sec:theory}
 \subsection{Ký hiệu và cây phát sinh chủng loài}
 \begin{center}
@@ -94,26 +88,43 @@ Cây phát sinh chủng loài mô tả quan hệ tổ tiên--hậu duệ dạng 
 \toprule
 Ký hiệu & Ý nghĩa\\
 \midrule
-$X$, $n=|X|$ & Tập nhãn lá và số taxa\\
+$X$, $n=|X|$ & Tập nhãn lá và số loài\\
 $T_1,T_2$ & Hai cây nhị phân có gốc trên $X$\\
 $N=(V,E)$ & Mạng có hướng không chu trình\\
 $h(N)$ & Số đỉnh lai của mạng nhị phân\\
-$\mathcal{D}(N)$ & Tập topology cây được $N$ biểu diễn\\
+$\mathcal{D}(N)$ & Tập cây hiển thị của $N$\\
 \bottomrule
 \end{tabular}
 \end{center}
-Cây nhị phân có gốc trên $X$ có mỗi đỉnh trong đúng hai con và các lá được gán nhãn song ánh với $X$. Clade là tập lá hậu duệ của một đỉnh; cây con treo gồm đỉnh đó cùng các hậu duệ. Hai cây được xem như nhau khi có đẳng cấu bảo toàn hướng, gốc và nhãn lá, không phụ thuộc tên đỉnh trong hoặc thứ tự các con. Ví dụ, \texttt{(A,(B,C));} và \texttt{((C,B),A);} cùng topology có gốc, còn \texttt{(B,(A,C));} thì khác. Khi so sánh, project bỏ qua độ dài nhánh, chú thích, nhãn trong và giá trị hỗ trợ.
+Trong một cây nhị phân có gốc, mỗi đỉnh trong có đúng hai con. Mỗi loài trong $X$ có một lá mang nhãn tương ứng. Tập nhãn của các lá bên dưới một đỉnh gọi là một \emph{cụm}.
+
+Hai cây có cùng cấu trúc phân nhánh nếu ta có thể ghép các đỉnh tương ứng sao cho giữ nguyên hướng cạnh, gốc và nhãn lá. Chẳng hạn, \texttt{(A,(B,C));} và \texttt{((C,B),A);} đều nhóm $B$ với $C$. Trong \texttt{(B,(A,C));}, cặp được nhóm lại là $A$ và $C$. Khi so sánh, chương trình chỉ xét cấu trúc phân nhánh và nhãn lá.
 
 \subsection{Mạng nhị phân và điều kiện normal}
+Mạng phát sinh chủng loài trong đề tài là đồ thị có hướng, không có chu trình. Gốc đi tới được mọi đỉnh. Mạng không có cạnh lặp hoặc cạnh nối một đỉnh với chính nó.
+
+Bậc vào là số cạnh đi vào một đỉnh, còn bậc ra là số cạnh đi ra. Hai giá trị này xác định vai trò của đỉnh.
+
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+Loại đỉnh & Bậc vào & Bậc ra\\
+\midrule
+Gốc & 0 & 2\\
+Đỉnh cây bên trong & 1 & 2\\
+Đỉnh lai & 2 & 1\\
+Lá & 1 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Một mạng được gọi là \emph{normal} khi thỏa hai điều kiện~\cite{willson2010,bordewich2026}.
 \begin{itemize}
-\item Gốc có cặp bậc vào--ra $(0,2)$; lá có $(1,0)$.
-\item Đỉnh cây bên trong có $(1,2)$; đỉnh lai có $(2,1)$.
-\item Mạng không có khuyên, cạnh song song; mọi đỉnh đi tới được từ gốc.
-\item Tree-child: mỗi đỉnh không phải lá có ít nhất một con có bậc vào bằng 1.
-\item Shortcut-free: cạnh $u\to v$ không có đường đi có hướng khác từ $u$ đến $v$.
+\item \emph{Tree-child}. Mỗi đỉnh chưa phải lá có ít nhất một đỉnh con chỉ có một cha.
+\item \emph{Không có đường tắt}. Nếu có cạnh $u\to v$ thì không có đường đi có hướng nào khác từ $u$ đến $v$.
 \end{itemize}
-Mạng normal thỏa mãn tree-child và shortcut-free~\cite{willson2010,bordewich2026}.
-Hình~\ref{fig:networks} minh họa một mạng hợp lệ và một phản ví dụ. Trong mạng hợp lệ, $r$ có con $u$, $u$ có lá $A$, $v$ có lá $B$ và $h$ có lá $C$ làm chứng cứ tree-child; không cạnh nào có đường đi thay thế cùng đầu mút. Trong phản ví dụ, cạnh $r\to h$ là shortcut do đã có đường $r\to u\to h$.
+
+Ở Hình~\ref{fig:networks}(a), $u$ có con $A$ chỉ có một cha. Ta kiểm tra tương tự tại $r$, $v$ và $h$. Hình~\ref{fig:networks}(b) minh họa đường tắt $r\to h$, vì cũng có thể đi từ $r$ qua $u$ để đến $h$.
 
 \begin{figure}[htbp]
 \centering
@@ -144,290 +155,179 @@ Hình~\ref{fig:networks} minh họa một mạng hợp lệ và một phản ví
 \put(36,116){\vector(-1,-1){32}}
 \put(-4,76){\vector(-1,-1){32}}\put(4,76){\vector(1,-1){32}}
 \linethickness{1pt}\put(40,116){\vector(0,-1){72}}\linethickness{0.4pt}
-\put(47,80){\makebox(0,0)[l]{\scriptsize shortcut}}
+\put(47,80){\makebox(0,0)[l]{\scriptsize đường tắt}}
 \put(40,36){\vector(0,-1){25}}
 \put(-40,36){\makebox(0,0){$A$}}\put(40,2){\makebox(0,0){$B$}}
 \end{picture}
-\par\small (b) Cạnh $r\to h$ vi phạm normality.
+\par\small (b) Cạnh $r\to h$ là đường tắt.
 \end{minipage}
 \caption{Mạng ví dụ và phản ví dụ tương ứng với các tệp kiểm thử. Ô vuông biểu thị đỉnh lai.}
 \label{fig:networks}
 \end{figure}
 
 \subsection{Nhất quán thời gian}
-Quy ước cạnh lai là cạnh đi vào đỉnh lai; các cạnh còn lại là cạnh cây. Yêu cầu tồn tại $t:V\to\mathbb{R}$ sao cho
+Cạnh đi vào một đỉnh lai gọi là cạnh lai. Những cạnh còn lại là cạnh cây. Mạng nhất quán về thời gian nếu gán được một mốc $t(v)$ cho mỗi đỉnh $v$ thỏa hai quy tắc sau.
 \[
 \begin{cases}
 t(u)<t(v), & (u,v)\text{ là cạnh cây},\\
 t(u)=t(v), & (u,v)\text{ là cạnh lai}.
 \end{cases}
 \]
-Thời gian chỉ là thứ tự tương đối; các lá không bắt buộc cùng thời điểm. Với Hình~\ref{fig:networks}(a), phép gán $t(r)=0$, $t(u)=t(v)=t(h)=1$, $t(A)=t(B)=t(C)=2$ thỏa mọi ràng buộc. Bộ kiểm tra gộp mỗi đỉnh lai với các cha bằng union-find, rồi lập đồ thị thương từ các cạnh cây. Một cạnh tăng nằm trong cùng lớp hoặc chu trình giữa các lớp tạo mâu thuẫn. Nếu đồ thị thương là DAG, mức đường đi dài nhất gán thời gian nguyên hợp lệ. Ngược lại, chu trình bất đẳng thức nghiêm ngặt sẽ đòi hỏi $t(a)<t(a)$, nên bị loại.
+Trong Hình~\ref{fig:networks}(a), có thể đặt $r$ ở mốc 0, đặt $u$, $v$ và $h$ cùng ở mốc 1, rồi đặt $A$, $B$ và $C$ ở mốc 2. Mỗi cạnh cây đi tới một mốc muộn hơn. Hai cạnh đi vào $h$ nối các đỉnh cùng mốc. Các mốc chỉ thể hiện thứ tự tương đối, và các lá có thể ở những mốc khác nhau.
 
-Normality và thời gian được kiểm tra riêng. Không mặc định chúng cung cấp các trường hợp loại trừ độc lập khi $h\leq1$. Mẫu hai nút lai dùng trong kiểm thử độc lập minh họa chu trình sau gộp lớp dù đồ thị nguồn là DAG; mẫu đó không mở rộng phạm vi nghiệm được chấp nhận.
+Để kiểm tra điều kiện này, chương trình gộp mỗi đỉnh lai và hai cha của nó thành một nhóm cùng thời gian bằng cấu trúc \emph{union-find}. Tiếp theo, các cạnh cây cho biết nhóm nào phải đứng trước nhóm nào. Một cạnh cây nằm trong cùng nhóm hoặc một chu trình giữa các nhóm đều gây mâu thuẫn. Nếu không có mâu thuẫn, chương trình lấy độ dài đường đi dài nhất đến mỗi nhóm làm mốc thời gian.
 
-\subsection{Displayed trees và tính duy nhất}
-Với mỗi lựa chọn đúng một cạnh vào tại mỗi đỉnh lai, bộ trích làm việc trên bản sao, bỏ các cạnh vào còn lại và các nhánh không dẫn đến lá có nhãn. Các đỉnh $(1,1)$ được rút gọn; nếu gốc chỉ còn một con thì lấy con đó làm gốc. Kết quả phải là cây nhị phân trên đúng $X$ trước khi chuẩn hóa topology và loại trùng. Mọi lựa chọn cạnh sinh cùng một topology vẫn được lưu làm chứng cứ, nhưng topology chỉ được đếm một lần.
+\subsection{Cây hiển thị và tính duy nhất}
+Để lấy một cây hiển thị từ mạng, giữ đúng một cạnh đi vào mỗi đỉnh lai. Sau đó bỏ các nhánh không dẫn đến lá có nhãn và rút gọn các đỉnh có một cha, một con. Nếu gốc chỉ còn một con, lấy con đó làm gốc. Bộ trích kiểm tra cây thu được là cây nhị phân trên đúng $X$, rồi chuẩn hóa cấu trúc phân nhánh và gộp các cây trùng nhau. Mỗi cách giữ cạnh vẫn được lưu làm chứng cứ.
 
-Trong Hình~\ref{fig:networks}(a), giữ $u\to h$ cho cây \texttt{((A,C),B);}; giữ $v\to h$ cho cây \texttt{(A,(B,C));}. Khi $h=0$ có một lựa chọn rỗng, trả về chính cây nguồn. Khi $h=1$ có hai lựa chọn, nên nhiều nhất hai topology khác nhau.
+Trong Hình~\ref{fig:networks}(a), giữ $u\to h$ cho cây \texttt{((A,C),B);}, còn giữ $v\to h$ cho cây \texttt{(A,(B,C));}. Một mạng có một nút lai cho nhiều nhất hai cây hiển thị. Vì vậy, nếu hai cây đầu vào khác nhau và mạng hiển thị cả hai, ta có $\mathcal{D}(N)=\{T_1,T_2\}$. Toàn bộ tập cây hiển thị xác định duy nhất mạng normal nhị phân~\cite{willson2010,bordewich2026}. Do đó, bài toán với hai cây khác nhau có nhiều nhất một nghiệm normal trong giới hạn một nút lai, tính đến đẳng cấu bảo toàn nhãn lá.
 
-Với $T_1\not\cong T_2$ và $h(N)=1$, nếu mạng biểu diễn cả hai cây thì $\mathcal{D}(N)=\{T_1,T_2\}$. Kết quả mạng normal được xác định duy nhất bởi toàn bộ tập displayed trees~\cite{bordewich2026} suy ra có nhiều nhất một nghiệm normal một nút lai, đến đẳng cấu bảo toàn nhãn lá.
-
-Lập luận trên dùng việc hai cây bắt buộc khác nhau đã chiếm hết tối đa hai kết quả. Vì vậy, trong trường hợp này điều kiện bao hàm tập cây đầu vào kéo theo đẳng thức tập displayed trees. Không suy rộng hệ quả duy nhất này sang lớp mạng tổng quát hoặc suy ra tính đầy đủ của một bộ sinh ứng viên chưa được chứng minh.
-
-\section{Phát biểu bài toán và quy ước xử lý}
-\label{sec:problem}
-\subsection{Đầu vào, đầu ra và mục tiêu tối ưu}
+\subsection{Phát biểu bài toán}
+Cho hai cây $T_1$ và $T_2$ trên cùng tập loài $X$. Tìm mạng nhị phân normal, nhất quán thời gian $N$ sao cho
 \[
-\min_N h(N)\quad\text{với}\quad
-\{T_1,T_2\}\subseteq\mathcal{D}(N),\qquad h(N)\in\{0,1\},
+\{T_1,T_2\}\subseteq\mathcal{D}(N)
+\quad\text{và}\quad
+h(N)\in\{0,1\},
 \]
-trong đó $N$ là mạng nhị phân normal, nhất quán thời gian trên $X$.
-\begin{itemize}
-\item Nếu $T_1\cong T_2$, trả nghiệm tối ưu $h=0$.
-\item Nếu hai cây khác nhau, tìm nghiệm có $h=1$.
-\item Nếu không có nghiệm, chỉ kết luận trong lớp mạng và giới hạn này.
-\item Đầu ra kèm mạng, displayed trees và thống kê tìm kiếm.
-\end{itemize}
+với $h(N)$ nhỏ nhất. Nếu hai cây có cùng cấu trúc, dùng chính cây đó và được $h=0$. Nếu chúng khác nhau, chương trình tìm một mạng có $h=1$.
 
-\subsection{Điều kiện dữ liệu và giới hạn}
-Mỗi tệp chứa đúng một cây Newick kết thúc bằng dấu chấm phẩy, có ít nhất hai lá mang nhãn chuỗi không rỗng, duy nhất và đúng hai con tại mọi đỉnh trong, kể cả gốc. Hai cây phải cùng tập nhãn phân biệt hoa--thường. Dữ liệu sai bị từ chối; không tự lấy giao tập lá, sửa bí danh hoặc phân giải đa phân. Đỉnh ngoài cùng của Newick là gốc do người dùng cung cấp; chương trình không suy luận gốc sinh học và từ chối dấu \texttt{[\&U]} chỉ cây không có gốc.
+\subsection{Quy ước đầu vào và trạng thái trả về}
+Mỗi tệp chứa một cây Newick kết thúc bằng dấu chấm phẩy. Cây có ít nhất hai lá, nhãn lá phải khác nhau và mỗi đỉnh trong phải có đúng hai con. Hai cây dùng cùng một tập nhãn, có phân biệt chữ hoa và chữ thường. Chương trình lấy đỉnh ngoài cùng trong Newick làm gốc và từ chối cây được đánh dấu không có gốc bằng \texttt{[\&U]}.
 
-API hiện trả \texttt{found\_h0}, \texttt{found\_h1} hoặc \texttt{no\_solution}; giá trị cuối nghĩa là bộ sinh hiện tại đã xét hết ứng viên mà không giữ được nghiệm. Diễn giải thành không tồn tại trong toàn bộ mô hình vẫn phụ thuộc chứng minh bao phủ. Chưa có timeout hoặc trạng thái \texttt{incomplete}; ngoại lệ không được coi là không có nghiệm. CLI có ba cách dùng: so sánh cây, kiểm tra mạng được cung cấp, hoặc tìm kiếm vét cạn từ hai cây.
+Chương trình trả mạng tìm được, các cây hiển thị và thống kê. Trạng thái \texttt{found\_h0} hoặc \texttt{found\_h1} cho biết đã xét hết các ứng viên được sinh và có nghiệm tương ứng. \texttt{no\_solution} cho biết không ứng viên nào qua tất cả bước kiểm tra. Riêng tìm kiếm có hướng dẫn trả \texttt{incomplete} nếu đã cắt tỉa, kể cả khi tìm được nghiệm. Kết luận vô nghiệm trong toàn bộ lớp mạng cần chứng minh bộ sinh đã bao phủ lớp đó.
 
 \section{Thiết kế và cài đặt thuật toán}
 \label{sec:methods}
-\subsection{Quy trình tổng thể và chuẩn hóa cây}
-Luồng đã triển khai là: đọc Newick $\to$ kiểm tra $\to$ chuẩn hóa $\to$ xét $h=0$ $\to$ sinh ứng viên $h=1$ $\to$ kiểm tra $\to$ đối chiếu cây $\to$ loại nghiệm đẳng cấu $\to$ trả kết quả. Bộ tìm kiếm có chế độ \texttt{normal} yêu cầu toàn bộ mô hình và \texttt{general} chỉ yêu cầu cấu trúc nhị phân, dùng làm lớp đối chứng. Chưa có phương pháp theo cấu trúc chung.
+\subsection{Chuẩn hóa và biểu diễn dữ liệu}
+Chương trình đọc cây Newick bằng Biopython. Mỗi lá được mã hóa bằng nhãn của nó. Ở mỗi đỉnh trong, chương trình sắp xếp mã của hai cây con rồi đặt chúng trong ngoặc. Nhờ vậy, việc đổi chỗ hai nhánh con không làm thay đổi mã. Hai cây có cùng mã khi có cùng cấu trúc phân nhánh và cùng nhãn lá.
 
-Cây dùng cấu trúc Biopython. Mã chuẩn của một lá là nhãn được đặt trong dấu nháy; mã đỉnh trong là cặp mã cây con đã sắp xếp, bao bằng ngoặc. Bằng quy nạp theo cây, mã không phụ thuộc thứ tự con và bảo toàn topology có gốc, nhãn lá. Mạng dùng NetworkX \texttt{DiGraph}, lưu gốc trong thuộc tính đồ thị và nhãn trên các lá. JSON được kiểm tra khóa, mã đỉnh, cạnh lặp và đầu mút trước khi tạo đồ thị để tránh tự gộp dữ liệu sai.
+Mạng dùng đồ thị có hướng \texttt{DiGraph} của NetworkX, với gốc lưu ở cấp đồ thị và nhãn lưu ở các lá. Khi đọc mạng từ JSON, chương trình kiểm tra mã đỉnh, đầu mút và cạnh lặp trước khi dựng đồ thị.
 
 \begin{center}
 \begin{tabular}{P{3.5cm}P{10.3cm}}
 \toprule
-Module & Chức năng đã triển khai\\
+Tệp mã nguồn & Chức năng\\
 \midrule
-\path{io.py} & Đọc Newick/JSON, kiểm tra cây, mã chuẩn và so sánh topology.\\
-\path{validators.py} & Kiểm tra cấu trúc, normality, thời gian và toàn bộ mô hình.\\
-\path{displayed.py} & Trích topology khác nhau, lưu cạnh giữ/bỏ và kiểm tra biểu diễn hai cây.\\
+\path{io.py} & Đọc Newick và JSON, kiểm tra cây và so sánh cấu trúc phân nhánh.\\
+\path{validators.py} & Kiểm tra cấu trúc, điều kiện normal và thời gian.\\
+\path{displayed.py} & Trích cây hiển thị và lưu các cạnh đã chọn.\\
 \path{exhaustive.py} & Sinh ứng viên, tìm kiếm cơ sở, loại nghiệm đẳng cấu và thống kê.\\
-\path{__main__.py} & CLI so sánh cây, kiểm tra mạng hoặc tìm kiếm vét cạn.\\
+\path{guided.py} & Chấm điểm ứng viên, giữ nhóm xếp hạng cao và kiểm tra nghiệm.\\
+\path{__main__.py} & Giao diện dòng lệnh để so sánh cây, kiểm tra mạng hoặc tìm nghiệm.\\
 \bottomrule
 \end{tabular}
 \end{center}
 
 \subsection{Tìm kiếm vét cạn}
-\textit{Trạng thái: đã cài đặt và kiểm thử hồi quy trên dữ liệu nhỏ; chưa hoàn tất chứng minh phạm vi đầy đủ.} Phương pháp thực hiện:
+Nếu hai cây có cùng mã, chương trình trả ngay nghiệm $h=0$. Với hai cây khác nhau, vét cạn thử gắn một nút lai vào cây thứ nhất theo các bước sau.
 \begin{enumerate}
-\item Xét các vị trí chia cạnh trên cây đầu vào và thêm cạnh tạo đỉnh lai.
-\item Kiểm tra chu trình, bậc, tập lá và khả năng đi tới từ gốc.
-\item Trong lớp normal, kiểm tra normality và nhất quán thời gian; lớp general bỏ qua hai bộ lọc này.
-\item Sinh displayed trees và đối chiếu hai cây đầu vào.
-\item Loại mạng trùng bằng đẳng cấu bảo toàn gốc, nhãn lá.
+\item Chọn hai cạnh $(a,b)$ và $(c,d)$ trên cây. Chèn $u$ vào cạnh thứ nhất và $v$ vào cạnh thứ hai, rồi thêm $u\to v$ để tạo đỉnh lai $v$. Nếu chọn cùng một cạnh, thử cả hai thứ tự chèn.
+\item Thử thêm các vị trí liên quan đến một cạnh tạm phía trên gốc. Bỏ gốc tạm trước khi kiểm tra ứng viên.
+\item Kiểm tra cấu trúc, rồi trích cây hiển thị để đối chiếu với hai cây đầu vào. Chế độ \texttt{normal} kiểm tra thêm điều kiện normal và nhất quán thời gian trước khi trích cây. Chế độ đối chứng \texttt{general} chỉ yêu cầu cấu trúc nhị phân và khả năng hiển thị hai cây.
+\item Giữ một đại diện cho mỗi lớp mạng đẳng cấu.
 \end{enumerate}
-Với hai cạnh khác nhau $(a,b)$ và $(c,d)$, tạo $a\to u\to b$, $c\to v\to d$ rồi thêm $u\to v$. Cặp cạnh trùng được dựng theo hai thứ tự và để bộ kiểm tra loại cấu trúc sai hoặc chu trình. Nhánh phía trên gốc thêm cạnh tạm; sau dựng ứng viên, bỏ gốc giả và đặt con của nó làm gốc mạng trước kiểm tra. Bản chưa sửa giữ gốc giả bậc ra 1 khiến toàn bộ ứng viên nhánh này bị loại, làm thay đổi tập nghiệm tổng quát khi đảo hai cây. Hồi quy hiện đối chiếu mạng nguồn độc lập và toàn bộ các lớp đẳng cấu của hai thứ tự trên một cặp ba loài.
 
-Việc đã sửa trường hợp này chưa chứng minh bao phủ cho mọi đầu vào. Lập luận còn phải xuất phát từ một mạng nghiệm, xóa cạnh vào đỉnh lai, rút gọn về cây đầu vào và chỉ ra mọi vị trí được bộ sinh dựng lại, kể cả tại gốc. Các kết quả không có nghiệm trong báo cáo được giới hạn ở trường hợp đã có căn cứ độc lập.
+Cạnh tạm dùng để xét trường hợp gốc mạng bị rút gọn khi lấy ra một cây hiển thị. Bộ kiểm thử có một ca riêng để kiểm tra bước này khi đổi thứ tự hai cây đầu vào.
 
-\texttt{SearchResult} chứa trạng thái, $h$ tối ưu nếu tìm thấy, danh sách mạng nghiệm, mã chuẩn khi $h=0$ và \texttt{SearchStats}. Thống kê gồm số ứng viên, số qua từng bộ lọc, số khớp cây, số nghiệm không đẳng cấu, thời gian, bộ nhớ và lý do bị loại. Trong general, số qua normality/thời gian bằng 0 là do không chạy bộ lọc, không phải mọi ứng viên thất bại. Chứng cứ lựa chọn cạnh có thể lấy lại từ bộ trích trên từng nghiệm.
-
-\subsection{Tìm kiếm dựa trên cấu trúc chung}
+\subsection{Tìm kiếm có hướng dẫn}
 \label{sec:guided}
-\textit{Trạng thái: dự kiến, chưa triển khai.} Phương pháp sẽ xác định cây con treo chung, kể cả cây một lá, cắt và rút gọn phần còn lại của hai cây, rồi so sánh cây nền. Nếu cây nền giống nhau, xét các vị trí gắn để tạo ứng viên và dùng cùng bộ kiểm tra. Mỗi quy tắc cắt tỉa cần lập luận không bỏ nghiệm; nếu chưa chứng minh được thì gọi là heuristic. Tập nghiệm phải được đối chiếu với phương pháp cơ sở trên dữ liệu nhỏ trước khi đánh giá hiệu suất.
+Phương pháp này dùng cùng bộ sinh với vét cạn. Với mỗi ứng viên, chương trình trích các cây hiển thị và đếm số cây khớp chính xác với đầu vào. Nếu hai ứng viên có cùng số cây khớp, chương trình so sánh các cụm. Chỉ những cụm có ít nhất hai lá và nhỏ hơn tập $X$ được dùng để chấm điểm.
 
-\subsection{Bộ kiểm tra và loại trùng nghiệm}
-\texttt{validate\_structure} kiểm tra loại đồ thị đơn có hướng, khuyên, chu trình, gốc duy nhất, khả năng đi tới, bậc, nhãn lá và giới hạn một đỉnh lai. \texttt{validate\_normality} yêu cầu tree-child và thử khả năng đi tới khi bỏ từng cạnh để phát hiện shortcut. \texttt{validate\_time\_consistency} quyết định các ràng buộc thời gian và trả chứng nhận nguyên; nếu đầu vào có chứng nhận thì cũng kiểm tra đủ đỉnh, giá trị hữu hạn và mọi cạnh. Chứng nhận được cung cấp sai bị từ chối dù tồn tại phép gán khác. \texttt{validate\_network} kết hợp toàn bộ điều kiện và dừng ở lỗi đầu tiên, không sửa mạng nguồn.
+Độ tương đồng Jaccard của hai tập cụm bằng kích thước phần giao chia cho kích thước phần hợp. Với cây đầu vào $T_i$, gọi $s_i$ là điểm Jaccard cao nhất khi so $T_i$ với từng cây hiển thị của ứng viên. Chương trình quy ước $s_i=1$ nếu tập cụm của $T_i$ rỗng. Sau số cây khớp chính xác, thứ tự ưu tiên lần lượt là $s_1+s_2$, $s_1$ và $s_2$. Cài đặt nhân các điểm này với 1000 rồi làm tròn trước khi xếp hạng.
 
-\texttt{displayed\_trees} yêu cầu cấu trúc hợp lệ với $h\leq1$, nhưng không bắt buộc normality/thời gian để có thể khảo sát ứng viên lớp đối chứng. Hàm trả ánh xạ từ Newick chuẩn đến danh sách chứng cứ cạnh giữ/bỏ. Vì vậy kiểm tra nghiệm cần cả bộ kiểm tra toàn mô hình lẫn phép đối chiếu cây, không chỉ bộ trích. Mạng shortcut ở Hình~\ref{fig:networks}(b) cho cùng cây \texttt{(A,B);} qua hai lựa chọn; kết quả lưu một topology và hai chứng cứ.
+Hàng đợi ưu tiên giữ tối đa $k$ ứng viên điểm cao nhất. Tham số này gọi là kích thước chùm (\texttt{beam\_width}). Chỉ các ứng viên được giữ mới qua bước kiểm tra đầy đủ. Một chùm nhỏ có thể bỏ sót nghiệm, vì ứng viên điểm cao vẫn có thể vi phạm các điều kiện của mô hình.
 
-Loại topology cây trùng và loại mạng nghiệm đẳng cấu đều đã có. \texttt{DiGraphMatcher} đối chiếu hướng cạnh và nhãn lá chính xác, đồng thời kiểm tra ánh xạ gốc; tên đỉnh trong không quyết định nghiệm. Không dùng riêng tên đỉnh, hash hoặc tập displayed trees để loại mạng tổng quát trùng.
+\subsection{Kiểm tra mạng và loại nghiệm trùng}
+Chương trình kiểm tra gốc, bậc các đỉnh, khả năng đi tới từ gốc, chu trình, nhãn lá và số nút lai. Ở chế độ normal, chương trình còn kiểm tra điều kiện tree-child, tìm đường tắt và kiểm tra thời gian. Để tìm đường tắt $u\to v$, chương trình tạm bỏ cạnh đó và kiểm tra xem còn đường từ $u$ đến $v$ hay không.
+
+Với mỗi cách chọn cạnh lai, chương trình lưu cây hiển thị và các cạnh đã giữ hoặc bỏ. Chẳng hạn, mạng trong Hình~\ref{fig:networks}(b) cho cây \texttt{(A,B);} theo hai cách chọn. Chương trình chỉ đếm cây đó một lần và lưu cả hai cách chọn cạnh.
+
+Để gộp các nghiệm trùng, chương trình dùng \texttt{DiGraphMatcher} để kiểm tra đẳng cấu giữa hai mạng. Phép đối chiếu phải giữ nguyên hướng cạnh, gốc và nhãn lá.
 
 \subsection{Tính đúng đắn và độ phức tạp}
-Các tiêu chí đánh giá bộ tìm kiếm và phần lập luận cần hoàn thiện gồm:
-\begin{itemize}
-\item Tính đúng: mọi nghiệm được trả về thỏa mãn toàn bộ ràng buộc.
-\item Tính đầy đủ: mọi nghiệm trong lớp xét xuất hiện trong tập ứng viên.
-\item Tính tối ưu: xử lý $h=0$ trước $h=1$.
-\item Chi phí: tách số ứng viên, kiểm tra mạng, so sánh cây và loại trùng.
-\end{itemize}
-Với $v=|V|$, $m=|E|$, kiểm tra cấu trúc và tree-child tốn $O(v+m)$. Cách kiểm tra shortcut hiện tại thực hiện truy vấn đi tới cho mỗi cạnh, tốn $O(m(v+m))$. Gộp lớp thời gian và duyệt DAG thương tốn gần tuyến tính, gồm chi phí union-find. Bộ trích liệt kê tối đa hai lựa chọn. Cài đặt tìm tổ tiên riêng từ từng lá nên bước xác định phần hữu ích có cận $O(n(v+m))$ mỗi lựa chọn; không đồng nhất cận này với một cách cài đặt duyệt ngược đa nguồn tuyến tính chưa sử dụng. Mã chuẩn ghép chuỗi đệ quy có thể tốn $O(n^2)$ trong cây lệch và dùng độ sâu ngăn xếp theo chiều cao cây.
+Mỗi mạng trả về phải qua các bước kiểm tra của chế độ đã chọn và hiển thị cả hai cây. Nếu hai cây khác nhau, một nghiệm có $h=1$ đã tối ưu. Để chứng minh vét cạn tìm đủ nghiệm, cần chỉ ra cách dựng lại mọi mạng hợp lệ từ một cây hiển thị của nó, kể cả trường hợp gốc bị rút gọn.
 
-Với cây $n$ lá có $q=2n-2$ cạnh, nhánh trực tiếp sinh $q^2+q$ ứng viên, nhánh phía trên gốc sinh $2q+2$. Khi hai cây khác nhau, tổng trước lọc là $M=(q+1)(q+2)=2n(2n-1)$, gồm cả ứng viên không hợp lệ. Các bản sao đồ thị có kích thước $O(n)$ và được giữ đồng thời, nên riêng sinh/lưu danh sách tốn $O(Mn)$ thời gian và bộ nhớ. Chi phí lọc được nhân với $M$; loại trùng còn phụ thuộc số nghiệm và phép đẳng cấu, không tự suy ra một cận đa thức nhỏ cho toàn bộ thuật toán. Trường hợp cùng topology trả $h=0$ trước sinh ứng viên.
+Gọi $v$ là số đỉnh và $m$ là số cạnh của một ứng viên. Kiểm tra cấu trúc và tree-child tốn $O(v+m)$. Kiểm tra đường tắt tốn $O(m(v+m))$ vì phải xét từng cạnh. Phép kiểm tra thời gian gần tuyến tính theo kích thước đồ thị. Bộ trích cây liệt kê tối đa hai cách giữ cạnh lai. Với mỗi cách, bước tìm tổ tiên riêng từ từng lá có cận $O(n(v+m))$, còn bước ghép mã chuẩn có thể tốn $O(n^2)$ khi cây lệch.
 
-Nghiệm trả về được kiểm tra theo lớp được chọn. Gộp lớp thời gian có chứng nhận xây dựng được khi không có mâu thuẫn; $h=1$ là tối ưu nếu hai cây khác nhau. Kiểm thử hỗ trợ kiểm chứng cài đặt nhưng không thay chứng minh đầy đủ bộ sinh. Chưa có phương pháp guided để phân tích hoặc so sánh chi phí toàn bộ hai phương pháp.
+Với cây $n$ lá có $q=2n-2$ cạnh, nhánh trực tiếp sinh $q^2+q$ ứng viên và nhánh trên gốc sinh $2q+2$. Tổng trước lọc là $M=(q+1)(q+2)=2n(2n-1)$. Mỗi bản sao đồ thị có kích thước $O(n)$, nên riêng việc sinh và lưu danh sách tốn $O(Mn)=O(n^3)$ thời gian và bộ nhớ. Chi phí kiểm tra mạng và loại nghiệm đẳng cấu được tính thêm.
 
-\section{Dữ liệu và thiết kế thực nghiệm}
+Tìm kiếm có hướng dẫn vẫn chấm điểm đủ $M$ ứng viên nhưng chỉ giữ tối đa $\min(k,M)$ đồ thị để kiểm tra đầy đủ. Với $k\geq 2$, các thao tác trên hàng đợi ưu tiên tốn $O(M\log k)$. Cài đặt còn có bộ đệm cho kết quả trích cây, nên giới hạn $k$ chỉ áp dụng cho số đồ thị được giữ để kiểm tra.
+
+\section{Dữ liệu và kết quả thực nghiệm}
 \label{sec:experiments}
-\subsection{Dữ liệu mô phỏng có đáp án kiểm chứng}
-Hiện có một ví dụ cố định ba loài $X=\{A,B,C\}$, lưu tại \path{data/simulated/one_reticulation_3taxa/}. Script \path{scripts/generate_demo_data.py} dựng mạng Hình~\ref{fig:networks}(a), chọn từng cạnh vào $h$, rút gọn và xuất \path{tree_1.nwk}, \path{tree_2.nwk}, cùng \path{network.json}. JSON chứa nguồn nhân tạo, phiên bản bộ sinh 1, cấu hình, mạng nguồn, thời gian và đáp án mong đợi. Không dùng ngẫu nhiên nên \texttt{random\_seed} là \texttt{null}. Đây là ví dụ có chứng cứ, chưa phải bộ mô phỏng nhiều kích thước.
-
-Các nhóm cần được đánh giá trong giai đoạn mở rộng gồm:
-\begin{itemize}
-\item Hai cây cùng topology: nghiệm tối ưu $h=0$.
-\item Hai cây từ mạng normal một nút lai: khôi phục đúng đến đẳng cấu.
-\item Cặp cây không có nghiệm trong phạm vi đang xét.
-\item Ứng viên sai cấu trúc, có shortcut hoặc mâu thuẫn thời gian.
-\item Đổi tên đỉnh trong, đổi thứ tự nhánh: giữ nguyên kết quả.
-\item Lớp tổng quát: đối chiếu các nghiệm không đẳng cấu nếu có.
-\end{itemize}
-
-\subsection{Dữ liệu Heliconius}
-Nguồn ứng dụng là nghiên cứu của Thawornwattana và cộng sự~\cite{thaworn2022} và dữ liệu Dryad~\cite{dryad2022}. Đã tải bảy tệp tổng cộng 305.675.130 byte vào \path{data/raw/heliconius/}. Do API tải Dryad yêu cầu xác thực trong phiên tải, script dùng bản công khai Zenodo do metadata Dryad liên kết, đối chiếu các tệp gốc với SHA-256 của Dryad. Tài liệu bổ sung riêng dùng bản Zenodo cập nhật~\cite{zenododata,zenodosi}.
-
-\begin{center}
-\begin{tabular}{P{6.2cm}rP{4.6cm}}
-\toprule
-Tệp & Số byte & Vai trò\\
-\midrule
-\path{3s.tar.gz} & 176.756.967 & Đầu vào phân tích 3s\\
-\path{bpp-all-loci.tar.gz} & 41.542.495 & Đầu vào BPP toàn bộ locus\\
-\path{bpp-block100.tar.gz} & 41.881.086 & Các khối 100 locus\\
-\path{bpp-block200.tar.gz} & 41.714.215 & Các khối 200 locus\\
-\path{README.txt} & 607 & Mô tả gốc của tác giả\\
-\path{erato-gene-flow.SI.pdf} & 3.653.789 & Tài liệu bổ sung cập nhật\\
-\path{tables.xlsx} & 125.971 & Bảng bổ sung cập nhật\\
-\bottomrule
-\end{tabular}
-\end{center}
-
-Manifest ghi lần tải ngày 09/12/2026, URL, phiên bản và checksum; tệp gốc được xác minh SHA-256, tệp bổ sung được đối chiếu MD5 do Zenodo công bố và lưu thêm SHA-256 cục bộ. Metadata Dryad ghi CC0-1.0; các bản Zenodo ghi CC-BY-4.0. Giữ ghi công tác giả và liên kết phiên bản. Dữ liệu tải về được giữ nguyên, kể cả README gốc; Git được cấu hình tránh đổi dòng tệp này làm sai checksum.
-
-Các archive chứa đầu vào phân tích hệ gen, không phải đầu vào trực tiếp của CLI nhận hai cây. Cặp dự kiến là tree i và tree ii trong công bố. Chưa có cặp Newick đã xác minh trong \path{data/processed/}. Công việc còn lại là ghi chính xác hình/bảng/tệp nguồn, nhãn loài và gốc; chuyển sang Newick và có hai thành viên kiểm tra độc lập nếu chép từ hình. Mọi cắt cây hay chuẩn hóa nhãn phải được ghi lại; không tự phân giải đa phân hoặc sửa topology để ép có nghiệm.
-
-\subsection{Môi trường và chỉ số đánh giá}
-Lượt kiểm thử ngày 10/12/2026 dùng Windows, Python 3.14.8, Biopython 1.88, NetworkX 3.6.1 và pytest 9.2.0. Phụ thuộc được cố định trong \path{pyproject.toml}; mã là bản sửa cục bộ trên \texttt{853e35f}, nhận diện bằng hash trong bản ghi mới. Kết quả này là kiểm thử chức năng/hồi quy, chưa phải benchmark. Chưa chốt hồ sơ CPU, RAM và giới hạn tài nguyên cho thí nghiệm lớn.
-
-Thiết kế thực nghiệm dự kiến dùng 4, 5, 6, 8, 10 và 12 loài, ít nhất 20 cặp mỗi kích thước nếu tài nguyên cho phép, năm lần lặp cho mỗi cặp và mỗi phương pháp. Sinh mạng nguồn trước rồi trích cây, lưu seed và cấu hình; không lấy hai cây ngẫu nhiên độc lập rồi mặc định có nghiệm một nút lai. Các chỉ số dự kiến gồm:
-\begin{itemize}
-\item Tính hợp lệ và sự trùng khớp tập nghiệm giữa hai phương pháp.
-\item Số ứng viên, số qua từng bộ lọc, số nghiệm không đẳng cấu.
-\item Trung vị thời gian qua các lần chạy lặp trên cùng máy.
-\item Bộ nhớ Python cực đại; ghi rõ nếu đo bằng \texttt{tracemalloc}.
-\item Tỷ lệ giảm ứng viên $100(1-C_{\mathrm{guided}}/C_{\mathrm{base}})\%$, khi $C_{\mathrm{base}}>0$.
-\end{itemize}
-Hết thời gian hoặc bộ nhớ được ghi là chưa hoàn tất, không phải không có nghiệm.
-
-Trong thống kê hiện có, \texttt{runtime\_sec} đo sau kiểm tra đầu vào, gồm sinh, lọc và loại trùng, không gồm đọc tệp hoặc in CLI. Hàm chỉ tự bật/tắt \texttt{tracemalloc} khi chưa có phiên đo và dọn bằng \texttt{try/finally}. Nếu bên gọi đã bật theo dõi, hàm giữ nguyên phiên và trả \texttt{peak\_memory\_bytes=None}; không quy đổi thành 0 byte. Bộ nhớ Python không phải toàn bộ RAM; khi benchmark phải công bố cả phạm vi đo lẫn ảnh hưởng của theo dõi lên thời gian.
-
-\section{Kết quả thực nghiệm}
-\label{sec:results}
-\textit{Hiện có kiểm thử chức năng, hồi quy và tái dựng trên các ví dụ nhỏ. Chưa có benchmark đầy đủ hoặc thí nghiệm trên cặp cây Heliconius.}
-
-\subsection{Kiểm chứng tính đúng đắn}
-Lượt chạy \texttt{pytest -q -ra} sau bản sửa ngày 10/12/2026 đạt 103/103 trường hợp, không thất bại hoặc bỏ qua. Số trường hợp tính sau khai triển tham số, không phải số hàm riêng biệt. Bảng~\ref{tab:tests} nhóm theo tệp; bản ghi mới ở \path{results/logs/tests_2026-12-10_exhaustive_fixed.json} chứa lệnh, đầu ra, revision nền, hash mã nguồn và chẩn đoán ví dụ. Bản ghi 81 kiểm thử trước lần pull ở \path{results/logs/tests_2026-12-10.txt} được giữ nguyên làm lịch sử.
-
+\subsection{Các cặp cây dùng trong phép đo thử}
 \begin{table}[htbp]
 \centering
-\begin{tabular}{P{4.4cm}rrP{6cm}}
+\begin{tabular}{P{4.4cm}ccP{6.5cm}}
 \toprule
-Tệp & Đạt & Tổng & Phạm vi chính\\
+Mã ca & Số loài & Chế độ & Mục đích\\
 \midrule
-\path{test_io.py} & 31 & 31 & Newick, nhãn, nhị phân, topology và CLI cây\\
-\path{test_demo_data.py} & 2 & 2 & Tái lập ví dụ và đối chiếu độc lập cấu trúc/cụm lá\\
-\path{test_download_heliconius.py} & 2 & 2 & Checksum, không ghi đè dữ liệu khác nguồn; kiểm thử ngoại tuyến\\
-\path{test_networks.py} & 46 & 46 & Mạng, thời gian, trích cây, chứng cứ, bất biến và CLI mạng\\
-\path{test_exhaustive.py} & 4 & 4 & $h=0$, phục hồi normal mẫu, thứ tự con và trường hợp âm có đáp án\\
-\path{test_exhaustive_regressions.py} & 18 & 18 & Gốc giả, phiên đo bộ nhớ, tham số sai và CLI xung đột\\
-\midrule
-Tổng & 103 & 103 & Không thay thế chứng minh tính đầy đủ\\
+\path{demo-normal} & 3 & normal & Phục hồi mạng nguồn đã biết trong Hình~\ref{fig:networks}(a).\\
+\path{general-regression} & 3 & general & Đối chiếu ba lớp nghiệm của ca kiểm thử gốc giả.\\
+\path{normal-negative} & 4 & normal & Kiểm tra cặp cây dạng sâu bướm không có nghiệm normal một nút lai~\cite{bordewich2026}.\\
 \bottomrule
 \end{tabular}
-\caption{Kết quả kiểm thử chức năng ngày 10/12/2026.}
-\label{tab:tests}
+\caption{Ba cặp cây dùng để so sánh hai phương pháp.}
 \end{table}
 
-Kiểm tra trực tiếp mạng nguồn vẫn cho $h=1$, normal, nhất quán thời gian và chứng nhận $r=0$, $u=v=h=1$, $A=B=C=2$. Hai topology chuẩn là \texttt{('A',('B','C'));} và \texttt{('B',('A','C'));}. Ngoài kiểm tra nguồn, vét cạn normal trên cặp cây này nay phục hồi đúng một nghiệm đẳng cấu với mạng nguồn; đây là kết quả tái dựng, không chỉ xác nhận một mạng được cung cấp.
+\path{scripts/generate_demo_data.py} dựng mạng mẫu và trích hai cây trong \path{data/simulated/one_reticulation_3taxa/}. Bộ sinh dùng cấu hình cố định. Hai cặp còn lại được khai báo cùng cấu hình đo trong \path{scripts/benchmark_search.py}.
 
-Với \texttt{(A,(B,C));} và \texttt{((A,B),C);}, lớp general cho ba nghiệm không đẳng cấu và cùng tập nghiệm khi đảo đầu vào, gồm mạng có gốc bị rút gọn trong cây thứ nhất. Con số ba thuộc lớp tổng quát, không mâu thuẫn với tính duy nhất của nghiệm normal. Cặp caterpillar bốn loài \texttt{(((A,B),C),D);} và \texttt{(((B,C),D),A);} là trường hợp âm normal một nút lai theo ví dụ lý thuyết~\cite{bordewich2026}: kiểm thử yêu cầu chính xác \texttt{no\_solution} ở normal, nhưng tìm được nghiệm $h=1$ ở general và kiểm tra lại từng mạng. Không còn phép thử chấp nhận tùy ý cả có và không có nghiệm.
+\subsection{Dữ liệu \textit{Heliconius}}
+Hai cây đầu vào là cây i và cây ii trong Hình 2 của Thawornwattana và cộng sự~\cite{thaworn2022}. Gốc của cả hai cây tách cặp \textit{H.~demeter} và \textit{H.~sara} khỏi bốn loài còn lại. Trong cây i, \textit{H.~hecalesia} gần nhất với \textit{H.~telesiphe}. Trong cây ii, nó nhóm với nhánh gồm \textit{H.~erato} và \textit{H.~himera}.
 
-Bốn nhóm hồi quy gồm bỏ gốc giả trước kiểm tra; bảo toàn phiên đo bộ nhớ và dọn khi có ngoại lệ; từ chối \texttt{class\_mode} sai; từ chối kết hợp \texttt{--search} với \texttt{--network} và yêu cầu đủ hai cây. Đây là chứng cứ cho các lỗi đã sửa, chưa phải khảo sát toàn bộ mạng.
+Hai bản chép Newick, bảng ánh xạ sáu nhãn và lệnh chạy nằm trong \path{data/processed/heliconius/}. Nhóm dùng cấu trúc phân nhánh từ hình và giữ gốc như công bố. Phân tích chạy trên hai cây này. Dữ liệu hệ gen gốc và tài liệu bổ sung được lưu riêng theo nguồn và checksum trong \path{data/raw/heliconius/}~\cite{dryad2022,zenododata,zenodosi}.
 
-Các kiểm thử còn xác nhận: mạng nguồn không bị sửa; đổi tên đỉnh trong hoặc thứ tự cạnh không đổi tập cây; đỉnh lai có thể mang cây con nhiều lá; shortcut bị từ chối; topology trùng được đếm một lần nhưng giữ hai chứng cứ. Mẫu ngoài giới hạn một nút lai chỉ phục vụ các phép kiểm tra tính chất độc lập, không được bộ kiểm tra toàn mô hình chấp nhận. Các kết quả không chứng minh đã tìm đủ nghiệm cho mọi đầu vào.
+\subsection{Cách đo và chỉ số}
+Với mỗi cặp cây, nhóm chạy vét cạn và ba cấu hình tìm kiếm có hướng dẫn ($k=128$, $8$ và $1$). Mỗi cấu hình chạy ba lần. Bảng kết quả ghi trung vị thời gian và trung vị của mức bộ nhớ Python cực đại trên ba lần chạy. Phép đo bắt đầu sau khi đọc cây. Cả hai phương pháp được đo khi bật \texttt{tracemalloc}, nên thời gian bao gồm chi phí theo dõi và con số bộ nhớ chỉ phản ánh phần Python mà công cụ ghi nhận.
+
+Nhóm ghi riêng số ứng viên sinh ra và số ứng viên được kiểm tra đầy đủ. Ở ca có nghiệm, tập nghiệm vét cạn là mốc để xem phương pháp có hướng dẫn tìm lại được bao nhiêu nghiệm. Việc đối chiếu dựa trên đẳng cấu mạng. Ở ca âm, nhóm xem trạng thái dừng để biết phương pháp đã xét hết các ứng viên hay đã cắt tỉa.
+
+\subsection{Kiểm chứng tính đúng đắn}
+Lệnh \texttt{pytest -q -ra} ngày 14/12/2026 đạt 115/115 kiểm thử trên revision \texttt{7ab6b2e}, trong đó có 12 trường hợp về tìm kiếm có hướng dẫn. Môi trường chạy là Windows, Python 3.14.8, Biopython 1.88, NetworkX 3.6.1 và pytest 9.2.0. Các bản ghi ngày 10/12/2026 được giữ trong \path{results/logs/}.
+
+Vét cạn phục hồi đúng một mạng normal đẳng cấu với mạng nguồn ba loài. Với cặp hồi quy ba loài khác, chế độ general trả ba lớp nghiệm và giữ nguyên tập nghiệm khi đảo hai đầu vào. Cặp cây dạng sâu bướm bốn loài cho một nghiệm general với $h=1$, còn kết quả normal là \texttt{no\_solution}, phù hợp với phản ví dụ lý thuyết~\cite{bordewich2026}.
 
 \subsection{So sánh hiệu suất hai phương pháp}
-Chưa có hai phương pháp tái dựng để đo trên cùng dữ liệu, nên chưa báo cáo thời gian, bộ nhớ, tăng tốc hoặc giảm ứng viên. Giai đoạn tiếp theo sẽ tạo bảng theo số loài và loại trường hợp, ghi số mẫu, số lần hoàn tất, số ứng viên, trung vị thời gian và đỉnh bộ nhớ Python. Timeout phải xuất hiện trong thống kê trạng thái, không bị thay bằng thời gian hoàn tất hoặc loại khỏi bảng mà không giải thích.
-
-\subsection{Ảnh hưởng của các ràng buộc và tính duy nhất}
-Đã đối chiếu nghiệm normal mẫu và một tập ba nghiệm general trong hồi quy, nhưng chưa có khảo sát có hệ thống các tập nghiệm theo ràng buộc. Không dùng số mẫu kiểm thử để suy ra tỷ lệ cắt tỉa. Khi mở rộng, các tập phải cùng đầu vào, giới hạn và mục tiêu tối ưu; các bộ lọc bị bỏ qua ở general phải được ghi là không áp dụng. Nhiều nghiệm normal không đẳng cấu với một nút lai cho hai cây khác nhau vẫn cần kiểm tra lại trước khi diễn giải.
-
-\subsection{Kết quả trên Heliconius}
-Chưa có kết quả Heliconius vì cặp Newick chưa được xác minh và chưa chạy bộ tìm kiếm trên cặp đó. Công cụ tái dựng cơ sở đã có, nhưng dữ liệu đã tải chưa thay thế bước chuẩn bị hai cây có xuất xứ. Kết luận không có nghiệm trong toàn bộ lớp vẫn đòi hỏi lập luận đầy đủ. Một mạng giải thích topology không tự chứng minh lịch sử lai hóa thực tế.
-
-\section{Thảo luận}
-\label{sec:discussion}
-Đối với RQ1, đã có bộ tìm kiếm cơ sở cùng kiểm chứng nghiệm trên ví dụ nhỏ; lập luận đủ cho mọi đầu vào còn phải hoàn thiện. Đối với RQ3, ví dụ normal phục hồi một lớp đẳng cấu, còn general có thể có nhiều nghiệm; điều này phù hợp với sự phân biệt hai lớp. RQ2 và RQ4 chưa có bằng chứng thực nghiệm để trả lời.
-
-Độ tin cậy hiện tại dựa trên các định nghĩa rõ ràng, chứng nhận thời gian, ví dụ nguồn và kiểm thử hành vi độc lập. Các kiểm thử có thể bỏ sót lỗi; một ví dụ nhỏ không đại diện cho phân bố mạng hay chứng minh tính đầy đủ. Bộ sinh ngẫu nhiên sau này cần công bố quy tắc lấy mẫu và các trường hợp sinh bị loại để tránh chỉ khảo sát họ mạng dễ.
-
-Cần phân biệt bất định khi trích cây công bố, giới hạn mô hình một nút lai và giới hạn kiểm chứng hiện tại. Cài đặt có vét cạn cơ sở nhưng chưa có timeout, guided search hoặc chứng minh bao phủ hoàn chỉnh. Bốn lỗi từng tồn tại cho thấy chỉ đạt các kiểm thử ban đầu chưa đủ: bản 85 kiểm thử đã bỏ sót lỗi gốc giả, đo bộ nhớ và tham số. Bộ 103 kiểm thử tăng bảo vệ hồi quy, không bảo đảm không còn lỗi. Không mặc định normality và thời gian độc lập hoặc tuyên bố cắt tỉa hiệu quả khi chưa có số liệu.
-
-\section{Kết luận và hướng phát triển}
-Project đã có nền tảng đọc/so sánh cây, kiểm tra mạng, trích cây, vét cạn cơ sở và loại nghiệm đẳng cấu. Bản sửa đạt 103/103 kiểm thử, phục hồi đúng mạng normal mẫu, giữ tập nghiệm tổng quát khi đảo đầu vào và xử lý lỗi đo bộ nhớ/tham số. Bảy tệp nguồn Heliconius có checksum, nhưng chưa có kết quả ứng dụng trên cặp cây thực tế.
-
-Ưu tiên tiếp theo là lập luận đầy đủ cho bộ sinh đã cài đặt, mở rộng dữ liệu kiểm chứng, sinh mô phỏng ngẫu nhiên, phương pháp theo cấu trúc và benchmark. Chuẩn bị cặp Heliconius có thể làm song song và phải xác minh trước khi chạy. Notebook, slide và báo cáo hiệu năng sẽ hoàn thiện sau đó. Mở rộng nhiều nút lai, nhiều cây hoặc độ dài nhánh vẫn nằm ngoài phạm vi hiện tại.
-
-\section{Phân công và khả năng tái lập}
-\subsection{Phân công theo đề cương báo cáo}
-\begin{center}
-\begin{tabular}{P{2.4cm}P{9.5cm}}
+\begin{table}[htbp]
+\centering
+\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{llrrr lrr}
 \toprule
-Thành viên & Trách nhiệm chính\\
+Ca & Chế độ/$k$ & Sinh & Kiểm tra & Nghiệm & Kết thúc & ms & KiB\\
 \midrule
-Y & Mục~\ref{sec:theory} Cơ sở lý thuyết, mục~\ref{sec:problem} Phát biểu bài toán và quy ước xử lý. Tổng hợp báo cáo.\\
-L & Mục~\ref{sec:methods} Thiết kế và cài đặt thuật toán, phụ trách phần vét cạn. Chuẩn bị slide.\\
-M & Structured guided search (mục~\ref{sec:guided}) và mục~\ref{sec:experiments} Dữ liệu và thiết kế thực nghiệm.\\
-H & Mục~\ref{sec:results} Kết quả thực nghiệm. Chuẩn bị demo.\\
+Mẫu 3 loài & Vét cạn & 30 & - & 1 & Đủ & $39{,}9$ & $200{,}2$ \\
+ & 128 & 30 & 30 & 1 & Đủ & $93{,}3$ & $335{,}2$ \\
+ & 8 & 30 & 8 & 1 & Cắt tỉa & $75{,}6$ & $304{,}5$ \\
+ & 1 & 30 & 1 & 0 & Cắt tỉa & $67{,}3$ & $287{,}6$ \\
+Hồi quy & Vét cạn & 30 & - & 3 & Đủ & $60{,}2$ & $353{,}9$ \\
+ & 128 & 30 & 30 & 3 & Đủ & $71{,}8$ & $330{,}8$ \\
+ & 8 & 30 & 8 & 3 & Cắt tỉa & $86{,}5$ & $310{,}3$ \\
+ & 1 & 30 & 1 & 1 & Cắt tỉa & $83{,}6$ & $255{,}1$ \\
+Ca âm & Vét cạn & 56 & - & 0 & Đủ & $96{,}5$ & $494{,}9$ \\
+ & 128 & 56 & 56 & 0 & Đủ & $212{,}3$ & $571{,}1$ \\
+ & 8 & 56 & 8 & 0 & Cắt tỉa & $181{,}7$ & $437{,}7$ \\
+ & 1 & 56 & 1 & 0 & Cắt tỉa & $170{,}2$ & $351{,}7$ \\
 \bottomrule
 \end{tabular}
-\end{center}
-Nhóm bổ sung họ tên, MSSV và minh chứng đóng góp của từng thành viên trước khi nộp.
+\caption{Kết quả đo thử. Thời gian và bộ nhớ là trung vị của ba lần chạy. Dấu gạch ngang cho biết CSV không ghi bộ đếm kiểm tra riêng cho vét cạn.}
+\label{tab:pilot}
+\end{table}
 
-\begin{samepage}
-\subsection{Cấu trúc thư mục và quy trình chạy lại}
-\begingroup\small
-\begin{verbatim}
-docs/proposal/       Proposal
-docs/theory/         Dinh nghia, chung minh, gia ma
-docs/report/         Bao cao LaTeX va PDF
-data/raw/           Du lieu goc, khong sua truc tiep
-data/processed/     Newick da chuan hoa
-data/simulated/     Du lieu mo phong va seed
-src/phylo_network/  Ma nguon cac module
-tests/fixtures/     Vi du nho co dap an
-notebooks/          Demo va phan tich
-scripts/            Lenh sinh du lieu, chay thi nghiem
-results/tables/     Bang so lieu
-results/figures/    Hinh va bieu do
-results/logs/       Cau hinh va nhat ky
-slides/             Slide thuyet trinh
-\end{verbatim}
-\endgroup
-\end{samepage}
-Từ thư mục gốc repository, các lệnh hiện có trên PowerShell là:
+Nguồn số liệu là \path{results/tables/search_benchmark.csv}. Mọi cấu hình có hướng dẫn đều chấm điểm tất cả ứng viên đã sinh. Ở ca mẫu ba loài, $k=8$ đưa 8 trong 30 ứng viên vào bước kiểm tra đầy đủ và giữ được nghiệm duy nhất. Trung vị thời gian là 75,6\,ms, so với 39,9\,ms của vét cạn. Với $k=1$, chương trình bỏ sót nghiệm ở ca mẫu và chỉ giữ 1 trong 3 nghiệm ở ca hồi quy.
 
-\begingroup\small
-\begin{verbatim}
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -e ".[dev]"
-.\.venv\Scripts\python.exe -m pytest -q -ra
-.\.venv\Scripts\python.exe scripts/generate_demo_data.py
-$caseDir = 'data/simulated/one_reticulation_3taxa'
-.\.venv\Scripts\python.exe -m phylo_network `
-  "$caseDir/tree_1.nwk" "$caseDir/tree_2.nwk" `
-  --network "$caseDir/network.json"
-.\.venv\Scripts\python.exe -m phylo_network `
-  "$caseDir/tree_1.nwk" "$caseDir/tree_2.nwk" `
-  --search exhaustive
-.\.venv\Scripts\python.exe -m phylo_network `
-  "$caseDir/tree_1.nwk" "$caseDir/tree_2.nwk" `
-  --search exhaustive --class-mode general
-.\.venv\Scripts\python.exe scripts/download_heliconius.py
-\end{verbatim}
-\endgroup
+Với ca âm, $k=128$ đủ giữ mọi ứng viên và trả \texttt{no\_solution}. Hai chùm nhỏ cũng trả danh sách rỗng, nhưng trạng thái là \texttt{incomplete}. Trong cả ba ca, tìm kiếm có hướng dẫn chạy chậm hơn vét cạn ở mọi kích thước chùm đã thử. Trích cây và xếp hạng ứng viên tốn thêm thời gian trước khi cắt tỉa.
 
-Không cần tải lại dữ liệu cho mỗi lần kiểm thử. Script kiểm tra và bỏ qua tệp đã xác minh. Archive lớn bị Git bỏ qua; manifest, bộ tải và tài liệu xuất xứ được lưu để tái lập. Nếu môi trường hạn chế quyền ghi thư mục tạm khi chạy pytest, dùng thư mục \path{.tmp/} có quyền ghi trong workspace; hướng dẫn chi tiết ở \path{docs/project_guide.vi.md}.
+\subsection{Kết quả trên \textit{Heliconius}}
+Vét cạn ở chế độ normal sinh 132 ứng viên. Có 88 ứng viên qua kiểm tra cấu trúc, 44 qua điều kiện normal và thời gian, và một mạng hiển thị cả hai cây. Kết quả là \texttt{found\_h1}, với $h=1$.
 
-Hai chế độ \texttt{--search} và \texttt{--network} loại trừ nhau; tìm kiếm cần hai cây. API chỉ nhận \texttt{class\_mode="normal"} hoặc \texttt{"general"}; chuỗi sai bị từ chối. Chưa có lệnh guided search, mô phỏng ngẫu nhiên hoặc tái tạo bảng benchmark. Các tài liệu hướng dẫn phân biệt phần đã có và kế hoạch; mỗi lần thí nghiệm phải lưu cấu hình, seed, revision hoặc hash trạng thái cục bộ, giới hạn và trạng thái dừng.
+Trong mạng nghiệm, đỉnh lai dẫn đến lá \texttt{Sia}. Một cha của nó cũng dẫn tới \texttt{Tel}, còn cha kia dẫn tới cặp \texttt{Era} và \texttt{Him}. Giữ cạnh vào từ cha thứ nhất cho cây i. Giữ cạnh vào từ cha thứ hai cho cây ii. Trong phép gán thời gian do chương trình tìm được, hai cha và đỉnh lai cùng ở mốc 2. Vì hai cây đầu vào khác nhau, cần ít nhất một nút lai để biểu diễn cả hai. Mạng tìm được có đúng một nút lai nên đạt tối ưu.
+
+\section*{Kết luận}
+\addcontentsline{toc}{section}{Kết luận}
+Đề tài đã cài đặt hai cách tìm mạng normal, nhất quán về thời gian, từ hai cây có gốc. Vét cạn phục hồi đúng mạng mẫu ba loài và tìm được một mạng có một nút lai cho cặp cây \textit{Heliconius}. Với hai cây khác nhau, một nghiệm hợp lệ có một nút lai đã đạt số nút lai nhỏ nhất.
+
+Trên ba ca đo thử, tìm kiếm có hướng dẫn giảm số ứng viên cần kiểm tra đầy đủ khi chùm đủ hẹp. Chi phí chấm điểm khiến phương pháp này vẫn chạy chậm hơn vét cạn, và chùm chỉ giữ một ứng viên đã bỏ sót nghiệm ở cả hai ca có nghiệm. Bước tiếp theo là chứng minh bộ sinh bao phủ mọi mạng trong phạm vi đang xét và đo trên nhiều kích thước cây hơn. Có thể tạo thêm các cặp có đáp án bằng cách dựng mạng nguồn trước rồi trích hai cây hiển thị.
 
 \begin{thebibliography}{9}
 \bibitem{willson2010}
@@ -498,6 +398,7 @@ $A,B,C$ & 1 & 0 & 2\\
 
 Mẫu \path{tests/fixtures/networks/shortcut.json} phải bị bộ kiểm tra đầy đủ từ chối ở cạnh $r\to h$. Bộ trích độc lập vẫn cho một topology \texttt{('A','B');} với hai chứng cứ. Mẫu \path{duplicate_edge.json} phải bị từ chối trước khi dựng \texttt{DiGraph}, tránh gộp cạnh lặp âm thầm. Mẫu hai nút lai được dùng để kiểm tra độc lập lỗi tree-child và chu trình ràng buộc thời gian, nhưng không được chấp nhận làm nghiệm của project.
 
+\clearpage
 \section{Giả mã, cấu hình và kết quả bổ sung}
 Giả mã của phép quyết định thời gian đã triển khai:
 \begin{enumerate}
@@ -510,8 +411,6 @@ Giả mã của phép quyết định thời gian đã triển khai:
 
 Giả mã trích cây đã triển khai: kiểm tra cấu trúc $h\leq1$; liệt kê cạnh cha; với mỗi lựa chọn, sao chép và xóa cạnh không chọn; giữ phần đi từ gốc đến lá mang nhãn; dựng cây theo thứ tự tô pô đảo và bỏ qua đỉnh một con; kiểm tra tập lá/nhị phân; chuẩn hóa, gộp topology trùng và lưu mọi chứng cứ cạnh.
 
-Bản ghi mới ngày 10/12/2026 lưu hash mã nguồn, lệnh, đầu ra 103/103 và các trường hợp tái dựng. Bản ghi 81/81 trước pull giữ nguyên làm lịch sử. Hồi quy phía trên gốc dùng mạng có cạnh $\{r\to u,r\to h,u\to A,u\to v,v\to B,v\to h,h\to C\}$; mạng này hợp lệ trong general và biểu diễn \texttt{(A,(B,C));}, \texttt{((A,B),C);}. Hai thứ tự đầu vào hiện trả cùng ba lớp đẳng cấu. Mạng có shortcut nên không được dùng như nghiệm normal.
-
-Giả mã tìm kiếm cơ sở: kiểm tra tham số và hai cây; trả $h=0$ nếu cùng topology; dựng danh sách ứng viên trực tiếp và phía trên gốc, bỏ gốc giả; lọc theo lớp, đối chiếu hai cây, loại nghiệm đẳng cấu; trả trạng thái và thống kê. Phép đo chỉ đóng phiên theo dõi do chính hàm mở và luôn dọn bằng \texttt{finally}. Chưa có seed ngẫu nhiên, log hai phương pháp hoặc benchmark bổ sung; không điền số liệu giả định vào báo cáo.
+Hồi quy gốc giả dùng mạng có các cạnh $r\to u$, $r\to h$, $u\to A$, $u\to v$, $v\to B$, $v\to h$ và $h\to C$. Mạng này có đường tắt $r\to h$ và thuộc lớp general. Hai cây hiển thị là \texttt{(A,(B,C));} và \texttt{((A,B),C);}. Hai thứ tự đầu vào đều cho ba lớp nghiệm general.
 
 \end{document}

@@ -3,28 +3,18 @@
 - `outline.tex`: nguồn LaTeX UTF-8, giữ tên tệp từ bản khung ban đầu để tương thích các liên kết.
 - `outline.pdf`: bản PDF cập nhật từ nguồn trên, có bìa, mục lục, 9 phần chính, tài liệu tham khảo và phụ lục.
 
-## Nội dung cập nhật ngày 10/12/2026
+## Nội dung cập nhật ngày 14/12/2026
 
-Báo cáo đã có phần mô hình, hình mạng hợp lệ/phản ví dụ, cài đặt đọc cây,
-kiểm tra mạng, trích cây, vét cạn cơ sở và loại nghiệm đẳng cấu. Kết quả
-hiện tại là 103/103 kiểm thử, phục hồi mạng normal mẫu và ba nghiệm
-general giống nhau khi đảo cặp cây hồi quy. Báo cáo có xử lý gốc giả,
-quy ước đo bộ nhớ, phân tích số ứng viên và lệnh tái lập.
-[Bản ghi mới](../../results/logs/tests_2026-12-10_exhaustive_fixed.json)
-lưu đầu ra, revision nền 853e35f và SHA-256 của mã có bản sửa cục bộ;
-không coi bản vá chưa commit là nội dung sẵn có của commit nền.
-[Bản ghi 81 kiểm thử](../../results/logs/tests_2026-12-10.txt) giữ nguyên làm lịch sử trước pull.
+Báo cáo mô tả vét cạn và tìm kiếm có hướng dẫn, cách kiểm tra mạng,
+trích cây hiển thị và loại nghiệm đẳng cấu. Lượt kiểm thử trên revision
+`7ab6b2e` đạt **115/115** trường hợp.
 
-Tìm kiếm vét cạn đã có cài đặt; chứng minh đầy đủ của bộ sinh còn cần
-hoàn thiện. Guided search, mô phỏng ngẫu nhiên, benchmark và cặp Newick
-Heliconius đã xác minh vẫn chưa có. Chưa có số liệu so sánh hai phương
-pháp hay kết luận ứng dụng Heliconius. API chưa có timeout/`incomplete`;
-`peak_memory_bytes=None` khi bên gọi đã bật `tracemalloc` không phải 0 byte.
+- [Phép đo thử](../../results/tables/search_benchmark.csv) gồm ba cặp cây và ba kích thước chùm. Chùm nhỏ giảm số lượt kiểm tra đầy đủ, có thể bỏ sót nghiệm và chưa rút ngắn thời gian trong phép đo này.
+- [Hai cây Heliconius và lệnh chạy lại](../../data/processed/heliconius/README.md) được lưu kèm nguồn. Vét cạn tìm được một mạng normal, nhất quán thời gian với một nút lai.
+- [Bản ghi 103 kiểm thử](../../results/logs/tests_2026-12-10_exhaustive_fixed.json) và [bản ghi 81 kiểm thử](../../results/logs/tests_2026-12-10.txt) lưu các lượt chạy trước.
 
-Đây là bản cập nhật tiến độ để tiếp tục phát triển thành báo cáo cuối kỳ.
-Phân công Y, L, M và H nằm ở mục 9.1. Nhóm bổ sung thông tin giảng viên,
-họ tên, MSSV, minh chứng đóng góp và kết quả thí nghiệm khi hoàn thành.
-Xem thêm [hướng dẫn toàn bộ project](../project_guide.vi.md).
+Báo cáo gồm Mở đầu, ba mục nội dung, Kết luận, tài liệu tham khảo và phụ lục.
+Phân công của nhóm được lưu trong [hướng dẫn đề tài](../project_guide.vi.md#tien-do).
 
 ## Compile
 

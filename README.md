@@ -13,7 +13,7 @@ các lệnh hiện có, tiến độ và tiêu chí hoàn thành từng bước.
 ## Báo cáo project
 
 - [Mã nguồn LaTeX](docs/report/outline.tex) — bản cập nhật tiến độ ngày 10/12/2026
-- [Bản PDF](docs/report/outline.pdf) — có vét cạn cơ sở, 103 kiểm thử; benchmark và chứng minh đầy đủ còn cần hoàn thiện
+- [Bản PDF](docs/report/outline.pdf) - vét cạn, tìm kiếm có hướng dẫn, phép đo thử và trường hợp Heliconius
 - [Hướng dẫn compile](docs/report/README.md)
 
 ## Đặc tả mô hình
