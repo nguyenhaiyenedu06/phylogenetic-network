@@ -170,7 +170,6 @@ def exhaustive_search(
     second: Tree,
     *,
     class_mode: Literal["normal", "general"] = "normal",
-    trace_memory: bool = True,
 ) -> SearchResult:
     """Reconstruct optimal network(s) with h <= 1 via exhaustive enumeration.
 
@@ -180,8 +179,6 @@ def exhaustive_search(
         class_mode:
             - "normal": enforce structure + tree-child + shortcut-free + time-consistency.
             - "general": enforce binary structure only (comparison class in Section 4.2).
-        trace_memory: When False, never start tracemalloc, so runtime_sec is
-            free of tracing overhead and peak_memory_bytes stays None.
 
     Owns and closes memory tracing only when no tracing session is active.
     If the caller is already tracing, preserve its session and return
@@ -195,7 +192,7 @@ def exhaustive_search(
         raise ValueError("Input trees must share the exact same leaf label set.")
 
     stats = SearchStats(method="exhaustive", class_mode=class_mode)
-    owns_tracing = trace_memory and not tracemalloc.is_tracing()
+    owns_tracing = not tracemalloc.is_tracing()
     if owns_tracing:
         tracemalloc.start()
     t0 = time.perf_counter()
@@ -229,8 +226,6 @@ def _search_validated(
     base_graph = _biopython_to_digraph(first)
     raw_candidates = _generate_one_reticulation_candidates(base_graph)
     stats.candidates_generated = len(raw_candidates)
-    # Every generated candidate goes through the full validation pipeline.
-    stats.candidates_examined = len(raw_candidates)
 
     unique_solutions: list[nx.DiGraph] = []
 

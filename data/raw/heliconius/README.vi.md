@@ -81,14 +81,6 @@ dữ liệu nhiễm sắc thể Z hỗ trợ) đã công bố làm topology cho 
 ứng dụng; xem Hình 2 của bài báo và các bảng bổ sung. Chưa có cặp
 Newick sẵn dùng cho project được kiểm chứng; bước tải này chưa cung cấp cặp đó.
 
-Cập nhật 15/12/2026: bảng bổ sung S6/S7 trong `supplement/tables.xlsx` chứa
-cây loài MAP (BPP, phân tích A01) cho từng khối 100/200 locus, đánh chỉ số
-i–x theo Hình 2. `scripts/prepare_heliconius_pairs.py` kiểm tra SHA-256 của
-tệp này theo manifest, trích nguyên văn các cây đó và chọn cặp cho benchmark
-vào `data/processed/heliconius/`. Chỉ cần phần bổ sung thì chạy bộ tải với
-`--supplement-only` (bỏ qua ~300 MB archive; manifest ghi `verified_this_run`
-cho từng tệp và giữ SHA-256 đã biết của tệp không tải lại).
-
 Trước khi đưa cặp cây vào `data/processed/`, ghi vị trí hình hoặc bảng/tệp
 chính xác cho mỗi topology, ánh xạ rõ các nhãn loài và cách xác định gốc
 trong công bố. Nếu phải chép cây từ hình, đề xuất yêu cầu hai thành viên

@@ -152,13 +152,7 @@ def guided_search(
     *,
     class_mode: Literal["normal", "general"] = "normal",
     beam_width: int = 128,
-    trace_memory: bool = True,
 ) -> SearchResult:
-    """Score every candidate, keep the top beam_width, validate only those.
-
-    With trace_memory=False tracemalloc is never started, so runtime_sec has
-    no tracing overhead and peak_memory_bytes stays None.
-    """
     if class_mode not in ("normal", "general"):
         raise ValueError("class_mode must be 'normal' or 'general'.")
     if isinstance(beam_width, bool) or not isinstance(beam_width, int) or beam_width <= 0:
@@ -170,7 +164,7 @@ def guided_search(
         raise ValueError("Input trees must share the exact same leaf label set.")
 
     stats = SearchStats(method="guided", class_mode=class_mode)
-    owns_tracing = trace_memory and not tracemalloc.is_tracing()
+    owns_tracing = not tracemalloc.is_tracing()
     if owns_tracing:
         tracemalloc.start()
     t0 = time.perf_counter()

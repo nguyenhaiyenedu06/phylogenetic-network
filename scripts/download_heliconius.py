@@ -2,13 +2,8 @@
 
 Files are kept unchanged and checked against the repositories' checksums.
 Run from any directory after installing Python; no extra packages are needed.
-
-The published species trees used by scripts/prepare_heliconius_pairs.py are
-in supplement/tables.xlsx. Pass --supplement-only to fetch or verify just the
-supplement and skip the ~300 MB BPP/3s sequence archives.
 """
 
-import argparse
 from datetime import datetime, timezone
 from concurrent.futures import ThreadPoolExecutor
 import hashlib
@@ -58,25 +53,7 @@ def download(entry):
     print(f"Verified: {entry['path']}", flush=True)
 
 
-def previous_hashes():
-    """SHA-256 values from an earlier manifest, keyed by path and source checksum."""
-    try:
-        manifest = json.loads((OUTPUT / "download_manifest.json").read_text(encoding="utf-8"))
-    except (OSError, ValueError):
-        return {}
-    return {
-        (item["path"], item["repository_checksum"]): item["sha256"]
-        for item in manifest.get("files", []) if "sha256" in item
-    }
-
-
-def main(argv=None):
-    parser = argparse.ArgumentParser(description="Download and verify the Heliconius source files.")
-    parser.add_argument(
-        "--supplement-only", action="store_true",
-        help="Only fetch/verify supplement/ files (tables.xlsx, SI PDF); skip the large archives.",
-    )
-    args = parser.parse_args(argv)
+def main():
     dryad = read_json(DRYAD_FILES)
     mirror = read_json(ZENODO_DATA)
     zenodo = read_json(ZENODO_RECORD)
@@ -115,22 +92,8 @@ def main(argv=None):
             "url": f"https://zenodo.org/records/5941161/files/{quote(name)}?download=1",
             "bytes": item["size"], "checksum_algorithm": algorithm, "repository_checksum": checksum,
         })
-    wanted = [
-        entry for entry in entries
-        if not args.supplement_only or entry["path"].startswith("supplement/")
-        or (OUTPUT / entry["path"]).exists()  # existing files are verified, not downloaded
-    ]
     with ThreadPoolExecutor(max_workers=3) as pool:
-        list(pool.map(download, sorted(wanted, key=lambda item: item["bytes"])))
-    earlier = previous_hashes()
-    for entry in entries:
-        entry["verified_this_run"] = entry in wanted
-        if not entry["verified_this_run"]:
-            # Not fetched in this run: keep a hash recorded by an earlier full download.
-            known = earlier.get((entry["path"], entry["repository_checksum"]))
-            if known:
-                entry["sha256"] = known
-            print(f"Skipped (--supplement-only): {entry['path']}", flush=True)
+        list(pool.map(download, sorted(entries, key=lambda item: item["bytes"])))
     manifest = {
         "retrieved_at_utc": datetime.now(timezone.utc).isoformat(),
         "dryad_doi": "10.5061/dryad.dfn2z3526", "dryad_metadata_version": 161794,
@@ -143,12 +106,7 @@ def main(argv=None):
         "unavailable_files": unavailable,
     }
     (OUTPUT / "download_manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
-    verified = [entry for entry in entries if entry["verified_this_run"]]
-    print(
-        f"Complete: verified {len(verified)} of {len(entries)} files "
-        f"({sum(entry['bytes'] for entry in verified):,} of {manifest['total_bytes']:,} bytes).",
-        flush=True,
-    )
+    print(f"Complete: {len(entries)} files, {manifest['total_bytes']:,} bytes.", flush=True)
 
 
 if __name__ == "__main__":
