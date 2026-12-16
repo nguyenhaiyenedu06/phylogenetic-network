@@ -28,9 +28,21 @@ The interface speaks plain Vietnamese and glosses each technical term once
 
 Each question shows two input trees, with their clusters (yellow when only one
 tree has them) and a sentence naming the difference. Below them are four
-networks, "Mạng 1" to "Mạng 4" (not A to D, which name butterflies). Each one
-is the first tree with one arrow `u -> v`, drawn like the candidate
-`_build_candidate_from_edge_pair` builds. Exactly one of them passes all four
+networks, "Mạng 1" to "Mạng 4" (not A to D, which name butterflies), each the
+candidate `_build_candidate_from_edge_pair` builds, drawn as a network: the
+hybrid node v is a ring of its own, two dashed branches meet there (pink from
+the hybrid's old parent, violet from the donor u), and a wooden branch grows
+from v up to the hybrid, whose name tag is outlined in pink. Dropping the
+violet branch gives the first tree, dropping the pink one the other tree.
+Rows follow the longest path from the root, so v sits a row above its higher
+parent. The butterflies' order is chosen per card (`netLayout` in `app.js`):
+all fork flips are tried (at most 64) and the order kept has no dashed branch
+crossing wood or the other dashed branch, then puts v between its parents,
+then stays closest to the first tree's order, then has the shortest dashed
+branches. On 4,600 random candidates no crossing remained, and v was between
+its parents whenever neither parent is an ancestor of the other (the others
+have a shortcut). A candidate that fails the structure check keeps the old
+arrow drawing in the solver. Exactly one of them passes all four
 checks (structure, normality, time consistency, displayed trees). Tapping a
 network answers the question: one try, 1 point if right, 20 points at most.
 The game then says right or wrong, outlines the right network in green and the

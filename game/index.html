@@ -80,7 +80,9 @@ button.main{background:var(--pink);border-color:var(--bridge);color:var(--pink-i
 .legend span{display:inline-flex;gap:6px;align-items:center}
 .lg{width:24px;height:24px;border-radius:50%;display:inline-grid;place-items:center;color:#fff;font:800 13px Nunito,sans-serif;font-style:normal;border:2px solid #fff;box-shadow:0 1px 3px var(--sh)}
 .lg.v{background:var(--bridge)}.lg.u{background:var(--violet)}
-.lg.ar{width:30px;height:0;border:0;border-radius:0;box-shadow:none;border-top:4px dashed var(--bridge)}
+.lg.rp,.lg.ru{width:30px;height:0;border:0;border-radius:0;box-shadow:none;border-top:4px dashed var(--bridge)}
+.lg.ru{border-top-color:var(--violet);margin-left:-2px}
+.small.center{text-align:center;margin-top:4px}
 
 /* garden svg */
 .garden{width:100%;height:auto;display:block;margin:6px auto 0;overflow:visible}
@@ -93,6 +95,12 @@ button.main{background:var(--pink);border-color:var(--bridge);color:var(--pink-i
 .knot{fill:var(--grain);stroke:var(--wood);stroke-width:2}
 .bridge{fill:none;stroke:var(--bridge);stroke-width:5;stroke-linecap:round;stroke-dasharray:10 9;animation:flow 1s linear infinite}
 @keyframes flow{to{stroke-dashoffset:-19}}
+.reti{fill:none;stroke-width:6.5;stroke-linecap:round;stroke-dasharray:11 8}
+.reti.rp{stroke:var(--bridge)}.reti.ru{stroke:var(--violet)}
+.net .dot.dv circle{fill:var(--card);stroke:var(--bridge);stroke-width:5}
+.net .dot text{font-size:16px}
+.net .dot.dv text{fill:var(--bridge)}
+.net .bf.hyb .tag rect{stroke:var(--bridge);stroke-width:3.5}
 .dot circle{stroke:#fff;stroke-width:3}
 .dot.dv circle{fill:var(--bridge)}.dot.du circle{fill:var(--violet)}
 .dot text{font:800 14px Nunito,sans-serif;fill:#fff;text-anchor:middle}
@@ -383,7 +391,7 @@ main{padding-bottom:40px}
       <div class="card"><h3><i>2</i>Chỗ tách</h3><p>Mỗi chỗ cành tách đôi là một tổ tiên chung. Chỗ tách càng gần ngọn thì tổ tiên đó càng gần đây.</p></div>
       <div class="card"><h3><i>3</i>Ngọn</h3><p>Mỗi ngọn cành là một loài đang sống. Hai loài mọc ra từ cùng một chỗ tách là họ hàng gần nhất của nhau.</p></div>
       <div class="card"><h3><i>4</i>Nhóm loài</h3><p>Nhóm loài gồm các loài mọc ra từ cùng một cành. Hai cây khác nhau khi có nhóm loài khác nhau, ví dụ {A, C} và {B, C}.</p></div>
-      <div class="card"><h3><i>5</i>Mạng có mũi tên</h3><p>Mạng là cây có thêm một mũi tên lai, đi từ chấm u tới chấm v. Bỏ mũi tên thì còn lại cây cũ. Đi theo mũi tên thì con lai ở chấm v dời sang cạnh chấm u.</p></div>
+      <div class="card"><h3><i>5</i>Mạng có đỉnh lai</h3><p>Trong mạng, con lai mọc lên từ một đỉnh lai v. Hai nhánh nét đứt chụm vào v. Nhánh hồng đi từ bố mẹ cũ, nhánh tím đi từ dòng cho gen u. Bỏ một nhánh nét đứt thì mạng thành một cây.</p></div>
     </div>
     </section>
     <section data-tab="words" aria-label="Từ điển" hidden>
@@ -420,7 +428,8 @@ main{padding-bottom:40px}
       <div class="faq">
         <details><summary>Chơi thế nào?</summary><p>Mỗi câu có hai cây và bốn mạng. Bạn chọn mạng tái tạo được cả hai cây và qua đủ 4 điều kiện. Chỉ một mạng như vậy.</p></details>
         <details><summary>Tính điểm thế nào? Có được chọn lại không?</summary><p>Mỗi câu chỉ được chọn một lần. Chọn đúng được 1 điểm, chọn sai được 0 điểm. Một lượt có 20 câu, nên tối đa là 20 điểm.</p></details>
-        <details><summary>Đọc một mạng thế nào?</summary><p>Mỗi mạng là cây thứ nhất có thêm một mũi tên lai. Mũi tên đi từ chấm u, dòng cho gen, tới chấm v, con lai. Bỏ mũi tên thì còn lại cây thứ nhất. Đi theo mũi tên thì con lai dời sang cạnh chấm u. Cây có được lúc đó phải giống cây thứ hai.</p></details>
+        <details><summary>Đọc một mạng thế nào?</summary><p>Tìm vòng tròn v. Đó là đỉnh lai, và bướm mọc lên từ v là con lai. Hai nhánh nét đứt chụm vào v. Bỏ nhánh tím thì con lai ở lại với bố mẹ cũ, và mạng phải ra cây thứ nhất. Bỏ nhánh hồng thì con lai đi theo dòng cho gen u, và mạng phải ra cây thứ hai.</p></details>
+        <details><summary>Sao thứ tự bướm ở mỗi mạng lại khác nhau?</summary><p>Máy xếp lại thứ tự bướm cho từng mạng, để con lai đứng giữa hai bố mẹ và các nhánh nét đứt không vắt qua cành khác. Thứ tự đổi nhưng cây không đổi. Hãy so theo nhóm loài, đừng so theo vị trí.</p></details>
         <details><summary>Câu sau khó hơn ở chỗ nào?</summary><p>Cây lớn dần, từ 3 bướm lên 6 bướm. Ở mức dễ, mạng sai cho ra sai cây thứ hai. Ở mức vừa, mạng sai gần giống cây thứ hai hơn. Ở mức khó, có mạng sai vẫn cho ra đủ hai cây nhưng trượt điều kiện cấu trúc hợp lệ.</p></details>
         <details><summary>Hai mạng đều cho ra đủ hai cây thì chọn mạng nào?</summary><p>Chọn mạng qua được cả 4 điều kiện. Mạng kia thường có cạnh tắt, hoặc có chỗ tách chỉ còn con lai làm nhánh con. Xem mục Cấu trúc hợp lệ trong Từ điển.</p></details>
         <details><summary>Máy dẫn đường giải câu nào?</summary><p>Máy giải câu bạn vừa trả lời, hoặc câu ví dụ nếu bạn chọn. Câu bạn đang làm dở thì máy chưa giải, để không lộ đáp án.</p></details>
@@ -451,9 +460,9 @@ main{padding-bottom:40px}
     <h2 id="introTitle">Cách chơi</h2>
     <ol class="introl">
       <li>Mỗi câu có hai cây gia phả của cùng các loài bướm.</li>
-      <li>Bên dưới có bốn mạng. Mỗi mạng là cây thứ nhất có thêm một mũi tên lai, đi từ chấm u tới chấm v.</li>
-      <li>Đi theo mũi tên thì con lai ở chấm v dời sang cạnh chấm u.</li>
-      <li>Mạng đúng cho ra cây thứ nhất khi bỏ mũi tên, và cây thứ hai khi đi theo mũi tên.</li>
+      <li>Bên dưới có bốn mạng. Trong mỗi mạng, con lai mọc lên từ một đỉnh lai, là vòng tròn v.</li>
+      <li>Hai nhánh nét đứt chụm vào v. Nhánh hồng đi từ bố mẹ cũ. Nhánh tím đi từ dòng cho gen, chấm u.</li>
+      <li>Mạng đúng cho ra cây thứ nhất khi bỏ nhánh tím, và cây thứ hai khi bỏ nhánh hồng.</li>
       <li>Chỉ một mạng đúng. Chọn đúng được 1 điểm. Có 20 câu, câu sau khó hơn câu trước.</li>
     </ol>
     <p class="small"><button class="qlink" data-act="term:read">Chưa quen đọc cây?</button></p>

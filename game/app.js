@@ -195,6 +195,113 @@
     return `<svg class="garden" viewBox="0 0 ${W} ${H}" style="max-width:${Math.round(W * (o.size || 0.6))}px" ${label}>${s}</svg>`;
   }
   const miniTree = (t, aria, size) => garden(P.treeToNet(t, 'k'), { aria, size });
+
+  // ---------- a candidate drawn as a network ----------
+  // The hybrid node v is its own node: two dashed branches meet there, pink from the hybrid's old parent
+  // (dropping the violet one gives the first tree) and violet from the donor u (dropping the pink one gives
+  // the other tree), and a wooden branch grows from v up to the hybrid. Rows follow the longest path from
+  // the root, so v sits one row above its higher parent.
+  //
+  // The leaf order is chosen per network: every way of flipping the forks is tried (at most 64 with six
+  // butterflies), and the one kept has the fewest dashed-over-wood crossings, then puts v between its
+  // two parents, then stays closest to the first tree's order, then has the shortest dashed branches. Results are cached per network.
+  const NG = { GX: 96, GY: 74, TOP: 86, PADX: 58, TRUNK: 58, GROUND: 34 };
+  const netCache = new Map();
+  const bzOf = (a, b) => { const dy = a[1] - b[1]; return [a, [a[0], a[1] - dy * 0.5], [b[0], b[1] + dy * 0.5], b]; };
+  const bzPt = (b, t) => { const m = 1 - t; return [0, 1].map((i) => m * m * m * b[0][i] + 3 * m * m * t * b[1][i] + 3 * m * t * t * b[2][i] + t * t * t * b[3][i]); };
+  const polyOf = (b) => Array.from({ length: 11 }, (_, i) => bzPt(b, i / 10));
+  // Proper crossing of two segments (touching at an end does not count).
+  const cross2 = (p, q, r, s) => {
+    const o = (a, b, c) => Math.sign((b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]));
+    return o(p, q, r) * o(p, q, s) < 0 && o(r, s, p) * o(r, s, q) < 0;
+  };
+  const polysCross = (A, B) => { for (let i = 0; i < A.length - 1; i++) for (let j = 0; j < B.length - 1; j++) if (cross2(A[i], A[i + 1], B[j], B[j + 1])) return true; return false; };
+
+  function netLayout(net, prefer) {
+    const { ch, pa } = P.adj(net);
+    const order = P.topo(net);
+    const row = {};
+    for (const x of order) row[x] = pa[x].length ? Math.max(...pa[x].map((q) => row[q] + 1)) : 0;
+    const inner = net.nodes.filter((x) => ch[x].length);
+    const top = Math.max(...inner.map((x) => row[x])) + 1;
+    for (const x of net.nodes) if (!ch[x].length) row[x] = top;
+    const hyb = net.nodes.find((x) => pa[x].length === 2);
+    const isDash = (a, b) => b === hyb;
+    const Y = (x) => NG.TOP + (top - row[x]) * NG.GY;
+    const forks = inner.filter((x) => ch[x].length === 2);
+    const rank = new Map(prefer.map((l, i) => [l, i]));
+    let best = null;
+    for (let mask = 0; mask < 1 << forks.length; mask++) {
+      const flip = new Set(forks.filter((_, i) => (mask >> i) & 1));
+      const seen = new Set(), seq = [];
+      (function dfs(x) {
+        if (seen.has(x)) return;
+        seen.add(x);
+        if (!ch[x].length) { seq.push(x); return; }
+        (flip.has(x) ? [...ch[x]].reverse() : ch[x]).forEach(dfs);
+      })(net.root);
+      const X = {};
+      seq.forEach((x, i) => { X[x] = NG.PADX + i * NG.GX; });
+      for (const x of [...order].reverse()) if (ch[x].length) X[x] = ch[x].reduce((s, w) => s + X[w], 0) / ch[x].length;
+      const pt = (x) => [X[x], Y(x)];
+      const dash = net.edges.filter(([a, b]) => isDash(a, b)).map(([a, b]) => ({ a, b, poly: polyOf(bzOf(pt(a), pt(b))) }));
+      const wood = net.edges.filter(([a, b]) => !isDash(a, b)).map(([a, b]) => ({ a, b, poly: polyOf(bzOf(pt(a), pt(b))) }));
+      let crossings = 0;
+      for (const e of dash) for (const w of wood) if (e.a !== w.a && e.a !== w.b && e.b !== w.a && e.b !== w.b && polysCross(e.poly, w.poly)) crossings++;
+      // The two dashed branches may only meet at v.
+      if (dash.length === 2 && polysCross(dash[0].poly.slice(0, -1), dash[1].poly.slice(0, -1))) crossings++;
+      const labs = seq.map((x) => rank.get(net.labels[x]) ?? 0);
+      let inv = 0;
+      for (let i = 0; i < labs.length; i++) for (let j = i + 1; j < labs.length; j++) if (labs[i] > labs[j]) inv++;
+      const len = dash.reduce((s, e) => s + Math.abs(X[e.a] - X[e.b]), 0) / NG.GX;
+      // The hybrid should stand between its two parents, as the user asked: off-centre costs more than any reordering.
+      const px = pa[hyb].map((q) => X[q]);
+      const outside = X[hyb] < Math.min(...px) - 1 || X[hyb] > Math.max(...px) + 1 ? 1 : 0;
+      const score = crossings * 1e6 + outside * 1e4 + inv * 100 + len;
+      if (!best || score < best.score) best = { score, X, crossings, outside };
+    }
+    return { X: best.X, Y, row, top, hyb, ch, pa, crossings: best.crossings, outside: best.outside, width: NG.PADX * 2 + (net.nodes.filter((x) => !ch[x].length).length - 1) * NG.GX };
+  }
+
+  function netGarden(key, net, prefer, o = {}) {
+    if (!netCache.has(key)) netCache.set(key, netLayout(net, prefer));
+    const L = netCache.get(key);
+    const { X, Y, ch, pa, hyb } = L;
+    const W = L.width;
+    const f = (p) => p[0].toFixed(1) + ' ' + p[1].toFixed(1);
+    const path = (b) => `M${f(b[0])} C${f(b[1])} ${f(b[2])} ${f(b[3])}`;
+    const rootY = Y(net.root), rx = X[net.root];
+    const H = rootY + NG.TRUNK + NG.GROUND;
+    // Wood is as thick as the number of butterflies it carries along tree edges; the hybrid's butterflies
+    // count only from v up.
+    const carry = {};
+    for (const x of [...P.topo(net)].reverse()) carry[x] = ch[x].length ? ch[x].filter((w) => w !== hyb).reduce((s, w) => s + carry[w], 0) : 1;
+    const n = net.nodes.filter((x) => !ch[x].length).length;
+    const width = (k) => 4 + 2.6 * Math.sqrt(Math.max(1, k));
+    const wood = (d, w) => `<path class="wood" d="${d}" stroke-width="${w.toFixed(1)}"/><path class="grain" d="${d}" stroke-width="${(w * 0.32).toFixed(1)}"/>`;
+    let s = `<ellipse class="ground" cx="${W / 2}" cy="${H - NG.GROUND + 12}" rx="${W * 0.46}" ry="22"/><ellipse class="ground2" cx="${rx}" cy="${H - NG.GROUND + 6}" rx="${Math.min(W * 0.4, Math.max(56, W * 0.22))}" ry="9"/>`;
+    s += `<g class="br">${wood(path([[rx, rootY + NG.TRUNK], [rx - 6, rootY + NG.TRUNK * 0.6], [rx + 6, rootY + NG.TRUNK * 0.3], [rx, rootY]]), 7 + 3 * Math.sqrt(n))}</g>`;
+    const pt = (x) => [X[x], Y(x)];
+    for (const [a, b] of net.edges) if (b !== hyb) s += `<g class="br${a === hyb ? ' hy' : ''}">${wood(path(bzOf(pt(a), pt(b))), width(carry[b]))}</g>`;
+    for (const x of net.nodes) if (ch[x].length === 2 && x !== 'u') s += `<circle class="knot" cx="${X[x]}" cy="${Y(x)}" r="${x === net.root ? 7 : 5.5}"/>`;
+    // The two branches into v: the donor's in violet, the old parent's in pink, drawn over the wood.
+    for (const p of pa[hyb]) s += `<path class="reti ${p === 'u' ? 'ru' : 'rp'}" d="${path(bzOf(pt(p), pt(hyb)))}"/>`;
+    const dot = (x, label, cls, r) => `<g class="dot ${cls}" transform="translate(${X[x].toFixed(1)},${Y(x).toFixed(1)})"><circle r="${r}"/><text y="5">${label}</text></g>`;
+    if (pa.u) s += dot('u', 'u', 'du', 13);
+    s += dot(hyb, 'v', 'dv', 15);
+    const hybLeaves = new Set(under(net, hyb));
+    for (const x of net.nodes) {
+      if (ch[x].length) continue;
+      const lab = net.labels[x];
+      const [w1, w2] = WING[lab] || ['#E9D5FF', '#FFFFFF'];
+      s += `<g class="bf${hybLeaves.has(lab) ? ' hyb' : ''}" transform="translate(${X[x]},${NG.TOP - 24})"><g class="flap"><use href="#bfly" x="-34.5" y="-31.1" width="69" height="62.1" style="--w1:${w1};--w2:${w2}"/></g><g class="tag" transform="translate(0,-46)"><rect x="-20" y="-15" width="40" height="30" rx="15"/><text y="8">${esc(lab)}</text></g></g>`;
+    }
+    const label = o.aria ? `role="img" aria-label="${esc(o.aria)}"` : 'aria-hidden="true"';
+    return `<svg class="garden net" viewBox="0 0 ${W} ${H}" style="max-width:${Math.round(W * (o.size || 0.6))}px" ${label}>${s}</svg>`;
+  }
+  // A candidate that passes the structure check is drawn as its network; one that fails it (a cycle,
+  // or u and v on one branch) cannot be laid out that way and keeps the arrow drawn on the first tree.
+  const candDrawing = (d, key, c, o) => (c.res.stage === 'structure' ? garden(d.tnet, { ...o, pick: pickOf(c) }) : netGarden(key, c.net, P.leafNames(d.t1), o));
   // A copy of a tree whose children follow the first tree's leaf order, so a species keeps its column in every drawing.
   function likeBoard(t, d) {
     const rank = new Map(P.leafNames(d.t1).map((x, i) => [x, i]));
@@ -290,8 +397,8 @@
       const cls = ['opt', done && right ? 'right' : '', done && chosen ? 'chosen' : '', done && chosen && !right ? 'wrong' : ''].join(' ');
       const tag = !done ? '' : right ? `<span class="badge ok">${SVG(IC.ok)} Đáp án đúng</span>` : chosen ? `<span class="badge bad">${SVG(IC.no)} Bạn chọn</span>` : '';
       const state = !done ? '' : right ? (chosen ? ', bạn chọn, đúng' : ', đáp án đúng') : chosen ? ', bạn chọn, sai' : '';
-      const aria = `Mạng ${j + 1}: mũi tên từ ${donorName(d, p.u)} tới ${hybName(d, p.v)}${state}`;
-      return `<button class="${cls}" data-act="ans:${j}" aria-label="${esc(aria)}"${done ? ' aria-disabled="true"' : ''}><span class="oh"><b>Mạng ${j + 1}</b>${tag}</span>${garden(d.tnet, { pick: p, size: 1 })}</button>`;
+      const aria = `Mạng ${j + 1}: ${hybName(d, p.v)} là con lai, nhận thêm gen từ ${donorName(d, p.u)}${state}`;
+      return `<button class="${cls}" data-act="ans:${j}" aria-label="${esc(aria)}"${done ? ' aria-disabled="true"' : ''}><span class="oh"><b>Mạng ${j + 1}</b>${tag}</span>${candDrawing(d, `${r.id}-${r.i}:${k}`, c, { size: 1 })}</button>`;
     }).join('');
     const last = r.i === TOTAL - 1;
     const bar = done
@@ -299,10 +406,11 @@
       : '<div class="qbar" id="qbar"><p>Bấm vào mạng bạn chọn. Mỗi câu chỉ được chọn một lần.</p></div>';
     return `<div class="qwrap">${taskCard(d, title)}
       <section class="card" id="answers" aria-label="Bốn mạng"><h2 class="qq">Mạng nào đúng cho hai cây này?</h2>
-        <p class="sub">Bỏ mũi tên của mạng đúng thì ra cây thứ nhất. Đi theo mũi tên thì ra cây thứ hai. Mạng đúng cũng qua đủ 4 điều kiện của máy. <button class="qlink" data-act="term:conds">4 điều kiện là gì?</button></p>
+        <p class="sub">Trong mỗi mạng, con lai mọc lên từ đỉnh lai v. Bỏ nhánh tím thì mạng đúng ra cây thứ nhất. Bỏ nhánh hồng thì ra cây thứ hai. Mạng đúng cũng qua đủ 4 điều kiện của máy. <button class="qlink" data-act="term:conds">4 điều kiện là gì?</button></p>
         ${bar}
         <div class="opts ${n >= 5 ? 'big' : ''}">${cards}</div>
-        <p class="legend"><span><i class="lg v">v</i>con lai</span><span><i class="lg u">u</i>dòng cho gen</span><span><i class="lg ar"></i>mũi tên lai: dòng cho gen → con lai</span></p>
+        <p class="legend"><span><i class="lg v">v</i>đỉnh lai, nơi con lai mọc lên</span><span><i class="lg rp"></i>nhánh từ bố mẹ cũ</span><span><i class="lg u">u</i><i class="lg ru"></i>mũi tên lai từ dòng cho gen</span></p>
+        <p class="small center">Thứ tự bướm ở mỗi mạng có thể khác cây thứ nhất, để các nhánh không vắt chéo nhau.</p>
       </section></div>`;
   }
 
@@ -391,7 +499,7 @@
     const reveal = isDone ? `<div class="gcs">${gc}</div>` : `<details class="more"><summary>${mode >= 3 && !isKept ? 'Nếu kiểm tra thì sao?' : 'Xem trước kết quả kiểm tra'}</summary><div class="gcs">${gc}</div></details>`;
     return `<section class="card inspect" id="inspect">${head}
       <p class="ins-t"><b>${esc(bridgeShort(d, c))}</b> · ${esc(donorName(d, edgeId(c.e1)))} → ${esc(hybName(d, edgeId(c.e2)))}</p>
-      ${garden(d.tnet, { size: 0.95, pick: pickOf(c), aria: 'Phương án ' + bridgeShort(d, c) })}
+      ${candDrawing(d, `${lv.id}:${c.k}`, c, { size: 0.95, aria: 'Phương án ' + bridgeShort(d, c) })}
       ${opt}${mode >= 2 ? score : ''}<p class="ins-w">${where}</p>${reveal}</section>`;
   }
 
