@@ -8,7 +8,7 @@ build step; the only external resource is Google Fonts.
 ## How it plays
 
 The interface speaks plain Vietnamese and glosses each technical term once
-(small violet tag, or the glossary "Từ điển nhỏ" at the bottom of the page):
+(small violet tag; tapping it opens the handbook at that term):
 
 | In the game | In the project |
 |---|---|
@@ -23,31 +23,43 @@ The interface speaks plain Vietnamese and glosses each technical term once
 | Cấu trúc hợp lệ | normal (tree-child, no shortcut) |
 | Chưa kiểm tra hết | incomplete |
 
-The play tab reads in the order of a round. A step bar (pick the hybrid, pick
-the donor, read the score, check) matches numbered cards, and the card of the
-current step is outlined:
+The play tab reads in the order of a round. On the board, a butterfly's
+flight path over four flowers (pick the hybrid, pick the donor, read the score,
+check) shows the current step; it matches the numbered cards ③ and ④, and the
+card of the current step is outlined:
 
-- **Bàn vẽ** (left, stays in view while the right column scrolls on a desktop
-  screen): the first tree as a garden tree with a butterfly on each leaf. The
-  first tap picks the hybrid (point `v`), the second the donor lineage (point
-  `u`); a tap on a butterfly picks the branch right below it. Once `v` is
-  picked, hovering a branch shows a faint preview of the arrow. The mascot Bi
-  says what to do next: before a check it reads the free score (a candidate
-  that does not display both trees cannot pass), after a failed check it reads
-  the failed condition and suggests what to try. The arrow `u -> v` is the
-  candidate `_build_candidate_from_edge_pair` builds; the trunk below the root
-  is the stem edge of its "Mode B".
+- **Bàn vẽ** (left, without a card frame, stays in view while the right column
+  scrolls on a desktop screen): the first tree as a garden tree with a
+  butterfly on each leaf. The first tap picks the hybrid (point `v`), the
+  second the donor lineage (point `u`); a tap on a butterfly picks the branch
+  right below it, a tap on the branch shared by a group picks the whole group,
+  and a dashed ring marks each butterfly while a pick is expected. Once `v` is
+  picked, hovering a branch shows a faint preview of the arrow. The check
+  button ("Kiểm tra · 1 vé") sits on the board, so drawing and checking need
+  no scrolling; until an arrow is drawn it is shown as waiting, with the
+  reason. The mascot Bi says what to do next: before a check it reads the free
+  score (a candidate that does not display both trees cannot pass), after a
+  failed check it gives the reason in a few words and what to try. The arrow
+  `u -> v` is the candidate `_build_candidate_from_edge_pair` builds; the
+  trunk below the root is the stem edge of its "Mode B".
 - **Đề bài**: both input trees side by side with their clusters, the clusters
-  only one tree has in yellow, and a sentence naming them.
+  only one tree has in yellow, and a sentence naming them. The Newick strings
+  sit behind "Xem dạng Newick". On a phone the sentence folds under "Hai cây
+  khác nhau ở đâu?" so the board comes sooner.
 - **③ Máy chấm điểm**: the two displayed trees ("bỏ mũi tên", "theo mũi
-  tên"), each placed under the input tree it should match and marked ✓ or ✗,
-  then the score of `_candidate_guidance_score` (exact matches, then cluster
-  similarity) and the candidate's rank among all candidates. How the score is
-  computed sits behind "Máy chấm thế nào?".
+  tên"), each placed under the input tree it should match and marked ✓ or ✗
+  (every small tree keeps the board's leaf order), then the score of
+  `_candidate_guidance_score` (exact matches, then cluster similarity) and
+  the candidate's rank among all candidates. How the score is computed sits
+  behind "Máy chấm thế nào?".
 - **④ Bốn điều kiện**: before a check only the four names; after it, in the
   order of the code (structure, normality, time consistency, displayed
   trees), each condition's question, why this candidate passed or failed, and
   on request the rule it applies.
+
+A won level ends with the board's butterflies taking off, followed by young
+hybrids with the hybrid's wing colour and the donor's spots; with reduced
+motion the win card shows at once. Checking does not scroll the page.
 
 Play follows the two phases of `guided_search`: scoring is free, a check costs
 a ticket, as the search only validates its top `beam_width` candidates. Below
@@ -56,10 +68,15 @@ next to the rules: win with 1 ticket for 3 stars, 2 or 3 tickets for 2 stars,
 more for 1 star; the second hint caps a level at 2 stars, and loading a
 candidate from the solver caps it at 1.
 
-A first-visit tutorial, led by Bi, has 22 steps in five parts: reading the
-task and the tree (root, forks, leaves, clusters), drawing the arrow, scoring
-and ranking, the four conditions, and the rules. It waits for the player's
-taps where it asks for them, and "Hướng dẫn" replays it.
+A first-visit tutorial, led by Bi, has 11 short steps in four parts: the
+task, drawing the arrow, scoring and checking, and tips. It waits for the
+player's taps where it asks for them, can be skipped at any step, and
+"Hướng dẫn" replays it.
+
+The handbook "Sổ tay" opens on demand as a side panel, from the header
+button, from any violet term tag, or from "Chưa quen đọc cây?" in the task
+card. It has three tabs: how to read a tree, a glossary pairing each game word
+with the project term, and what the game teaches, with the data sources.
 
 The "Máy dẫn đường" tab replays guided search on the current level: generate,
 score and rank all candidates, keep the top `k` (1, 3, 8, 128 or any value),
@@ -73,7 +90,10 @@ panel puts guided search and exhaustive search side by side, races them one
 check at a time, and tabulates several `k` on request.
 
 Progress is stored under `butterflai.v1`; stars from the earlier name
-(`vuonbuomlai.v3`) carry over and the new tutorial is shown once.
+(`vuonbuomlai.v3`) carry over and the new tutorial is shown once. The header
+button "Nền sáng" / "Nền tối" switches between the light and dark themes, for
+example on a classroom projector, and the choice is kept under
+`butterflai.theme`.
 
 ## Levels
 
@@ -109,7 +129,7 @@ that passed normality. In the benchmark, `passed_normality` equals
 
 ## Files
 
-- `index.html`: markup, styles, the butterfly sprite, the tree-reading notes and the glossary.
+- `index.html`: markup, styles, the butterfly sprite, and the handbook panel (tree reading, glossary, lessons).
 - `app.js`: levels, drawing, scoring and condition explanations, rules, guided-search replay, comparison with exhaustive search, tutorial.
 - `logic.js`: Newick parsing, network checks, displayed trees, both searches and the guidance score.
 - `logic.test.js`: tests against the project fixtures and benchmark table.
