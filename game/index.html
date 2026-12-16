@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ButterflAI</title>
-<meta name="claude:search" content="ButterflAI: trò chơi giải đố dễ thương minh họa tìm kiếm dẫn đường theo cấu trúc cho mạng phát sinh chủng loài một mũi tên lai. Bố cục theo bước: đề bài hai cây tô chỗ khác nhau, bàn vẽ bấm vào bướm có mũi tên xem trước, máy chấm điểm đặt cây tái tạo ngay dưới cây cần khớp, bốn điều kiện kèm gợi ý khi trượt. Tutorial từng bước dạy đọc cây gia phả, vẽ mũi tên lai, xem điểm dẫn đường (tái tạo đúng hai cây, điểm giống nhau của nhóm loài) và bốn điều kiện có giải thích. Có luật chơi, Sổ tay mở khi cần (cách đọc cây, từ điển thuật ngữ), màn Máy dẫn đường có lời thuật từng bước, ô Đang xét, số phương án được giữ lại và cuộc đua với vét cạn. Phong cách pastel đất sét mềm, linh vật bướm.">
+<meta name="claude:search" content="ButterflAI: trò chơi giải đố dễ thương minh họa tìm kiếm dẫn đường theo cấu trúc cho mạng phát sinh chủng loài một mũi tên lai. Màn tập có Bi dẫn từng bước: đọc họ hàng gần trên hai cây, chọn con lai, chọn dòng cho gen, gạt Bỏ/Theo mũi tên để xem con lai chuyển chỗ, rồi kiểm tra. Bàn vẽ bấm vào bướm hoặc chỗ tách, máy chấm điểm miễn phí, bốn điều kiện kèm lý do khi trượt, mẹo hiện một lần khi gặp lần đầu. Sổ tay có cách đọc cây, từ điển thuật ngữ, Học được gì và Hỏi nhanh. Tab Máy dẫn đường có lời thuật từng bước, số phương án được giữ lại và cuộc đua với vét cạn. Phong cách pastel đất sét mềm, linh vật bướm.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -74,7 +74,8 @@ button.ghost{background:transparent;box-shadow:none}
 .cols{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;align-items:start}
 .col{display:grid;gap:18px}
 @media(max-width:920px){.cols{display:flex;flex-direction:column;align-items:stretch}.cols>.col{display:contents}#taskCard{order:1}#boardCard{order:2}#scoreCard{order:3}#gatesCard{order:4}}
-@media(min-width:921px) and (min-height:700px){.cols>.col.left{position:sticky;top:12px}.board .garden{max-height:min(46vh,440px)}}
+@media(min-width:921px){.board .garden{max-height:min(52vh,440px)}}
+@media(min-width:921px) and (min-height:700px){.cols>.col.left{position:sticky;top:12px}}
 .lower{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;align-items:start;margin-top:18px}
 @media(max-width:920px){.lower{grid-template-columns:minmax(0,1fr)}.task .sub{display:none}.task .diffd>summary{display:list-item;cursor:pointer;color:var(--violet);font-weight:800;font-size:14.5px;width:fit-content;margin-top:8px}}
 .no{display:inline-grid;place-items:center;min-width:32px;height:32px;padding:0 7px;margin-right:8px;border-radius:999px;background:var(--card2);border:3px solid var(--line);font:800 16px var(--head);font-style:normal;vertical-align:3px}
@@ -127,7 +128,10 @@ button.ghost{background:transparent;box-shadow:none}
 .br .glow{stroke:transparent;fill:none;stroke-linecap:round;transition:stroke .2s}
 .br[data-act]{cursor:pointer}
 .br[data-act]:hover .glow,.br[data-act]:focus-visible .glow{stroke:color-mix(in srgb,var(--gold) 70%,transparent)}
-.br[data-act]:focus-visible{outline:none}
+.garden [data-act]:focus,.garden [data-act]:focus-visible{outline:none}
+.kn{cursor:pointer}.khit,.qhit{fill:transparent}
+.nw{white-space:nowrap}
+.kn:hover .knot{fill:var(--gold);stroke:var(--wood)}
 .br.pv .glow{stroke:color-mix(in srgb,var(--bridge) 55%,transparent)}
 .br.pu .glow{stroke:color-mix(in srgb,var(--violet) 50%,transparent)}
 .br.hint .glow{stroke:color-mix(in srgb,var(--gold) 80%,transparent);animation:blink 1.1s ease-in-out infinite}
@@ -212,7 +216,7 @@ button.ghost{background:transparent;box-shadow:none}
 .tech{font:800 13px Nunito,sans-serif;color:var(--violet);background:color-mix(in srgb,var(--violet) 12%,var(--card));border-radius:8px;padding:1px 6px;white-space:nowrap}
 .cap{margin:4px 0 6px;font:800 16px var(--head);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .chips{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;align-items:center;font-size:14px;color:var(--muted);font-weight:700}
-.chip{font:800 14px Nunito,sans-serif;padding:1px 9px;border-radius:999px;background:var(--card);border:2px solid var(--line);color:var(--ink)}
+.chip{display:inline-block;white-space:nowrap;font:800 14px Nunito,sans-serif;padding:1px 9px;border-radius:999px;background:var(--card);border:2px solid var(--line);color:var(--ink)}
 .chip.in,.chip.same{background:color-mix(in srgb,var(--ok) 18%,var(--card));border-color:var(--ok)}
 .chip.diff{background:color-mix(in srgb,var(--gold) 30%,var(--card));border-color:var(--gold)}
 .chip.none{font-weight:700;color:var(--muted)}
@@ -365,6 +369,25 @@ button.tech:hover{background:color-mix(in srgb,var(--violet) 22%,var(--card));tr
 body.noscroll{overflow:hidden}
 main{padding-bottom:40px}
 .tchap,.skip{white-space:nowrap}
+.viewbox{display:grid;justify-items:center;gap:6px;margin:2px 0 6px}
+.viewseg button{min-height:40px;padding:4px 14px;border-radius:14px;box-shadow:none;border-width:2px;font-size:15px}
+.viewcap{margin:0;text-align:center;font-weight:700;font-size:15px}
+.viewcap .badge{vertical-align:1px}
+.garden .off{opacity:.15;animation:fade .5s ease-out}
+.garden.v-old .bridge,.garden.v-old .dot.du,.garden.v-old .br.pu .glow{opacity:.15;animation:fade .5s ease-out}
+.garden.v-over .bridge{animation:none;stroke-dasharray:none}
+@keyframes fade{from{opacity:1}}
+.bf.hop>.flap{animation:hop .7s ease-in-out 2}
+@keyframes hop{50%{transform:translateY(-12px)}}
+#tut.tipmode #tutSpot{box-shadow:0 0 0 200vmax rgba(28,20,48,.28)}
+.rules summary{cursor:pointer;width:fit-content}
+.rules summary h2{display:inline}
+.faq{display:grid;gap:8px}
+.faq details{background:var(--card);border:3px solid var(--line);border-radius:18px;padding:8px 14px}
+.faq summary{cursor:pointer;font:800 17px var(--head)}
+.faq p{margin:6px 0 2px;color:var(--muted);font-weight:600}
+.card.flash{animation:flash 1.4s ease-out}
+@keyframes flash{0%,35%{box-shadow:0 0 0 6px var(--gold),var(--clay)}}
 
 /* modal and tutorial */
 .modal{position:fixed;inset:0;display:grid;place-items:center;padding:16px;background:rgba(28,20,48,.5);z-index:40}
@@ -419,7 +442,7 @@ main{padding-bottom:40px}
       <svg class="bi" viewBox="-28 -26 56 50" aria-hidden="true"><use href="#bfly" x="-28" y="-26" width="56" height="50" style="--w1:#F9A8D4;--w2:#FFFFFF"/></svg>
       <div class="brand">
         <h1>ButterflAI</h1>
-        <p>Vẽ một mũi tên lai để hai cây gia phả cùng đúng</p>
+        <p>Gộp hai cây gia phả bằng một mũi tên lai</p>
       </div>
       <div class="hdr-r">
         <div class="starbox" aria-label="Tổng số sao"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z" style="fill:var(--gold)"/></svg><span id="starTotal">0</span></div>
@@ -441,53 +464,71 @@ main{padding-bottom:40px}
 <div class="drawer" id="book" hidden role="dialog" aria-modal="true" aria-labelledby="bookTitle">
   <div class="panel">
     <div class="bkh"><h2 id="bookTitle">Sổ tay nhỏ</h2><button class="x" data-act="bookClose" id="bookClose" aria-label="Đóng Sổ tay">×</button></div>
-    <p class="sub">Mở khi cần: cách đọc cây, nghĩa của từng từ, và những gì trò chơi muốn dạy.</p>
+    <p class="sub">Cách đọc cây, nghĩa các từ trong game, những điều game muốn dạy, và câu hỏi hay gặp.</p>
     <div class="seg booktabs" role="tablist" aria-label="Mục trong Sổ tay">
       <button role="tab" data-act="bookTab:read" aria-selected="true">Đọc cây</button>
       <button role="tab" data-act="bookTab:words" aria-selected="false">Từ điển</button>
       <button role="tab" data-act="bookTab:learn" aria-selected="false">Học được gì</button>
+      <button role="tab" data-act="bookTab:faq" aria-selected="false">Hỏi nhanh</button>
     </div>
     <section data-tab="read" aria-label="Đọc cây gia phả thế nào">
       <div class="howto">
-      <div class="card"><h3><i>1</i>Gốc</h3><p>Ở dưới cùng. Là tổ tiên xa nhất, chung của mọi loài trên cây. Đi từ gốc lên ngọn là đi từ quá khứ tới hôm nay.</p></div>
-      <div class="card"><h3><i>2</i>Chỗ tách</h3><p>Mỗi chỗ cành tách đôi là một tổ tiên chung. Càng gần ngọn, tổ tiên chung càng gần.</p></div>
-      <div class="card"><h3><i>3</i>Ngọn</h3><p>Mỗi ngọn cành có một loài đang sống. Hai loài có chỗ tách chung gần nhất là họ hàng gần nhất của nhau.</p></div>
-      <div class="card"><h3><i>4</i>Nhóm loài</h3><p>Các loài cùng mọc ra từ một cành. Hai cây khác nhau khi chúng có nhóm loài khác nhau, như {A, C} và {B, C}.</p></div>
+      <div class="card"><h3><i>1</i>Gốc</h3><p>Gốc nằm ở dưới cùng. Đó là tổ tiên chung xa nhất của mọi loài trên cây. Đi từ gốc lên ngọn là đi từ quá khứ tới hôm nay.</p></div>
+      <div class="card"><h3><i>2</i>Chỗ tách</h3><p>Mỗi chỗ cành tách đôi là một tổ tiên chung. Chỗ tách càng gần ngọn thì tổ tiên đó càng gần đây.</p></div>
+      <div class="card"><h3><i>3</i>Ngọn</h3><p>Mỗi ngọn cành là một loài đang sống. Hai loài mọc ra từ cùng một chỗ tách là họ hàng gần nhất của nhau.</p></div>
+      <div class="card"><h3><i>4</i>Nhóm loài</h3><p>Nhóm loài gồm các loài mọc ra từ cùng một cành. Hai cây khác nhau khi có nhóm loài khác nhau, ví dụ {A, C} và {B, C}.</p></div>
     </div>
     </section>
     <section data-tab="words" aria-label="Từ điển" hidden>
       <p class="small">Chữ đậm là từ trong game; chữ tím là tên gốc trong bài.</p>
       <div class="terms">
         <div class="term" id="g-t12"><p class="tw"><b>Cây thứ nhất, cây thứ hai</b> <span class="tech">T1, T2 (phylogenetic tree)</span></p><p>Hai cây gia phả của cùng các loài, dựng từ hai đoạn gen khác nhau.</p></div>
-        <div class="term" id="g-cluster"><p class="tw"><b>Nhóm loài</b> <span class="tech">cluster</span></p><p>Các loài cùng mọc ra từ một cành; không tính từng loài lẻ và cả đàn.</p></div>
+        <div class="term" id="g-cluster"><p class="tw"><b>Nhóm loài</b> <span class="tech">cluster</span></p><p>Các loài cùng mọc ra từ một cành. Máy không tính nhóm chỉ có một loài, và không tính cả đàn.</p></div>
         <div class="term" id="g-hybrid"><p class="tw"><b>Con lai</b> <span class="tech">đỉnh lai v (reticulation)</span></p><p>Loài hay nhóm loài nhận gen từ hai dòng tổ tiên.</p></div>
         <div class="term" id="g-donor"><p class="tw"><b>Dòng cho gen</b> <span class="tech">bố mẹ thứ hai, đỉnh u</span></p><p>Dòng tổ tiên truyền thêm gen cho con lai.</p></div>
         <div class="term" id="g-arrow"><p class="tw"><b>Mũi tên lai</b> <span class="tech">cạnh lai u → v (reticulation edge)</span></p><p>Mũi tên vẽ từ dòng cho gen tới con lai.</p></div>
         <div class="term" id="g-network"><p class="tw"><b>Mạng phát sinh</b> <span class="tech">phylogenetic network, h = 1</span></p><p>Cây gia phả có thêm đúng một mũi tên lai.</p></div>
-        <div class="term" id="g-candidate"><p class="tw"><b>Phương án lai</b> <span class="tech">ứng viên (candidate)</span></p><p>Một cách chọn hai cành để vẽ mũi tên lai: có 30, 56, 90 phương án với 3, 4, 5 loài.</p></div>
-        <div class="term" id="g-displayed"><p class="tw"><b>Cây được tái tạo</b> <span class="tech">displayed trees</span></p><p>Hai cây lấy ra từ mạng: bỏ mũi tên, hoặc đi theo mũi tên.</p></div>
-        <div class="term" id="g-jaccard"><p class="tw"><b>Điểm giống nhau</b> <span class="tech">độ tương đồng Jaccard</span></p><p>Số nhóm loài chung chia cho số nhóm loài khác nhau của hai cây.</p></div>
-        <div class="term" id="g-score"><p class="tw"><b>Điểm dẫn đường</b> <span class="tech">guidance score</span></p><p>Bộ điểm để xếp hạng: tái tạo đúng mấy cây, rồi điểm giống nhau.</p></div>
+        <div class="term" id="g-candidate"><p class="tw"><b>Phương án lai</b> <span class="tech">ứng viên (candidate)</span></p><p>Một cách chọn hai cành để vẽ mũi tên lai. Cây 3 loài có 30 phương án, 4 loài có 56, 5 loài có 90.</p></div>
+        <div class="term" id="g-displayed"><p class="tw"><b>Cây được tái tạo</b> <span class="tech">displayed trees</span></p><p>Hai cây lấy ra từ mạng. Bỏ mũi tên được một cây, đi theo mũi tên được cây kia.</p></div>
+        <div class="term" id="g-jaccard"><p class="tw"><b>Điểm giống nhau</b> <span class="tech">độ tương đồng Jaccard</span></p><p>Số nhóm loài hai cây có chung, chia cho tổng số nhóm loài khác nhau của cả hai cây.</p></div>
+        <div class="term" id="g-score"><p class="tw"><b>Điểm dẫn đường</b> <span class="tech">guidance score</span></p><p>Bộ điểm máy dùng để xếp hạng. Máy xét số cây tái tạo đúng trước, rồi tới điểm giống nhau. Phương án sai luật bị điểm −1 và xếp cuối.</p></div>
         <div class="term" id="g-beam"><p class="tw"><b>Số phương án được giữ lại (k)</b> <span class="tech">beam width</span></p><p>Số phương án điểm cao nhất mà máy đem đi kiểm tra.</p></div>
-        <div class="term" id="g-pruning"><p class="tw"><b>Loại bỏ phương án</b> <span class="tech">pruning</span></p><p>Bỏ qua, không kiểm tra các phương án nằm dưới vạch giữ lại.</p></div>
-        <div class="term" id="g-structure"><p class="tw"><b>Vẽ đúng luật</b> <span class="tech">structure</span></p><p>Không vòng lặp, đúng một con lai, mỗi chỗ tách có hai nhánh con.</p></div>
-        <div class="term" id="g-normal"><p class="tw"><b>Cấu trúc hợp lệ</b> <span class="tech">normal = tree-child + không shortcut</span></p><p>Mỗi chỗ tách còn một nhánh con không phải con lai, và không có cạnh tắt.</p></div>
-        <div class="term" id="g-shortcut"><p class="tw"><b>Cạnh tắt</b> <span class="tech">shortcut</span></p><p>Đường thẳng X → Y trong khi đã đi vòng được từ X tới Y.</p></div>
-        <div class="term" id="g-time"><p class="tw"><b>Đúng thời gian</b> <span class="tech">time consistency</span></p><p>Hai bố mẹ của con lai sống cùng một lúc.</p></div>
-        <div class="term" id="g-incomplete"><p class="tw"><b>Chưa kiểm tra hết</b> <span class="tech">incomplete</span></p><p>Đã loại bỏ phương án nên kết quả chưa chắc chắn, có thể bỏ sót lời giải.</p></div>
+        <div class="term" id="g-pruning"><p class="tw"><b>Loại bỏ phương án</b> <span class="tech">pruning</span></p><p>Máy bỏ qua, không kiểm tra các phương án nằm dưới vạch giữ lại.</p></div>
+        <div class="term" id="g-structure"><p class="tw"><b>Vẽ đúng luật</b> <span class="tech">structure</span></p><p>Mạng không có vòng, chỉ có một con lai, và mỗi chỗ tách có hai nhánh con.</p></div>
+        <div class="term" id="g-normal"><p class="tw"><b>Cấu trúc hợp lệ</b> <span class="tech">normal = tree-child + không shortcut</span></p><p>Chỗ tách nào cũng còn một nhánh con không phải con lai, và mạng không có cạnh tắt.</p></div>
+        <div class="term" id="g-shortcut"><p class="tw"><b>Cạnh tắt</b> <span class="tech">shortcut</span></p><p>Một đường thẳng từ X tới Y, trong khi đã có đường vòng từ X tới Y.</p></div>
+        <div class="term" id="g-time"><p class="tw"><b>Đúng thời gian</b> <span class="tech">time consistency</span></p><p>Hai bố mẹ của con lai sống cùng thời.</p></div>
+        <div class="term" id="g-incomplete"><p class="tw"><b>Chưa kiểm tra hết</b> <span class="tech">incomplete</span></p><p>Máy đã bỏ qua một số phương án, nên có thể sót lời giải.</p></div>
         <div class="term" id="g-found"><p class="tw"><b>Tìm thấy, chắc chắn</b> <span class="tech">found_h1</span></p><p>Đã kiểm tra mọi phương án và có lời giải.</p></div>
-        <div class="term" id="g-guided"><p class="tw"><b>Máy dẫn đường</b> <span class="tech">structure-guided search (guided.py)</span></p><p>Chấm điểm, xếp hạng, rồi chỉ kiểm tra k phương án tốt nhất. Thuật toán chính của bài.</p></div>
-        <div class="term" id="g-exhaustive"><p class="tw"><b>Vét cạn</b> <span class="tech">exhaustive search (exhaustive.py)</span></p><p>Kiểm tra lần lượt mọi phương án; dùng để so sánh.</p></div>
+        <div class="term" id="g-guided"><p class="tw"><b>Máy dẫn đường</b> <span class="tech">structure-guided search (guided.py)</span></p><p>Cách tìm chính của bài. Máy chấm điểm, xếp hạng, rồi chỉ kiểm tra k phương án tốt nhất.</p></div>
+        <div class="term" id="g-exhaustive"><p class="tw"><b>Vét cạn</b> <span class="tech">exhaustive search (exhaustive.py)</span></p><p>Máy kiểm tra lần lượt mọi phương án. Game dùng cách này để so sánh.</p></div>
+        <div class="term" id="g-stem"><p class="tw"><b>Thân cây</b> <span class="tech">cạnh gốc (root edge)</span></p><p>Đoạn cành dưới gốc, chung cho cả đàn. Trong bảng của Máy dẫn đường, chữ “thân” chỉ đoạn này. Chọn thân làm con lai nghĩa là cả đàn là con lai.</p></div>
+        <div class="term" id="g-same"><p class="tw"><b>Cùng cành</b></p><p>Con lai và dòng cho gen nằm trên cùng một cành. Phương án như vậy luôn sai luật. Chữ “u gần gốc” hay “v gần gốc” cho biết điểm nào nằm thấp hơn trên cành.</p></div>
+      </div>
+    </section>
+    <section data-tab="faq" aria-label="Câu hỏi thường gặp" hidden>
+      <div class="faq">
+        <details><summary>Vé là gì? Có hết vé không?</summary><p>Mỗi lần bấm Kiểm tra tốn 1 vé. Vé không bao giờ hết, nhưng bạn dùng càng ít vé thì càng được nhiều sao.</p></details>
+        <details><summary>Bấm Gợi ý có bị trừ sao không?</summary><p>Gợi ý đầu tiên không mất sao. Từ gợi ý thứ hai, màn chỉ còn tối đa 2 sao. Lấy phương án từ Máy dẫn đường thì chỉ được 1 sao.</p></details>
+        <details><summary>Điểm 100% mà sao vẫn trượt?</summary><p>Máy chấm điểm chỉ xem mạng tái tạo được cây nào. Bốn điều kiện còn xét luật vẽ, cấu trúc và thời gian. Một mũi tên có thể cho đúng hai cây mà vẫn sai cấu trúc. Ô Bốn điều kiện cho biết mũi tên trượt ở đâu.</p></details>
+        <details><summary>Con lai là cả một nhóm thì bấm vào đâu?</summary><p>Bấm vào chỗ tách ngay dưới nhóm đó, hoặc vào đoạn cành ngay dưới chỗ tách. Nếu cả đàn là con lai, bấm vào thân cây.</p></details>
+        <details><summary>Mũi tên đi từ đâu tới đâu? Sao phải chọn con lai trước?</summary><p>Mũi tên đi từ dòng cho gen (chấm u) tới con lai (chấm v). Game hỏi con lai trước vì nhìn Đề bài, bạn dễ thấy loài nào đổi chỗ nhất. Sau đó bạn chỉ cần tìm xem nó nhận gen từ đâu.</p></details>
+        <details><summary>Đổi ý thì làm sao?</summary><p>Bấm Xóa mũi tên để vẽ lại. Khi mũi tên đã vẽ xong, bấm vào một bướm khác là bạn chọn lại con lai.</p></details>
+        <details><summary>“Bỏ mũi tên” và “Theo mũi tên” nghĩa là gì?</summary><p>Một mạng có một mũi tên lai cho ra hai cây. Bỏ mũi tên thì con lai ở lại chỗ cũ. Theo mũi tên thì con lai chuyển sang cạnh dòng cho gen. Nút gạt dưới bàn vẽ cho bạn xem từng cây.</p></details>
+        <details><summary>Máy dẫn đường khác vét cạn ở đâu? Nên chọn k bao nhiêu?</summary><p>Vét cạn kiểm tra mọi phương án theo thứ tự. Máy dẫn đường chấm điểm trước, rồi chỉ kiểm tra k phương án đứng đầu. k nhỏ thì nhanh nhưng dễ sót lời giải. k bằng tổng số phương án thì chắc chắn như vét cạn. Thử k = 1, 3 và 8 ở màn 1 để thấy khác biệt.</p></details>
+        <details><summary>Một màn có nhiều lời giải không?</summary><p>Có thể có. Bạn chỉ cần tìm một. Ô Kết quả ở tab Máy dẫn đường cho biết màn có bao nhiêu lời giải khác nhau.</p></details>
+        <details><summary>Đây có phải dữ liệu bướm thật không?</summary><p>Không. A đến E là tên loài giả định, hình bướm chỉ để minh họa. Các cặp cây lấy từ ví dụ và dữ liệu kiểm thử của project, xem cuối mục “Học được gì”.</p></details>
+        <details><summary>Muốn chơi lại từ đầu thì làm sao?</summary><p>Bấm Hướng dẫn để chơi lại màn tập. Sao được lưu trong trình duyệt này. Muốn bắt đầu với 0 sao, hãy mở trang trong cửa sổ ẩn danh.</p></details>
       </div>
     </section>
     <section data-tab="learn" aria-label="Chơi xong, bạn đã học được gì" hidden>
       <div class="howto">
-      <div class="card"><h3><i>1</i>Con lai và mũi tên lai</h3><p>Con lai nhận gen từ hai dòng tổ tiên. Chấm v đặt trên cành của con lai, chấm u trên cành của dòng cho gen, rồi vẽ mũi tên lai u → v. Mỗi cách chọn hai cành là một phương án lai.</p></div>
-      <div class="card"><h3><i>2</i>Một mạng, hai cây</h3><p>Bỏ mũi tên thì ra lại cây thứ nhất. Đi theo mũi tên thì con lai dời sang cạnh dòng cho gen. Mạng đúng phải tái tạo được cả cây thứ nhất lẫn cây thứ hai.</p></div>
-      <div class="card"><h3><i>3</i>Điểm dẫn đường</h3><p>Máy chấm mỗi phương án trước khi kiểm tra: tái tạo đúng mấy cây, rồi điểm giống nhau của nhóm loài. Điểm chỉ là dự đoán: ở màn 1 có ba phương án đúng cả hai cây nhưng chỉ một phương án qua đủ 4 điều kiện.</p></div>
-      <div class="card"><h3><i>4</i>Giữ lại và loại bỏ</h3><p>Máy chỉ kiểm tra k phương án điểm cao nhất; các phương án còn lại bị loại bỏ. Khi đã loại bỏ, kết quả là “chưa kiểm tra hết”: có thể bỏ sót lời giải, như màn 1 với k = 1 hoặc 2.</p></div>
-      <div class="card"><h3><i>5</i>Bốn điều kiện</h3><p>Vẽ đúng luật, cấu trúc hợp lệ, đúng thời gian, tái tạo đúng hai cây. Với đúng một mũi tên lai, phương án nào sai thời gian cũng đã có cạnh tắt, nên điều kiện cấu trúc hợp lệ luôn chặn trước.</p></div>
-      <div class="card"><h3><i>6</i>So với vét cạn</h3><p>Vét cạn kiểm tra lần lượt mọi phương án: luôn chắc chắn nhưng tốn công. Ở màn 1, máy dẫn đường gặp lời giải ở lần kiểm tra thứ 3, vét cạn ở lần thứ 10; ở màn 4 là lần thứ 1 so với lần thứ 14.</p></div>
+      <div class="card"><h3><i>1</i>Con lai và mũi tên lai</h3><p>Con lai nhận gen từ hai dòng tổ tiên. Chấm v nằm trên cành của con lai, chấm u nằm trên cành của dòng cho gen. Mũi tên lai đi từ u tới v. Mỗi cách chọn hai cành là một phương án lai.</p></div>
+      <div class="card"><h3><i>2</i>Một mạng, hai cây</h3><p>Bỏ mũi tên thì được lại cây thứ nhất. Đi theo mũi tên thì con lai dời sang cạnh dòng cho gen. Mạng đúng phải tái tạo được cả hai cây.</p></div>
+      <div class="card"><h3><i>3</i>Điểm dẫn đường</h3><p>Máy chấm mỗi phương án trước khi kiểm tra, theo số cây tái tạo đúng và điểm giống nhau. Điểm chỉ là đoán trước. Ở màn 1, ba phương án cho đúng cả hai cây, nhưng chỉ một phương án qua đủ 4 điều kiện.</p></div>
+      <div class="card"><h3><i>4</i>Giữ lại và loại bỏ</h3><p>Máy chỉ kiểm tra k phương án điểm cao nhất và bỏ qua phần còn lại. Khi đã bỏ qua, kết quả là “chưa kiểm tra hết” và máy có thể sót lời giải. Màn 1 với k = 1 hoặc 2 là một ví dụ.</p></div>
+      <div class="card"><h3><i>5</i>Bốn điều kiện</h3><p>Vẽ đúng luật, cấu trúc hợp lệ, đúng thời gian, tái tạo đúng hai cây. Khi chỉ có một mũi tên lai, phương án nào sai thời gian cũng có cạnh tắt. Vì vậy điều kiện cấu trúc hợp lệ luôn chặn nó trước.</p></div>
+      <div class="card"><h3><i>6</i>So với vét cạn</h3><p>Vét cạn kiểm tra lần lượt mọi phương án, luôn chắc chắn nhưng tốn công. Ở màn 1, máy dẫn đường gặp lời giải ở lần kiểm tra thứ 3, vét cạn ở lần thứ 10. Ở màn 4 là lần thứ 1 so với lần thứ 14.</p></div>
     </div>
       <p class="sources">Dữ liệu màn chơi lấy từ project MAT3390: ví dụ mô phỏng <code>data/simulated/one_reticulation_3taxa</code> (case <code>demo-normal</code> của <code>results/tables/search_benchmark.csv</code>), cây kiểm thử <code>tests/fixtures</code> và cặp cây của case <code>general-regression</code>; vài màn dựng tay. Thuật toán chạy trong trang là bản JavaScript của <code>guided.py</code> (thuật toán chính) và <code>exhaustive.py</code> (để so sánh), cho số liệu giống bản Python. A–E là nhãn loài giả định; hình bướm chỉ để minh họa, không phải kết quả phân tích dữ liệu Heliconius.</p>
     </section>
@@ -497,11 +538,11 @@ main{padding-bottom:40px}
 <div class="modal" id="win" hidden role="dialog" aria-modal="true" aria-labelledby="winTitle">
   <div class="card">
     <svg class="bi" viewBox="-28 -26 56 50" aria-hidden="true"><g class="bf"><g class="flap" style="animation:flap .45s ease-in-out infinite alternate"><use href="#bfly" x="-28" y="-26" width="56" height="50" style="--w1:#F9A8D4;--w2:#FFFFFF"/></g></g></svg>
-    <h2 id="winTitle">Giỏi quá!</h2>
+    <h2 id="winTitle">Qua màn</h2>
     <div class="bigstars" id="winStars"></div>
     <p id="winText"></p>
     <div class="row" style="justify-content:center">
-      <button data-act="seeSolver">Xem máy dẫn đường</button>
+      <button data-act="seeSolver" id="winAlt">Xem máy dẫn đường</button>
       <button class="main" data-act="next" id="winNext">Màn tiếp</button>
     </div>
   </div>
@@ -517,7 +558,7 @@ main{padding-bottom:40px}
     <p id="tutNudge" class="nudge" hidden></p>
     <div class="row">
       <div class="row">
-        <button class="ghost skip" data-act="tutSkip">Bỏ qua hướng dẫn</button>
+        <button class="ghost skip" data-act="tutSkip" id="tutSkip">Bỏ qua</button>
         <button data-act="tutBack" id="tutBack">Lùi</button>
         <button class="main" data-act="tutNext" id="tutNext">Tiếp</button>
       </div>
