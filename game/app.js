@@ -14,7 +14,7 @@
   const LEVELS = [
     { id: 'demo', t1: '((A,C),B);', t2: '(A,(B,C));', name: 'C đổi bạn', bench: 'demo-normal', src: 'data/simulated/one_reticulation_3taxa', hint: 'Ở cây thứ nhất, C đứng cạnh A. Ở cây thứ hai, C đứng cạnh B. Loài nào đổi chỗ thì có thể là con lai.' },
     { id: 'swap', t1: '(A,(B,C));', t2: '(B,(A,C));', name: 'Ai đổi bạn?', src: 'tests/fixtures/tree_a.nwk và tree_b.nwk', hint: 'Ở cây thứ hai, A và C đứng chung một nhóm. Loài nào đã rời bạn cũ để sang nhóm này?' },
-    { id: 'flip', t1: '(A,(B,C));', t2: '((A,B),C);', name: 'Lật bộ ba', src: 'cặp cây của case general-regression trong benchmark', hint: 'Ở cây thứ hai, A và B đứng chung một nhóm, còn C đứng riêng. Tìm loài đã đổi chỗ.' },
+    { id: 'donor', t1: '((A,B),(C,D));', t2: '(((A,B),C),D);', name: 'Gen từ cả nhóm', src: 'ví dụ dựng tay', hint: 'Ở cây thứ hai, C không đứng cạnh một bướm nào mà đứng cạnh cả nhóm A, B.' },
     { id: 'four', t1: '(((A,C),B),D);', t2: '((A,B),(C,D));', name: 'Bốn bướm', src: 'ví dụ dựng tay', hint: 'Bỏ bướm C ra thì hai cây giống hệt nhau, nên C là con lai. Ở cây thứ hai, C đứng cạnh loài nào?' },
     { id: 'flock', t1: '(((A,(D,E)),B),C);', t2: '((A,B),(C,(D,E)));', name: 'Cả đàn bay', src: 'ví dụ dựng tay', hint: 'Con lai có thể là cả một nhóm loài. Thử bấm vào chỗ tách ngay dưới D và E.' },
   ];
@@ -817,14 +817,14 @@
     }
   }
 
-  // Random levels show cases the numbered levels do not. The numbered levels have one butterfly or a pair
-  // as the hybrid, a single butterfly as the donor, and the hybrid moving to a neighbour (levels 1 to 3)
-  // or one step further (levels 4 and 5). Each new random level takes the next kind below, in turn.
+  // Random levels show cases the numbered levels do not. In levels 1 and 2 one butterfly of three swaps
+  // with its neighbour; in level 3 one butterfly takes its gene from a pair; in levels 4 and 5 one butterfly
+  // or a pair moves one step further, from a single butterfly. Each new random level takes the next kind below.
   // `hyb` and `donor` count the butterflies under the hybrid's and the donor's branch; `dist` counts the
   // tree edges between the two branches (3 is a swap with a neighbour).
   const KINDS = [
-    { name: 'Gen từ cả nhóm', sizes: [4, 5], fit: (k) => k.hyb === 1 && k.donor >= 2,
-      hint: 'Lần này dòng cho gen là cả một nhóm. Chọn con lai xong, bấm vào chỗ tách ngay dưới nhóm đã cho gen.' },
+    { name: 'Gen từ nhóm lớn', sizes: [5, 6], fit: (k) => k.hyb === 1 && k.donor >= 3,
+      hint: 'Dòng cho gen lần này là một nhóm từ ba bướm trở lên. Chọn con lai xong, bấm vào chỗ tách ngay dưới cả nhóm đó.' },
     { name: 'Nhóm lai với nhóm', sizes: [5, 6], fit: (k) => k.hyb >= 2 && k.donor >= 2,
       hint: 'Con lai và dòng cho gen đều là nhóm. Tìm nhóm đổi chỗ giữa hai cây, rồi xem ở cây thứ hai nó đứng cạnh nhóm nào.' },
     { name: 'Ba bướm cùng lai', sizes: [5, 6], fit: (k) => k.hyb >= 3 && k.donor === 1,

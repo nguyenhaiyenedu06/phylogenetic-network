@@ -130,16 +130,17 @@ played (the solver still handles them).
 |---|---|---|
 | 1 | `((A,C),B);` / `(A,(B,C));` | `data/simulated/one_reticulation_3taxa`, benchmark `demo-normal` |
 | 2 | `tree_a.nwk` / `tree_b.nwk` | `tests/fixtures` |
-| 3 | `(A,(B,C));` / `((A,B),C);` | trees of benchmark `general-regression`, played in the normal class |
+| 3 | `((A,B),(C,D));` / `(((A,B),C),D);` | hand-made, the donor is a pair |
 | 4 | `(((A,C),B),D);` / `((A,B),(C,D));` | hand-made |
 | 5 | `(((A,(D,E)),B),C);` / `((A,B),(C,(D,E)));` | hand-made, a two-leaf clade moves |
 
 The `+` button adds a random solvable puzzle of a kind the numbered levels do
-not show. Levels 1 to 3 are one case (three butterflies, one butterfly moves to
-its neighbour), levels 4 and 5 move one butterfly or a pair a step further, and
-the donor is always a single butterfly. Random levels take five kinds in turn,
-each named on its level button with its own first hint: "Gen từ cả nhóm" (the
-donor is a group), "Nhóm lai với nhóm" (both are groups), "Ba bướm cùng lai"
+not show. In levels 1 and 2 one butterfly of three swaps with its neighbour, in
+level 3 one butterfly takes its gene from a pair, and in levels 4 and 5 one
+butterfly or a pair moves a step further, from a single butterfly. Random
+levels take five kinds in turn, each named on its level button with its own
+first hint: "Gen từ nhóm lớn" (the donor is a group of three or more),
+"Nhóm lai với nhóm" (both are groups), "Ba bướm cùng lai"
 (a hybrid of three or more), "Nhóm đổi chỗ gần" (a pair swaps with its
 neighbour, which guided search with `k = 1` misses) and "Bay thật xa" (one
 butterfly moves five or more edges away). A puzzle is drawn on four to six
@@ -155,8 +156,10 @@ deduplication of `exhaustive.py`, and the scoring and beam selection of
 pairs, covering every level and the three benchmark cases, every status and every count
 (`candidates_generated`, `passed_structure`, `passed_normality`, `passed_time`,
 `matched_displayed`, `unique_solutions`) matches the Python code for exhaustive
-search and guided search with beam 1, 8 and 128. `logic.test.js` checks the
-rows of `results/tables/search_benchmark.csv`.
+search and guided search with beam 1, 8 and 128. The pair of level 3, which
+replaced the `general-regression` pair as a level, was checked the same way
+(beam 1, 3, 8 and 128) when it was added. `logic.test.js` checks the rows of
+`results/tables/search_benchmark.csv`.
 
 A side result shown in the game: with one reticulation, a time-inconsistent
 candidate always has a shortcut, so the time condition never rejects a candidate
