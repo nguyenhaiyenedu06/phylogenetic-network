@@ -1,5 +1,5 @@
 /*
- * Pure logic for the "Vườn Bướm Lai" game.
+ * Pure logic for the ButterflAI game.
  *
  * Mirrors docs/theory/model_specification.md: rooted binary trees in Newick,
  * networks with at most one reticulation, normality (tree-child + no shortcut),
@@ -537,6 +537,72 @@
     return null;
   }
 
+  // ---------- Quiz questions ----------
+  // Four networks drawn on T1: the best-ranked solution and three wrong ones. Wrong networks fail a check
+  // other than structure (so each one draws as a plain arrow), are pairwise non-isomorphic and are not
+  // isomorphic to any solution. The tier decides how close the wrong ones come:
+  //   easy:   random networks whose arrow does not give T2 (score[0] < 2);
+  //   medium: the same, taken among the six best-scored ones;
+  //   hard:   networks that display both trees but fail normality first, then the best-scored others.
+  function quizOptions(t1, t2, tier, rnd) {
+    const c1 = canon(t1), c2 = canon(t2);
+    if (c1 === c2) return null;
+    const { list } = enumerateCandidates(t1);
+    const cl1 = nontrivialClusters(t1), cl2 = nontrivialClusters(t2);
+    for (const c of list) {
+      c.res = checkCandidate(c.net, c1, c2);
+      c.score = guidedScore(c.net, c1, c2, cl1, cl2);
+    }
+    const ranked = [...list].sort((a, b) => cmpScore(b, a));
+    const answer = ranked.find((c) => c.res.stage === 'ok');
+    if (!answer) return null;
+    const solved = new Set(ranked.filter((c) => c.res.stage === 'ok').map((c) => canonNet(c.net)));
+    const seen = new Set(solved);
+    const pool = [];
+    for (const c of ranked) {
+      if (c.res.stage === 'ok' || c.res.stage === 'structure') continue;
+      const key = canonNet(c.net);
+      if (seen.has(key)) continue;
+      seen.add(key);
+      pool.push(c);
+    }
+    const take = (from, n) => {
+      const xs = [...from], out = [];
+      while (out.length < n && xs.length) out.push(xs.splice(Math.floor(rnd() * xs.length), 1)[0]);
+      return out;
+    };
+    const far = pool.filter((c) => c.score[0] < 2);
+    let wrong;
+    if (tier === 'hard') {
+      wrong = take(pool.filter((c) => c.score[0] === 2), 3);
+      for (const c of pool) if (wrong.length < 3 && !wrong.includes(c)) wrong.push(c);
+    } else {
+      wrong = take(tier === 'medium' ? far.slice(0, 6) : far, 3);
+      for (const c of pool) if (wrong.length < 3 && !wrong.includes(c)) wrong.push(c);
+    }
+    if (wrong.length < 3) return null;
+    const opts = take([answer, ...wrong], 4);
+    return { options: opts.map((c) => c.k), answer: opts.indexOf(answer) };
+  }
+
+  // A random puzzle on n butterflies with its four networks. `avoid` holds the canon pairs already asked;
+  // `accept(t1, t2)`, when given, is tried first and dropped after half the tries.
+  function quizQuestion(n, tier, rnd, avoid, accept) {
+    const asked = avoid || new Set();
+    for (let tries = 0; tries < 400; tries++) {
+      const p = randomPuzzle(n, rnd, false);
+      if (!p) continue;
+      const a = canon(p.t1) + ';', b = canon(p.t2) + ';';
+      const [s1, s2] = rnd() < 0.5 ? [a, b] : [b, a];
+      if (asked.has(s1 + s2)) continue;
+      const t1 = parseNewick(s1), t2 = parseNewick(s2);
+      if (accept && tries < 200 && !accept(t1, t2)) continue;
+      const q = quizOptions(t1, t2, tier, rnd);
+      if (q) return { t1: s1, t2: s2, ...q };
+    }
+    return null;
+  }
+
   // ---------- Layout ----------
 
   function longestDepth(net) {
@@ -581,5 +647,6 @@
     splitAt, attach, evaluate, solve, randomTree, randomPuzzle, longestDepth, layout,
     STEM, pyEdges, buildCandidate, enumerateCandidates, checkCandidate, canonNet,
     exhaustiveSearch, guidedSearch, guidedScore, compareScores, cmpScore, nontrivialClusters, jaccard, pyRound,
+    quizOptions, quizQuestion,
   };
 });

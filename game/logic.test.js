@@ -128,3 +128,36 @@ test('a passing candidate keeps its time assignment: v and both parents share on
   assert.strictEqual(parents.length, 2);
   for (const p of parents) assert.strictEqual(r.time.time[p], r.time.time.v);
 });
+
+test('quiz questions: one solution and three distinct wrong networks, harder by tier', () => {
+  let s = 20261216;
+  const rnd = () => { s |= 0; s = (s + 0x6D2B79F5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  let nearMiss = 0;
+  for (const tier of ['easy', 'medium', 'hard']) {
+    for (let n = 3; n <= 6; n++) {
+      const asked = new Set();
+      for (let i = 0; i < (n === 3 ? 6 : 20); i++) {
+        const q = PN.quizQuestion(n, tier, rnd, asked);
+        assert.ok(q, `${tier} n=${n}`);
+        asked.add(q.t1 + q.t2);
+        const t1 = tree(q.t1), t2 = tree(q.t2), c1 = PN.canon(t1), c2 = PN.canon(t2);
+        const { list } = PN.enumerateCandidates(t1);
+        const cl1 = PN.nontrivialClusters(t1), cl2 = PN.nontrivialClusters(t2);
+        const opts = q.options.map((k) => list[k - 1]);
+        assert.strictEqual(opts.length, 4);
+        const stages = opts.map((c) => PN.checkCandidate(c.net, c1, c2).stage);
+        assert.deepStrictEqual(stages.map((x, j) => x === 'ok' ? j : -1).filter((j) => j >= 0), [q.answer]);
+        assert.ok(!stages.includes('structure'));
+        assert.strictEqual(new Set(opts.map((c) => PN.canonNet(c.net))).size, 4);
+        for (const [j, c] of opts.entries()) {
+          if (j === q.answer) continue;
+          const sc = PN.guidedScore(c.net, c1, c2, cl1, cl2);
+          if (tier !== 'hard') assert.ok(sc[0] < 2, `${tier} n=${n} distractor shows both trees`);
+          else if (sc[0] === 2) nearMiss++;
+        }
+      }
+      assert.strictEqual(asked.size, n === 3 ? 6 : 20);
+    }
+  }
+  assert.ok(nearMiss > 0, 'hard questions include networks that display both trees');
+});

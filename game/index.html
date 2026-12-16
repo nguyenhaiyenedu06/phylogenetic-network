@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ButterflAI</title>
-<meta name="claude:search" content="ButterflAI: trò chơi giải đố dễ thương minh họa tìm kiếm dẫn đường theo cấu trúc cho mạng phát sinh chủng loài một mũi tên lai. Màn tập có Bi dẫn từng bước: đọc họ hàng gần trên hai cây, chọn con lai, chọn dòng cho gen, gạt Bỏ/Theo mũi tên để xem con lai chuyển chỗ, rồi kiểm tra. Bàn vẽ bấm vào bướm hoặc chỗ tách, máy chấm điểm miễn phí, bốn điều kiện kèm lý do khi trượt, mẹo hiện một lần khi gặp lần đầu. Sổ tay có cách đọc cây, từ điển thuật ngữ, Học được gì và Hỏi nhanh. Tab Máy dẫn đường có lời thuật từng bước, số phương án được giữ lại và cuộc đua với vét cạn. Phong cách pastel đất sét mềm, linh vật bướm.">
+<meta name="claude:search" content="ButterflAI: trò chơi trắc nghiệm dễ thương về mạng phát sinh chủng loài một mũi tên lai. Mỗi lượt 20 câu, mỗi câu cho hai cây gia phả và bốn mạng, chỉ một mạng đúng; chọn đúng được 1 điểm, tối đa 20 điểm. Cây lớn dần từ 3 lên 6 bướm, đáp án sai khó dần. Tab Máy dẫn đường giải câu vừa trả lời theo 4 bước bấm được: sinh phương án lai, chấm điểm cấu trúc, giữ lại k phương án, kiểm tra đầy đủ, kèm cuộc đua với vét cạn. Sổ tay có cách đọc cây, từ điển thuật ngữ, Học được gì và Hỏi nhanh. Phong cách pastel đất sét mềm, linh vật bướm.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -18,7 +18,7 @@
   --violet:light-dark(#7C3AED,#C4B5FD);--gold:light-dark(#F59E0B,#FCD34D);
   --grass:light-dark(#BBF7D0,#1E4636);--grass2:light-dark(#86EFAC,#2D6A4F);
   --wood:light-dark(#9A6B4F,#C9997A);--grain:light-dark(#C69676,#E7C2A4);--leaf:light-dark(#4ADE80,#34D399);
-  --ok:light-dark(#15803D,#4ADE80);--on-ok:light-dark(#FFFFFF,#06331A);--bad-ink:light-dark(#B91C1C,#FDA4AF);--ring:light-dark(#5B3CC4,#C4B5FD);--bad:light-dark(#DC2626,#FB7185);--warn:light-dark(#B45309,#FCD34D);--info:light-dark(#2563EB,#93C5FD);
+  --ok:light-dark(#15803D,#4ADE80);--on-ok:light-dark(#FFFFFF,#06331A);--bad-ink:light-dark(#B91C1C,#FDA4AF);--bad:light-dark(#DC2626,#FB7185);--warn:light-dark(#B45309,#FCD34D);--info:light-dark(#2563EB,#93C5FD);
   --body:#4B3A5A;--face:#FFF7ED;
   --hl:light-dark(rgba(255,255,255,.9),rgba(255,255,255,.07));--sh:light-dark(rgba(219,39,119,.14),rgba(0,0,0,.45));
   --clay:0 12px 26px var(--sh),inset -4px -6px 10px rgba(219,39,119,.05),inset 4px 4px 10px var(--hl);
@@ -42,20 +42,17 @@ header{padding-top:12px;position:relative}
 .hdr-r{margin-left:auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .starbox{display:flex;align-items:center;gap:6px;background:var(--card);border:3px solid var(--line);border-radius:999px;padding:6px 14px;font:800 18px var(--head);box-shadow:var(--clay)}
 .starbox svg{width:22px;height:22px}
+.starbox small{font:700 14px Nunito,sans-serif;color:var(--muted)}
 .tabs{display:flex;gap:8px;background:var(--card);border:3px solid var(--line);border-radius:999px;padding:5px;box-shadow:var(--clay)}
 .tab{border:0;box-shadow:none;border-radius:999px;min-height:44px;padding:6px 18px;background:transparent}
 .tab[aria-selected=true]{background:var(--pink);color:var(--pink-ink)}
 
-/* level path */
-.levels{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0 10px}
-.lvl{display:inline-flex;align-items:center;gap:8px;height:40px;min-height:40px;padding:2px 12px 2px 2px;border-radius:999px;box-shadow:0 3px 0 var(--line)}
-.lvl .num{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--card2);border:2px solid var(--line);font:800 16px var(--head)}
-.lvl[aria-current]{border-color:var(--bridge)}
-.lvl[aria-current] .num{background:var(--pink);border-color:var(--bridge);color:var(--pink-ink)}
-.lvl .st{display:flex;gap:1px}
-.lvl .st svg{width:15px;height:15px}
-.lvl small{font:700 14px Nunito,sans-serif;color:var(--ink);white-space:nowrap}
-.lvl.rand .num{border-style:dashed}
+/* progress: one dot per question */
+.qdots{list-style:none;display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:12px 0 10px;padding:0}
+.qd{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--card);border:2px solid var(--line);font:800 14px var(--head);color:var(--muted)}
+.qd.now{border:3px solid var(--bridge);background:var(--pink);color:var(--pink-ink)}
+.qd.ok{background:var(--ok);border-color:var(--ok);color:var(--on-ok)}
+.qd.bad{background:color-mix(in srgb,var(--bad) 16%,var(--card));border-color:var(--bad);color:var(--bad-ink)}
 
 /* buttons */
 button{font:700 16px var(--head);color:var(--ink);background:var(--card);border:3px solid var(--line);border-radius:18px;min-height:46px;padding:6px 16px;cursor:pointer;box-shadow:0 4px 0 var(--line);transition:transform .2s var(--bounce),box-shadow .2s,background .2s}
@@ -64,55 +61,22 @@ button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
 button:focus-visible,[data-act]:focus-visible{outline:3px solid var(--violet);outline-offset:3px}
 button:disabled{opacity:.6;cursor:not-allowed;transform:none}
 button.main{background:var(--pink);border-color:var(--bridge);color:var(--pink-ink);box-shadow:0 4px 0 var(--bridge)}
-button.main:disabled{opacity:1;background:transparent;border:3px dashed color-mix(in srgb,var(--muted) 50%,transparent);color:var(--muted);box-shadow:none}
-button.ghost{background:transparent;box-shadow:none}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 
-/* cards and layout */
+/* cards */
 .card{background:var(--card);border:3px solid var(--line);border-radius:26px;box-shadow:var(--clay);padding:clamp(14px,2vw,22px)}
 .card h2{font-size:24px}
-.cols{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;align-items:start}
 .col{display:grid;gap:18px}
-@media(max-width:920px){.cols{display:flex;flex-direction:column;align-items:stretch}.cols>.col{display:contents}#taskCard{order:1}#boardCard{order:2}#scoreCard{order:3}#gatesCard{order:4}}
-@media(min-width:921px){.board .garden{max-height:min(52vh,440px)}}
-@media(min-width:921px) and (min-height:700px){.cols>.col.left{position:sticky;top:12px}}
-.lower{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;align-items:start;margin-top:18px}
-@media(max-width:920px){.lower{grid-template-columns:minmax(0,1fr)}.task .sub{display:none}.task .diffd>summary{display:list-item;cursor:pointer;color:var(--violet);font-weight:800;font-size:14.5px;width:fit-content;margin-top:8px}}
-.no{display:inline-grid;place-items:center;min-width:32px;height:32px;padding:0 7px;margin-right:8px;border-radius:999px;background:var(--card2);border:3px solid var(--line);font:800 16px var(--head);font-style:normal;vertical-align:3px}
-.no .icon{width:17px;height:17px}
-.card.now{border-color:var(--bridge)}
-.card.now .no{background:var(--pink);border-color:var(--bridge);color:var(--pink-ink)}
-.card.done .no{background:var(--ok);border-color:var(--ok);color:var(--on-ok)}
-.card.later h2{color:var(--muted)}
-.card.later .no{background:transparent}
 .more{margin-top:10px}
 .more summary{cursor:pointer;color:var(--violet);font-weight:800;font-size:14.5px;width:fit-content;padding:2px 0}
 .more p{margin:4px 0 0;font-size:14px;color:var(--muted)}
 .sub{color:var(--muted);margin:4px 0 10px;font-size:15px;font-weight:600}
 .small{font-size:14px;color:var(--muted);margin:10px 0 0}
-.trail{position:relative;margin:12px 0 4px}
-.trail .path{position:absolute;left:12.5%;width:75%;top:4px;height:28px;overflow:visible}
-.trail .path path{fill:none;stroke:color-mix(in srgb,var(--muted) 50%,transparent);stroke-width:2.5;stroke-dasharray:5 6;stroke-linecap:round;vector-effect:non-scaling-stroke}
-.trail .path path.on{stroke:var(--bridge)}
-.trail ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:relative}
-.stop{display:grid;justify-items:center;align-content:start;gap:2px;text-align:center}
-.stop .fl{width:32px;height:32px;fill:none;stroke:color-mix(in srgb,var(--muted) 70%,transparent);stroke-width:1.6}
-.stop span{font:700 14px Nunito,sans-serif;color:var(--muted);line-height:1.25}
-.stop.done .fl{fill:var(--pink);stroke:none}
-.stop.done span{color:var(--ink)}
-.stop.now .fl{width:40px;height:40px;margin-top:-4px;fill:var(--bridge);stroke:var(--ink);stroke-width:1.2}
-.stop.now span{color:var(--ink);font-weight:800}
+.src{color:var(--muted);font-size:14px;margin:2px 0 0}
 .say{display:flex;gap:10px;align-items:flex-start;margin:4px 0 12px}
 .say svg.mini-bi{width:44px;height:38px;flex:none}
 .say p{margin:0;flex:1;background:var(--card2);border:3px solid var(--line);border-radius:4px 18px 18px 18px;padding:8px 12px;font-weight:600}
-.card.board{position:relative;background:none;border:0;border-radius:0;box-shadow:none;padding:2px 0 0}
-.board .bh{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline}
-.src{color:var(--muted);font-size:14px;margin:2px 0 0}
-.wait{margin-left:auto;display:grid;justify-items:end;gap:2px}
-.wait small{font:700 14px Nunito,sans-serif;color:var(--muted)}
-.tagline{font:700 15px var(--head);color:var(--muted);display:inline-flex;gap:6px;align-items:center}
-.hintbox{display:flex;gap:8px;align-items:flex-start;margin:0 0 8px;padding:8px 12px;border-radius:16px;background:color-mix(in srgb,var(--gold) 16%,var(--card));border:3px solid color-mix(in srgb,var(--gold) 55%,var(--card));font-weight:700}
-.legend{display:flex;gap:6px 16px;flex-wrap:wrap;justify-content:center;color:var(--muted);font-weight:700;font-size:14px;margin:6px 0 12px}
+.legend{display:flex;gap:6px 16px;flex-wrap:wrap;justify-content:center;color:var(--muted);font-weight:700;font-size:14px;margin:14px 0 0}
 .legend span{display:inline-flex;gap:6px;align-items:center}
 .lg{width:24px;height:24px;border-radius:50%;display:inline-grid;place-items:center;color:#fff;font:800 13px Nunito,sans-serif;font-style:normal;border:2px solid #fff;box-shadow:0 1px 3px var(--sh)}
 .lg.v{background:var(--bridge)}.lg.u{background:var(--violet)}
@@ -121,26 +85,11 @@ button.ghost{background:transparent;box-shadow:none}
 /* garden svg */
 .garden{width:100%;height:auto;display:block;margin:6px auto 0;overflow:visible}
 .ground{fill:var(--grass)}.ground2{fill:var(--grass2)}
-.flower circle{fill:#fff}.flower .c{fill:var(--gold)}
-.br .hit{stroke:transparent;fill:none;stroke-linecap:round}
 .br .wood{stroke:var(--wood);fill:none;stroke-linecap:round}
 .br .grain{stroke:var(--grain);fill:none;stroke-linecap:round;opacity:.75}
-.br .glow{stroke:transparent;fill:none;stroke-linecap:round;transition:stroke .2s}
-.br[data-act]{cursor:pointer}
-.br[data-act]:hover .glow,.br[data-act]:focus-visible .glow{stroke:color-mix(in srgb,var(--gold) 70%,transparent)}
-.garden [data-act]:focus,.garden [data-act]:focus-visible{outline:none}
-.kn{cursor:pointer}.khit,.qhit{fill:transparent}
-.nw{white-space:nowrap}
-.kn:hover .knot{fill:var(--gold);stroke:var(--wood)}
+.br .glow{stroke:transparent;fill:none;stroke-linecap:round}
 .br.pv .glow{stroke:color-mix(in srgb,var(--bridge) 55%,transparent)}
 .br.pu .glow{stroke:color-mix(in srgb,var(--violet) 50%,transparent)}
-.br.hint .glow{stroke:color-mix(in srgb,var(--gold) 80%,transparent);animation:blink 1.1s ease-in-out infinite}
-@keyframes blink{50%{stroke-opacity:.25}}
-.ring{fill:none;stroke:var(--ring);stroke-width:2.5;stroke-dasharray:6 5}
-.bfw{cursor:pointer}
-.preview{display:none;pointer-events:none;opacity:.5}
-.preview .bridge{animation:none}
-@media(hover:hover){.br:hover .preview,.br:focus-visible .preview,.bfw:hover .preview{display:inline}}
 .knot{fill:var(--grain);stroke:var(--wood);stroke-width:2}
 .bridge{fill:none;stroke:var(--bridge);stroke-width:5;stroke-linecap:round;stroke-dasharray:10 9;animation:flow 1s linear infinite}
 @keyframes flow{to{stroke-dashoffset:-19}}
@@ -148,16 +97,9 @@ button.ghost{background:transparent;box-shadow:none}
 .dot.dv circle{fill:var(--bridge)}.dot.du circle{fill:var(--violet)}
 .dot text{font:800 14px Nunito,sans-serif;fill:#fff;text-anchor:middle}
 .tag rect{fill:var(--card);stroke:var(--line);stroke-width:2.5}
-.tag text{font:800 16px var(--head);fill:var(--ink);text-anchor:middle}
-.tag.big text{font-size:24px}
+.tag text{font:800 24px var(--head);fill:var(--ink);text-anchor:middle}
 .bf .flap{transform-box:fill-box;transform-origin:center}
-.garden .bf{transition:opacity .6s ease-out}
-.garden.flown .bf{opacity:0;transition:none}
-.flight{position:fixed;inset:0;z-index:60;pointer-events:none;overflow:hidden}
-.flyer{position:absolute;display:block}
-.flyer svg{display:block;width:100%;height:100%;overflow:visible}
-.flyer .flap{transform-box:fill-box;transform-origin:center;animation:flap .14s ease-in-out infinite alternate}
-.party .bf .flap,.bf:hover .flap{animation:flap .5s ease-in-out infinite alternate}
+.bf:hover .flap{animation:flap .5s ease-in-out infinite alternate}
 @keyframes flap{to{transform:scaleX(.72)}}
 #bfly .w{fill:var(--w1);stroke:#4B3A5A;stroke-width:1.4}
 #bfly .s{fill:var(--w2)}
@@ -168,90 +110,89 @@ button.ghost{background:transparent;box-shadow:none}
 #bfly .m,#bfly .a{fill:none;stroke:#4B3A5A;stroke-width:1.2;stroke-linecap:round}
 #bfly .ab{fill:#4B3A5A}
 
-/* target and result */
-.mini{display:grid;justify-items:center;gap:4px}
-.mini .garden{max-width:300px}
-.gates{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.gate{display:grid;grid-template-columns:38px minmax(0,1fr);gap:10px;align-items:start;padding:10px 12px;border-radius:18px;border:3px solid var(--line);background:var(--card2)}
-.gn{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--card);border:3px solid var(--line);font:800 16px var(--head)}
-.gn .icon{width:20px;height:20px}
-.gh{display:flex;gap:4px 10px;flex-wrap:wrap;align-items:baseline}
-.gh b{font:800 18px var(--head)}
-.gq{margin:2px 0 0;color:var(--muted);font-weight:700;font-size:15px}
-.gr{margin:4px 0 0;font-weight:600}
-.gate details{margin-top:2px}
-.gate summary{cursor:pointer;color:var(--violet);font-weight:800;font-size:14px;width:fit-content;padding:2px 0}
-.gate details p{margin:2px 0 0;font-size:14px;color:var(--muted)}
-.gate.pass{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,var(--card))}
-.gate.pass .gn{background:var(--ok);border-color:var(--ok);color:var(--on-ok)}
-.gate.fail{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--card))}
-.gate.fail .gn{background:var(--bad);border-color:var(--bad);color:#fff}
-.gate.skip{opacity:.55;border-style:dashed}
-.gates.compact .gate{padding:6px 12px;align-items:center}
-.gates.compact .gn{width:30px;height:30px;font-size:14px}
-.fresh .gate{animation:pop .45s var(--bounce) both;animation-delay:calc(var(--i)*.18s)}
-@keyframes pop{from{opacity:0;transform:scale(.7)}}
-.msg{margin:12px 0 0;padding:10px 14px;border-radius:16px;background:var(--card2);font-weight:600}
-.msg.ok{background:color-mix(in srgb,var(--ok) 14%,var(--card));border:3px solid var(--ok)}
-.msg.bad{background:color-mix(in srgb,var(--bad) 10%,var(--card));border:3px solid var(--bad)}
+/* the two trees of a question */
 .paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
 .paths figure{margin:0;background:var(--card2);border-radius:18px;padding:8px;display:grid;gap:4px;justify-items:center;align-content:start}
 .paths figcaption{font:700 15px var(--head);display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center}
-.paths figure.hit{box-shadow:inset 0 0 0 3px var(--ok)}
-.paths figure.miss{box-shadow:inset 0 0 0 3px color-mix(in srgb,var(--bad) 70%,transparent)}
-.paths figure.ph{min-height:150px;align-content:center;border:3px dashed var(--line);background:transparent}
-.paths figure.ph span{font:800 40px var(--head);color:var(--line)}
 .task .paths{margin-top:6px}
 .diffline{margin:10px 0 0;font-weight:600;font-size:15px;line-height:1.9}
 .diffd>summary{display:none}
-.badge{font:800 14px Nunito,sans-serif;padding:1px 8px;border-radius:999px;background:var(--line)}
-.badge{display:inline-flex;gap:3px;align-items:center}.badge .icon{width:14px;height:14px}
+@media(max-width:920px){.task .sub{display:none}.task .diffd>summary{display:list-item;cursor:pointer;color:var(--violet);font-weight:800;font-size:14.5px;width:fit-content;margin-top:8px}}
+.badge{display:inline-flex;gap:3px;align-items:center;font:800 14px Nunito,sans-serif;padding:1px 8px;border-radius:999px;background:var(--line)}
+.badge .icon{width:14px;height:14px}
 .badge.ok{background:var(--ok);color:var(--on-ok);border:2px solid var(--ok)}.badge.bad{background:color-mix(in srgb,var(--bad) 16%,var(--card));color:var(--bad-ink);border:2px solid var(--bad)}
-.meter{display:block;width:100%;height:12px;border-radius:7px;background:var(--line);overflow:hidden}
-.meter span{display:block;height:100%;background:var(--bridge);border-radius:6px;transition:width .4s ease-out}
-.empty{color:var(--muted);text-align:center;margin:10px 0}
-.icon{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:middle}
-.rules ol{margin:6px 0 0;padding-left:1.3em;display:grid;gap:6px}
-.rules li{padding-left:2px}
-.tech{font:800 13px Nunito,sans-serif;color:var(--violet);background:color-mix(in srgb,var(--violet) 12%,var(--card));border-radius:8px;padding:1px 6px;white-space:nowrap}
-.cap{margin:4px 0 6px;font:800 16px var(--head);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .chips{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;align-items:center;font-size:14px;color:var(--muted);font-weight:700}
 .chip{display:inline-block;white-space:nowrap;font:800 14px Nunito,sans-serif;padding:1px 9px;border-radius:999px;background:var(--card);border:2px solid var(--line);color:var(--ink)}
-.chip.in,.chip.same{background:color-mix(in srgb,var(--ok) 18%,var(--card));border-color:var(--ok)}
+.chip.same{background:color-mix(in srgb,var(--ok) 18%,var(--card));border-color:var(--ok)}
 .chip.diff{background:color-mix(in srgb,var(--gold) 30%,var(--card));border-color:var(--gold)}
 .chip.none{font-weight:700;color:var(--muted)}
-.score{display:grid;gap:10px;margin-top:14px}
-.sl{display:grid;grid-template-columns:10.6em minmax(0,1fr) 3.4em;gap:10px;align-items:center;font-weight:700}
-@media(max-width:480px){.sl{grid-template-columns:minmax(0,1fr) 3.4em}.sl>:nth-child(2){grid-column:1/-1;grid-row:2}}
-.sl b{font:800 18px var(--head);text-align:right}
-.hits{display:flex;gap:6px;flex-wrap:wrap}
-.hitc{font:800 14px Nunito,sans-serif;padding:1px 9px 1px 5px;border-radius:999px;border:2px solid var(--line);color:var(--muted);display:inline-flex;gap:2px;align-items:center}
-.hitc .icon{width:15px;height:15px}
-.hitc.on{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,var(--card));color:var(--ink)}
-.hitc.on .icon{color:var(--ok)}
-.rank{margin:12px 0 0;padding:8px 12px;border-radius:14px;background:color-mix(in srgb,var(--violet) 12%,var(--card));font-weight:700}
-.rank b{font:800 20px var(--head);color:var(--violet)}
-.checkrow{margin-top:12px}
-.mlist{display:grid;gap:8px}
-.mrow{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;justify-content:space-between;text-align:left;min-height:46px;padding:6px 12px;border-radius:14px;font:700 15px Nunito,sans-serif;box-shadow:0 3px 0 var(--line)}
-.mrow.on{border-color:var(--bridge);background:color-mix(in srgb,var(--pink) 22%,var(--card))}
-.mrow b{font:800 17px var(--head)}
-.ms{font-size:14px;color:var(--muted);margin-right:auto}
-.pill{font:800 14px Nunito,sans-serif;padding:2px 9px;border-radius:999px;background:var(--line);white-space:nowrap}
-.pill.ok{background:var(--ok);color:var(--on-ok)}.pill.bad{background:color-mix(in srgb,var(--bad) 16%,var(--card));color:var(--bad-ink)}
+.nw{white-space:nowrap}
+.empty{color:var(--muted);text-align:center;margin:10px 0}
+.icon{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:middle}
+.tech{font:800 13px Nunito,sans-serif;color:var(--violet);background:color-mix(in srgb,var(--violet) 12%,var(--card));border-radius:8px;padding:1px 6px;white-space:nowrap}
+.msg{margin:12px 0 0;padding:10px 14px;border-radius:16px;background:var(--card2);font-weight:600}
+.msg.ok{background:color-mix(in srgb,var(--ok) 14%,var(--card));border:3px solid var(--ok)}
+.msg.bad{background:color-mix(in srgb,var(--bad) 10%,var(--card));border:3px solid var(--bad)}
+@keyframes pop{from{opacity:0;transform:scale(.7)}}
+
+/* quiz */
+.qwrap{display:grid;gap:18px}
+.qh{display:flex;gap:4px 14px;align-items:baseline;flex-wrap:wrap}
+.qmeta{font:700 15px var(--head);color:var(--muted)}
+.card h2.qq{font-size:22px}
+.qbar{display:flex;gap:8px 14px;align-items:center;justify-content:space-between;flex-wrap:wrap;min-height:62px;margin:4px 0 0;padding:6px 14px;border-radius:16px;background:var(--card2);border:3px solid var(--line);font-weight:700}
+.qbar p{margin:0}
+.qbar.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--card))}
+.qbar.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--card))}
+.qbar.pop{animation:pop .35s var(--bounce)}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+@media(min-width:1100px){.opts:not(.big){grid-template-columns:repeat(4,minmax(0,1fr))}}
+.opts.big .garden{max-height:300px}
+@media(max-width:560px){.opts{grid-template-columns:minmax(0,1fr)}}
+.opt{display:grid;gap:4px;align-content:start;padding:10px;border-radius:22px;text-align:left;font:inherit}
+.opt .oh{display:flex;gap:6px;align-items:center;justify-content:space-between;flex-wrap:wrap;min-height:28px}
+.opt .oh b{font:800 19px var(--head)}
+.opt .garden{max-height:260px}
+.opt[aria-disabled=true]{cursor:default}
+.opt[aria-disabled=true]:hover{background:var(--card);transform:none}
+.opt[aria-disabled=true]:active{transform:none;box-shadow:0 4px 0 var(--line)}
+.opt.right{border-color:var(--ok);box-shadow:0 4px 0 var(--ok)}
+.opt.right.chosen,.opt.right.chosen:hover{background:color-mix(in srgb,var(--ok) 12%,var(--card))}
+.opt.wrong,.opt.wrong:hover{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 8%,var(--card));box-shadow:0 4px 0 var(--bad)}
+.opt[aria-disabled=true]:not(.right):not(.chosen){opacity:.65}
+.endc{text-align:center;display:grid;gap:10px;justify-items:center;max-width:680px;margin:0 auto}
+.endc .bi{width:110px;height:94px}
+.endc p{margin:0;font-weight:600}
+.endc .big{color:var(--bridge)}
+.card.endc h2{font-size:34px}
 
 /* solver */
 .seg{display:flex;gap:6px;flex-wrap:wrap}
 .seg button[aria-pressed=true]{background:var(--pink);border-color:var(--bridge);color:var(--pink-ink)}
-.pipe{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.pipe li{position:relative;padding:10px 12px;border-radius:18px;background:var(--card2);border:3px solid var(--line);display:grid;gap:2px}
-.pipe li b{font:800 17px var(--head)}
-.pipe li small{color:var(--muted);font-weight:700;font-size:13.5px}
-.pipe li.done{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,var(--card))}
-.pipe li.now{border-color:var(--bridge);background:color-mix(in srgb,var(--pink) 24%,var(--card))}
-.pipe li:not(:last-child)::after{content:'';position:absolute;right:-14px;top:50%;width:14px;height:3px;background:var(--line)}
-@media(max-width:700px){.pipe{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.pipe li::after{display:none}}
+.shead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:14px;align-items:start}
+@media(max-width:700px){.shead{grid-template-columns:minmax(0,1fr)}}
+.shead .seg button{min-height:38px;padding:2px 12px;border-radius:12px;box-shadow:none;border-width:2px;font-size:15px}
+.which{margin:0 0 8px;font-weight:700}
+.paths.sm{margin-top:0;gap:8px}
+.paths.sm figure{padding:6px}
+.steps{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.steps li{position:relative;display:grid}
+.steps li:not(:last-child)::after{content:'';position:absolute;right:-14px;top:50%;width:14px;height:3px;background:var(--line)}
+.stp{display:grid;gap:3px;align-content:start;justify-items:start;text-align:left;padding:10px 12px;border-radius:18px;font:inherit}
+.stp .sn,.dh .sn{width:30px;height:30px;border-radius:50%;display:inline-grid;place-items:center;background:var(--card2);border:2px solid var(--line);font:800 16px var(--head);flex:none}
+.stp b{font:800 17px var(--head);line-height:1.15}
+.stp small{color:var(--muted);font-weight:700;font-size:14px;line-height:1.35}
+.stp .sf{font:800 15px var(--head);color:var(--violet);margin-top:2px}
+.stp[aria-pressed=true]{border-color:var(--bridge);background:color-mix(in srgb,var(--pink) 22%,var(--card));box-shadow:0 4px 0 var(--bridge)}
+.stp[aria-pressed=true] .sn{background:var(--pink);border-color:var(--bridge);color:var(--pink-ink)}
+@media(max-width:700px){.steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.steps li::after{display:none}}
+.dh{font-size:22px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.dh .sn{background:var(--pink);border-color:var(--bridge);color:var(--pink-ink)}
+.lead{margin:6px 0 0;font-weight:600}
+.scorelist,.conds{margin:8px 0 0;padding-left:1.4em;display:grid;gap:4px;font-weight:700}
+.conds b{font:800 17px var(--head)}
 .ctl{display:flex;gap:12px 16px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.ctl .small{margin:0}
 .grp{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:6px 10px;border-radius:20px;background:var(--card2);border:2px solid var(--line)}
 .grp .seg button{min-height:38px;padding:2px 12px;border-radius:12px;box-shadow:none;border-width:2px;font-size:15px}
 .textbtn{min-height:44px;border:0;box-shadow:none;background:none;padding:6px 4px;color:var(--violet);text-decoration:underline;text-underline-offset:3px}
@@ -261,21 +202,18 @@ button.ghost{background:transparent;box-shadow:none}
 .stepper b{min-width:2.2em;text-align:center;font:800 22px var(--head)}
 .stepper button{width:40px;min-height:38px;padding:0;font-size:22px;box-shadow:none;border-width:2px}
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;margin-top:12px}
+.tiles.tall{max-height:560px;overflow-y:auto;padding:4px 6px 8px 4px;border-radius:14px;background:var(--card2)}
 .tile{display:flex;flex-direction:column;align-items:flex-start;gap:1px;text-align:left;padding:6px 8px;min-height:74px;border-radius:14px;font:600 14px Nunito,sans-serif;box-shadow:0 3px 0 var(--line);border-width:2.5px}
+.tile .tt{display:flex;gap:4px;align-items:center;justify-content:space-between;width:100%}
 .tile b{font:800 15px var(--head)}
+.topt{font:800 12.5px Nunito,sans-serif;padding:0 7px;border-radius:999px;background:var(--pink);color:var(--pink-ink);white-space:nowrap}
 .tile .ar{font:800 15px var(--head);color:var(--ink);overflow-wrap:anywhere}
 .tile .tsame{font-size:14px;font-weight:700;color:var(--muted);line-height:1.2}
 .tile .tsc{font-size:14px;color:var(--muted);font-weight:700}
-.tile .r{margin-top:auto}.tile .tsc.bad{color:var(--bad)}
+.tile .tsc.bad{color:var(--bad)}
+.tile .r{margin-top:auto;font-weight:800}
 .tile.kept{border-color:var(--violet)}
 .tile.sel{outline:3px solid var(--bridge);outline-offset:2px}
-.tile .r{font-weight:800}
-.tile .sc{display:flex;gap:3px;align-items:center;width:100%;margin-top:2px}
-.tile .sc i{width:8px;height:8px;border-radius:50%;background:var(--line);flex:none}
-.tile .sc i.on{background:var(--ok)}
-.tile .sb{flex:1;height:6px;border-radius:4px;background:var(--line);overflow:hidden}
-.tile .sb span{display:block;height:100%;background:var(--violet)}
-.tile .sc.bad{color:var(--bad);font-weight:800}
 .cut{grid-column:1/-1;display:flex;align-items:center;gap:10px;color:var(--bridge);font-weight:800;font-size:14px;text-align:center}
 .cut::before,.cut::after{content:'';flex:1;min-width:20px;border-top:3px dashed var(--bridge)}
 .tile.s-structure{border-color:var(--bad)}.tile.s-structure .r{color:var(--bad)}
@@ -285,20 +223,22 @@ button.ghost{background:transparent;box-shadow:none}
 .tile.s-ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,var(--card))}.tile.s-ok .r{color:var(--ok)}
 .tile.skip{border-style:dashed;box-shadow:none;background:repeating-linear-gradient(135deg,var(--card) 0 7px,var(--card2) 7px 14px)}
 .tile.cur{outline:3px solid var(--violet);outline-offset:2px}
-.tile.mine{background:color-mix(in srgb,var(--pink) 22%,var(--card))}
-.funnel{display:grid;gap:10px}
+.funnel{display:grid;gap:10px;margin-top:12px}
 .fr{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 3em;gap:8px;align-items:center;font-weight:700;font-size:15px}
 .fr .bar{height:18px;border-radius:9px;background:var(--card2);overflow:hidden;border:2px solid var(--line)}
 .fr .bar span{display:block;height:100%;border-radius:7px;transition:width .3s ease-out}
-.fr b{font:800 18px var(--head);text-align:right}.fr b.dim{color:var(--muted)}
+.fr b{font:800 18px var(--head);text-align:right}
 .status{margin-top:14px;padding:12px 14px;border-radius:16px;background:var(--card2);font-weight:600}
 .status h3{font-size:20px;margin-bottom:4px}
+.status.st-found_h1{background:color-mix(in srgb,var(--ok) 14%,var(--card))}
+.status.st-incomplete{background:color-mix(in srgb,var(--gold) 18%,var(--card))}
 .solver-cols{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px;align-items:start;margin-top:18px}
-.solver-cols .col{display:grid;gap:18px}
+@media(max-width:920px){.solver-cols{grid-template-columns:minmax(0,1fr)}}
 #narrate{margin:14px 0 0}
 .inspect{display:grid;gap:6px;justify-items:center}
 .inspect>*{justify-self:stretch}.inspect .garden{justify-self:center}
 .ins-t{margin:0;font-weight:700}.ins-t b{font:800 19px var(--head)}
+.ins-o{margin:0;font-weight:800;color:var(--bridge)}
 .ins-s,.ins-w{margin:0;font-weight:600;font-size:15px}.ins-s{color:var(--muted)}
 .gcs{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .gc{display:inline-flex;gap:3px;align-items:center;font:800 14px Nunito,sans-serif;padding:2px 9px 2px 6px;border-radius:999px;border:2px solid var(--line);color:var(--muted)}
@@ -306,16 +246,13 @@ button.ghost{background:transparent;box-shadow:none}
 .gc.pass{border-color:var(--ok);color:var(--ok)}.gc.fail{border-color:var(--bad);color:var(--bad)}
 .fails{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:4px;font-size:14.5px;font-weight:600}
 .fails li{display:flex;justify-content:space-between;gap:10px}
-.status.st-found_h1{background:color-mix(in srgb,var(--ok) 14%,var(--card))}
-.status.st-incomplete{background:color-mix(in srgb,var(--gold) 18%,var(--card))}
 .vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
 .vsc{padding:12px 14px;border-radius:18px;border:3px solid var(--line);background:var(--card2)}
 .vsc.main{border-color:var(--violet)}
 .vsc h3{font-size:19px;margin-bottom:4px}.vsc p{margin:2px 0;font-weight:600}.vsc b{font:800 20px var(--head)}
 .vsc .vk{font-weight:800;color:var(--violet)}
 @media(max-width:560px){.vs{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:920px){.solver-cols{grid-template-columns:minmax(0,1fr)}}
-.compare{margin-top:18px}
+.compare{margin-top:8px}
 .lane{display:grid;gap:6px;margin-top:14px}
 .lh{display:flex;gap:4px 12px;flex-wrap:wrap;align-items:baseline}
 .lh b{font:800 18px var(--head)}
@@ -368,48 +305,18 @@ button.tech:hover{background:color-mix(in srgb,var(--violet) 22%,var(--card));tr
 .qlink:hover{background:none}
 body.noscroll{overflow:hidden}
 main{padding-bottom:40px}
-.tchap,.skip{white-space:nowrap}
-.viewbox{display:grid;justify-items:center;gap:6px;margin:2px 0 6px}
-.viewseg button{min-height:40px;padding:4px 14px;border-radius:14px;box-shadow:none;border-width:2px;font-size:15px}
-.viewcap{margin:0;text-align:center;font-weight:700;font-size:15px}
-.viewcap .badge{vertical-align:1px}
-.garden .off{opacity:.15;animation:fade .5s ease-out}
-.garden.v-old .bridge,.garden.v-old .dot.du,.garden.v-old .br.pu .glow{opacity:.15;animation:fade .5s ease-out}
-.garden.v-over .bridge{animation:none;stroke-dasharray:none}
-@keyframes fade{from{opacity:1}}
-.bf.hop>.flap{animation:hop .7s ease-in-out 2}
-@keyframes hop{50%{transform:translateY(-12px)}}
-#tut.tipmode #tutSpot{box-shadow:0 0 0 200vmax rgba(28,20,48,.28)}
-.rules summary{cursor:pointer;width:fit-content}
-.rules summary h2{display:inline}
 .faq{display:grid;gap:8px}
 .faq details{background:var(--card);border:3px solid var(--line);border-radius:18px;padding:8px 14px}
 .faq summary{cursor:pointer;font:800 17px var(--head)}
 .faq p{margin:6px 0 2px;color:var(--muted);font-weight:600}
-.card.flash{animation:flash 1.4s ease-out}
-@keyframes flash{0%,35%{box-shadow:0 0 0 6px var(--gold),var(--clay)}}
 
-/* modal and tutorial */
+/* how-to card */
 .modal{position:fixed;inset:0;display:grid;place-items:center;padding:16px;background:rgba(28,20,48,.5);z-index:40}
 .modal[hidden]{display:none}
-.modal .card{max-width:440px;text-align:center;display:grid;gap:10px;justify-items:center;animation:pop .4s var(--bounce)}
-.modal .bigstars{display:flex;gap:6px}.modal .bigstars svg{width:46px;height:46px}
-.modal .card .bi{width:110px;height:94px}
-#tut{position:fixed;inset:0;z-index:50;pointer-events:none}
-#tut[hidden]{display:none}
-#tutDim{position:fixed;inset:0;background:rgba(28,20,48,.5)}
-#tutSpot{position:fixed;border-radius:22px;box-shadow:0 0 0 200vmax rgba(28,20,48,.5);outline:4px solid var(--gold);transition:all .3s ease-out}
-#tutBox{position:fixed;width:min(400px,calc(100vw - 32px));pointer-events:auto;display:grid;gap:8px;transition:top .3s ease-out,left .3s ease-out}
-#tutBox .who{display:flex;gap:10px;align-items:center}
-#tutBox .who svg{width:56px;height:48px;flex:none}
-#tutBox p{margin:0;font-weight:600}
-#tutBox .row{justify-content:space-between}
-.tchap{display:flex;justify-content:space-between;gap:8px;margin:0;font:800 15px var(--head);color:var(--bridge)}
-.tchap span{color:var(--muted)}
-.tprog{height:6px;border-radius:4px;background:var(--line);overflow:hidden}
-.tprog span{display:block;height:100%;background:var(--bridge);transition:width .3s ease-out}
-.nudge{color:var(--bad);font-weight:800}
-@media(max-width:700px){.levels{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;margin:12px 0 10px}.lvl{flex:none}.top .bi{width:44px;height:38px}}
+.modal .card{max-width:480px;display:grid;gap:10px;justify-items:center;animation:pop .4s var(--bounce);max-height:calc(100vh - 32px);overflow-y:auto}
+.modal .card .bi{width:96px;height:82px}
+.introl{margin:0;padding-left:1.3em;display:grid;gap:6px;font-weight:600;justify-self:stretch}
+@media(max-width:700px){.qdots{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px}.top .bi{width:44px;height:38px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -431,7 +338,6 @@ main{padding-bottom:40px}
       <ellipse class="k" cx="-4.4" cy="-6.8" rx="1.7" ry="1.1"/><ellipse class="k" cx="4.4" cy="-6.8" rx="1.7" ry="1.1"/>
       <path class="m" d="M-1.6 -6.8 Q0 -5.3 1.6 -6.8"/>
     </symbol>
-    <symbol id="flower" viewBox="-12 -12 24 24"><circle cx="0" cy="-6" r="5"/><circle cx="5.7" cy="-1.9" r="5"/><circle cx="3.5" cy="4.9" r="5"/><circle cx="-3.5" cy="4.9" r="5"/><circle cx="-5.7" cy="-1.9" r="5"/><circle r="3.6" style="fill:var(--gold);stroke:none"/></symbol>
     <marker id="arrB" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--bridge)"/></marker>
   </defs>
 </svg>
@@ -442,12 +348,12 @@ main{padding-bottom:40px}
       <svg class="bi" viewBox="-28 -26 56 50" aria-hidden="true"><use href="#bfly" x="-28" y="-26" width="56" height="50" style="--w1:#F9A8D4;--w2:#FFFFFF"/></svg>
       <div class="brand">
         <h1>ButterflAI</h1>
-        <p>Gộp hai cây gia phả bằng một mũi tên lai</p>
+        <p>Hai cây gia phả, bốn mạng, chọn mạng đúng</p>
       </div>
       <div class="hdr-r">
-        <div class="starbox" aria-label="Tổng số sao"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z" style="fill:var(--gold)"/></svg><span id="starTotal">0</span></div>
+        <div class="starbox" aria-label="Điểm của lượt này"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z" style="fill:var(--gold)"/></svg><small>Điểm</small><span id="scoreTotal">0/20</span></div>
         <button data-act="theme" id="themeBtn">Nền sáng</button>
-        <button data-act="tut" id="tutBtn">Hướng dẫn</button>
+        <button data-act="intro" id="introBtn">Hướng dẫn</button>
         <button data-act="book" id="bookBtn" aria-haspopup="dialog">Sổ tay</button>
         <div class="tabs" role="tablist" aria-label="Chế độ">
           <button class="tab" role="tab" data-act="tab:play" aria-selected="true">Chơi</button>
@@ -455,7 +361,7 @@ main{padding-bottom:40px}
         </div>
       </div>
     </div>
-    <nav class="levels" id="levels" aria-label="Các màn"></nav>
+    <ol class="qdots" id="dots" aria-label="Tiến độ 20 câu"></ol>
   </div>
 </header>
 
@@ -477,6 +383,7 @@ main{padding-bottom:40px}
       <div class="card"><h3><i>2</i>Chỗ tách</h3><p>Mỗi chỗ cành tách đôi là một tổ tiên chung. Chỗ tách càng gần ngọn thì tổ tiên đó càng gần đây.</p></div>
       <div class="card"><h3><i>3</i>Ngọn</h3><p>Mỗi ngọn cành là một loài đang sống. Hai loài mọc ra từ cùng một chỗ tách là họ hàng gần nhất của nhau.</p></div>
       <div class="card"><h3><i>4</i>Nhóm loài</h3><p>Nhóm loài gồm các loài mọc ra từ cùng một cành. Hai cây khác nhau khi có nhóm loài khác nhau, ví dụ {A, C} và {B, C}.</p></div>
+      <div class="card"><h3><i>5</i>Mạng có mũi tên</h3><p>Mạng là cây có thêm một mũi tên lai, đi từ chấm u tới chấm v. Bỏ mũi tên thì còn lại cây cũ. Đi theo mũi tên thì con lai ở chấm v dời sang cạnh chấm u.</p></div>
     </div>
     </section>
     <section data-tab="words" aria-label="Từ điển" hidden>
@@ -488,16 +395,19 @@ main{padding-bottom:40px}
         <div class="term" id="g-donor"><p class="tw"><b>Dòng cho gen</b> <span class="tech">bố mẹ thứ hai, đỉnh u</span></p><p>Dòng tổ tiên truyền thêm gen cho con lai.</p></div>
         <div class="term" id="g-arrow"><p class="tw"><b>Mũi tên lai</b> <span class="tech">cạnh lai u → v (reticulation edge)</span></p><p>Mũi tên vẽ từ dòng cho gen tới con lai.</p></div>
         <div class="term" id="g-network"><p class="tw"><b>Mạng phát sinh</b> <span class="tech">phylogenetic network, h = 1</span></p><p>Cây gia phả có thêm đúng một mũi tên lai.</p></div>
-        <div class="term" id="g-candidate"><p class="tw"><b>Phương án lai</b> <span class="tech">ứng viên (candidate)</span></p><p>Một cách chọn hai cành để vẽ mũi tên lai. Cây 3 loài có 30 phương án, 4 loài có 56, 5 loài có 90.</p></div>
+        <div class="term" id="g-candidate"><p class="tw"><b>Phương án lai</b> <span class="tech">ứng viên (candidate network)</span></p><p>Một cách chọn hai cành để vẽ mũi tên lai. Cây 3 loài có 30 phương án, 4 loài có 56, 5 loài có 90, 6 loài có 132.</p></div>
         <div class="term" id="g-displayed"><p class="tw"><b>Cây được tái tạo</b> <span class="tech">displayed trees</span></p><p>Hai cây lấy ra từ mạng. Bỏ mũi tên được một cây, đi theo mũi tên được cây kia.</p></div>
         <div class="term" id="g-jaccard"><p class="tw"><b>Điểm giống nhau</b> <span class="tech">độ tương đồng Jaccard</span></p><p>Số nhóm loài hai cây có chung, chia cho tổng số nhóm loài khác nhau của cả hai cây.</p></div>
-        <div class="term" id="g-score"><p class="tw"><b>Điểm dẫn đường</b> <span class="tech">guidance score</span></p><p>Bộ điểm máy dùng để xếp hạng. Máy xét số cây tái tạo đúng trước, rồi tới điểm giống nhau. Phương án sai luật bị điểm −1 và xếp cuối.</p></div>
+        <div class="term" id="g-score"><p class="tw"><b>Chấm điểm cấu trúc</b> <span class="tech">structural scoring, guidance score</span></p><p>Bộ điểm máy dùng để xếp hạng. Máy xét số cây tái tạo đúng trước, rồi tới điểm giống nhau. Phương án sai luật bị điểm −1 và xếp cuối.</p></div>
         <div class="term" id="g-beam"><p class="tw"><b>Số phương án được giữ lại (k)</b> <span class="tech">beam width</span></p><p>Số phương án điểm cao nhất mà máy đem đi kiểm tra.</p></div>
-        <div class="term" id="g-pruning"><p class="tw"><b>Loại bỏ phương án</b> <span class="tech">pruning</span></p><p>Máy bỏ qua, không kiểm tra các phương án nằm dưới vạch giữ lại.</p></div>
+        <div class="term" id="g-pruning"><p class="tw"><b>Giữ lại k phương án</b> <span class="tech">beam pruning</span></p><p>Máy chỉ giữ k phương án điểm cao nhất. Các phương án nằm dưới vạch giữ lại bị bỏ qua, không được kiểm tra.</p></div>
+        <div class="term" id="g-validate"><p class="tw"><b>Kiểm tra đầy đủ</b> <span class="tech">full validation</span></p><p>Máy xét 4 điều kiện cho từng phương án được giữ, từ hạng 1 trở xuống.</p></div>
+        <div class="term" id="g-conds"><p class="tw"><b>Bốn điều kiện</b></p><p>Một mạng đúng phải qua cả bốn điều kiện. Đó là vẽ đúng luật, cấu trúc hợp lệ, đúng thời gian, và tái tạo đúng hai cây. Bốn mục ngay dưới đây giải thích từng điều kiện.</p></div>
         <div class="term" id="g-structure"><p class="tw"><b>Vẽ đúng luật</b> <span class="tech">structure</span></p><p>Mạng không có vòng, chỉ có một con lai, và mỗi chỗ tách có hai nhánh con.</p></div>
         <div class="term" id="g-normal"><p class="tw"><b>Cấu trúc hợp lệ</b> <span class="tech">normal = tree-child + không shortcut</span></p><p>Chỗ tách nào cũng còn một nhánh con không phải con lai, và mạng không có cạnh tắt.</p></div>
-        <div class="term" id="g-shortcut"><p class="tw"><b>Cạnh tắt</b> <span class="tech">shortcut</span></p><p>Một đường thẳng từ X tới Y, trong khi đã có đường vòng từ X tới Y.</p></div>
         <div class="term" id="g-time"><p class="tw"><b>Đúng thời gian</b> <span class="tech">time consistency</span></p><p>Hai bố mẹ của con lai sống cùng thời.</p></div>
+        <div class="term" id="g-displayed2"><p class="tw"><b>Tái tạo đúng hai cây</b> <span class="tech">displayed trees</span></p><p>Bỏ mũi tên ra đúng cây thứ nhất, và đi theo mũi tên ra đúng cây thứ hai.</p></div>
+        <div class="term" id="g-shortcut"><p class="tw"><b>Cạnh tắt</b> <span class="tech">shortcut</span></p><p>Một đường thẳng từ X tới Y, trong khi đã có đường vòng từ X tới Y.</p></div>
         <div class="term" id="g-incomplete"><p class="tw"><b>Chưa kiểm tra hết</b> <span class="tech">incomplete</span></p><p>Máy đã bỏ qua một số phương án, nên có thể sót lời giải.</p></div>
         <div class="term" id="g-found"><p class="tw"><b>Tìm thấy, chắc chắn</b> <span class="tech">found_h1</span></p><p>Đã kiểm tra mọi phương án và có lời giải.</p></div>
         <div class="term" id="g-guided"><p class="tw"><b>Máy dẫn đường</b> <span class="tech">structure-guided search (guided.py)</span></p><p>Cách tìm chính của bài. Máy chấm điểm, xếp hạng, rồi chỉ kiểm tra k phương án tốt nhất.</p></div>
@@ -508,60 +418,48 @@ main{padding-bottom:40px}
     </section>
     <section data-tab="faq" aria-label="Câu hỏi thường gặp" hidden>
       <div class="faq">
-        <details><summary>Vé là gì? Có hết vé không?</summary><p>Mỗi lần bấm Kiểm tra tốn 1 vé. Vé không bao giờ hết, nhưng bạn dùng càng ít vé thì càng được nhiều sao.</p></details>
-        <details><summary>Bấm Gợi ý có bị trừ sao không?</summary><p>Gợi ý đầu tiên không mất sao. Từ gợi ý thứ hai, màn chỉ còn tối đa 2 sao. Lấy phương án từ Máy dẫn đường thì chỉ được 1 sao.</p></details>
-        <details><summary>Điểm 100% mà sao vẫn trượt?</summary><p>Máy chấm điểm chỉ xem mạng tái tạo được cây nào. Bốn điều kiện còn xét luật vẽ, cấu trúc và thời gian. Một mũi tên có thể cho đúng hai cây mà vẫn sai cấu trúc. Ô Bốn điều kiện cho biết mũi tên trượt ở đâu.</p></details>
-        <details><summary>Con lai là cả một nhóm thì bấm vào đâu?</summary><p>Bấm vào chỗ tách ngay dưới nhóm đó, hoặc vào đoạn cành ngay dưới chỗ tách. Nếu cả đàn là con lai, bấm vào thân cây.</p></details>
-        <details><summary>Mũi tên đi từ đâu tới đâu? Sao phải chọn con lai trước?</summary><p>Mũi tên đi từ dòng cho gen (chấm u) tới con lai (chấm v). Game hỏi con lai trước vì nhìn Đề bài, bạn dễ thấy loài nào đổi chỗ nhất. Sau đó bạn chỉ cần tìm xem nó nhận gen từ đâu.</p></details>
-        <details><summary>Đổi ý thì làm sao?</summary><p>Bấm Xóa mũi tên để vẽ lại. Khi mũi tên đã vẽ xong, bấm vào một bướm khác là bạn chọn lại con lai.</p></details>
-        <details><summary>“Bỏ mũi tên” và “Theo mũi tên” nghĩa là gì?</summary><p>Một mạng có một mũi tên lai cho ra hai cây. Bỏ mũi tên thì con lai ở lại chỗ cũ. Theo mũi tên thì con lai chuyển sang cạnh dòng cho gen. Nút gạt dưới bàn vẽ cho bạn xem từng cây.</p></details>
-        <details><summary>Máy dẫn đường khác vét cạn ở đâu? Nên chọn k bao nhiêu?</summary><p>Vét cạn kiểm tra mọi phương án theo thứ tự. Máy dẫn đường chấm điểm trước, rồi chỉ kiểm tra k phương án đứng đầu. k nhỏ thì nhanh nhưng dễ sót lời giải. k bằng tổng số phương án thì chắc chắn như vét cạn. Thử k = 1, 3 và 8 ở màn 1 để thấy khác biệt.</p></details>
-        <details><summary>Một màn có nhiều lời giải không?</summary><p>Có thể có. Bạn chỉ cần tìm một. Ô Kết quả ở tab Máy dẫn đường cho biết màn có bao nhiêu lời giải khác nhau.</p></details>
-        <details><summary>Đây có phải dữ liệu bướm thật không?</summary><p>Không. A đến E là tên loài giả định, hình bướm chỉ để minh họa. Các cặp cây lấy từ ví dụ và dữ liệu kiểm thử của project, xem cuối mục “Học được gì”.</p></details>
-        <details><summary>Muốn chơi lại từ đầu thì làm sao?</summary><p>Bấm Hướng dẫn để chơi lại màn tập. Sao được lưu trong trình duyệt này. Muốn bắt đầu với 0 sao, hãy mở trang trong cửa sổ ẩn danh.</p></details>
+        <details><summary>Chơi thế nào?</summary><p>Mỗi câu có hai cây và bốn mạng. Bạn chọn mạng tái tạo được cả hai cây và qua đủ 4 điều kiện. Chỉ một mạng như vậy.</p></details>
+        <details><summary>Tính điểm thế nào? Có được chọn lại không?</summary><p>Mỗi câu chỉ được chọn một lần. Chọn đúng được 1 điểm, chọn sai được 0 điểm. Một lượt có 20 câu, nên tối đa là 20 điểm.</p></details>
+        <details><summary>Đọc một mạng thế nào?</summary><p>Mỗi mạng là cây thứ nhất có thêm một mũi tên lai. Mũi tên đi từ chấm u, dòng cho gen, tới chấm v, con lai. Bỏ mũi tên thì còn lại cây thứ nhất. Đi theo mũi tên thì con lai dời sang cạnh chấm u. Cây có được lúc đó phải giống cây thứ hai.</p></details>
+        <details><summary>Câu sau khó hơn ở chỗ nào?</summary><p>Cây lớn dần, từ 3 bướm lên 6 bướm. Ở mức dễ, mạng sai cho ra sai cây thứ hai. Ở mức vừa, mạng sai gần giống cây thứ hai hơn. Ở mức khó, có mạng sai vẫn cho ra đủ hai cây nhưng trượt điều kiện cấu trúc hợp lệ.</p></details>
+        <details><summary>Hai mạng đều cho ra đủ hai cây thì chọn mạng nào?</summary><p>Chọn mạng qua được cả 4 điều kiện. Mạng kia thường có cạnh tắt, hoặc có chỗ tách chỉ còn con lai làm nhánh con. Xem mục Cấu trúc hợp lệ trong Từ điển.</p></details>
+        <details><summary>Máy dẫn đường giải câu nào?</summary><p>Máy giải câu bạn vừa trả lời, hoặc câu ví dụ nếu bạn chọn. Câu bạn đang làm dở thì máy chưa giải, để không lộ đáp án.</p></details>
+        <details><summary>Bốn bước của Máy dẫn đường là gì?</summary><p>Bước 1 sinh mọi phương án lai. Bước 2 chấm điểm và xếp hạng chúng. Bước 3 chỉ giữ k phương án điểm cao nhất. Bước 4 kiểm tra 4 điều kiện cho các phương án được giữ. Bấm vào từng bước để xem chi tiết.</p></details>
+        <details><summary>Máy dẫn đường khác vét cạn ở đâu? Nên chọn k bao nhiêu?</summary><p>Vét cạn kiểm tra mọi phương án theo thứ tự. Máy dẫn đường chấm điểm trước, rồi chỉ kiểm tra k phương án đứng đầu. k nhỏ thì nhanh nhưng dễ sót lời giải. k bằng tổng số phương án thì chắc chắn như vét cạn. Thử k = 1, 3 và 8 ở câu ví dụ để thấy khác biệt.</p></details>
+        <details><summary>Một câu có nhiều lời giải không?</summary><p>Có thể có, nhưng trong bốn mạng của câu chỉ có đúng một lời giải. Ô Kết quả ở bước 4 của Máy dẫn đường cho biết câu có bao nhiêu lời giải khác nhau.</p></details>
+        <details><summary>Đây có phải dữ liệu bướm thật không?</summary><p>Không. A đến F là tên loài giả định, hình bướm chỉ để minh họa. Các câu hỏi được sinh ngẫu nhiên trong trình duyệt. Câu ví dụ lấy từ dữ liệu mô phỏng của project, xem cuối mục “Học được gì”.</p></details>
+        <details><summary>Muốn chơi lại từ đầu thì làm sao?</summary><p>Bấm Hướng dẫn, rồi bấm Chơi lượt mới. Hết 20 câu cũng có nút Chơi lượt mới. Điểm cao nhất được lưu trong trình duyệt này.</p></details>
       </div>
     </section>
     <section data-tab="learn" aria-label="Chơi xong, bạn đã học được gì" hidden>
       <div class="howto">
       <div class="card"><h3><i>1</i>Con lai và mũi tên lai</h3><p>Con lai nhận gen từ hai dòng tổ tiên. Chấm v nằm trên cành của con lai, chấm u nằm trên cành của dòng cho gen. Mũi tên lai đi từ u tới v. Mỗi cách chọn hai cành là một phương án lai.</p></div>
       <div class="card"><h3><i>2</i>Một mạng, hai cây</h3><p>Bỏ mũi tên thì được lại cây thứ nhất. Đi theo mũi tên thì con lai dời sang cạnh dòng cho gen. Mạng đúng phải tái tạo được cả hai cây.</p></div>
-      <div class="card"><h3><i>3</i>Điểm dẫn đường</h3><p>Máy chấm mỗi phương án trước khi kiểm tra, theo số cây tái tạo đúng và điểm giống nhau. Điểm chỉ là đoán trước. Ở màn 1, ba phương án cho đúng cả hai cây, nhưng chỉ một phương án qua đủ 4 điều kiện.</p></div>
-      <div class="card"><h3><i>4</i>Giữ lại và loại bỏ</h3><p>Máy chỉ kiểm tra k phương án điểm cao nhất và bỏ qua phần còn lại. Khi đã bỏ qua, kết quả là “chưa kiểm tra hết” và máy có thể sót lời giải. Màn 1 với k = 1 hoặc 2 là một ví dụ.</p></div>
+      <div class="card"><h3><i>3</i>Chấm điểm cấu trúc</h3><p>Máy chấm mỗi phương án trước khi kiểm tra, theo số cây tái tạo đúng và điểm giống nhau. Điểm chỉ là đoán trước. Ở câu ví dụ, ba phương án cho đúng cả hai cây, nhưng chỉ một phương án qua đủ 4 điều kiện.</p></div>
+      <div class="card"><h3><i>4</i>Giữ lại k phương án</h3><p>Máy chỉ kiểm tra k phương án điểm cao nhất và bỏ qua phần còn lại. Khi đã bỏ qua, kết quả là “chưa kiểm tra hết” và máy có thể sót lời giải. Câu ví dụ với k = 1 hoặc 2 là một trường hợp như vậy.</p></div>
       <div class="card"><h3><i>5</i>Bốn điều kiện</h3><p>Vẽ đúng luật, cấu trúc hợp lệ, đúng thời gian, tái tạo đúng hai cây. Khi chỉ có một mũi tên lai, phương án nào sai thời gian cũng có cạnh tắt. Vì vậy điều kiện cấu trúc hợp lệ luôn chặn nó trước.</p></div>
-      <div class="card"><h3><i>6</i>So với vét cạn</h3><p>Vét cạn kiểm tra lần lượt mọi phương án, luôn chắc chắn nhưng tốn công. Ở màn 1, máy dẫn đường gặp lời giải ở lần kiểm tra thứ 3, vét cạn ở lần thứ 10. Ở màn 4 là lần thứ 1 so với lần thứ 14.</p></div>
+      <div class="card"><h3><i>6</i>So với vét cạn</h3><p>Vét cạn kiểm tra lần lượt mọi phương án, luôn chắc chắn nhưng tốn công. Ở câu ví dụ, máy dẫn đường gặp lời giải ở lần kiểm tra thứ 3, vét cạn ở lần thứ 10.</p></div>
     </div>
-      <p class="sources">Dữ liệu màn chơi lấy từ project MAT3390: ví dụ mô phỏng <code>data/simulated/one_reticulation_3taxa</code> (case <code>demo-normal</code> của <code>results/tables/search_benchmark.csv</code>), cây kiểm thử <code>tests/fixtures</code>; các màn còn lại dựng tay. Thuật toán chạy trong trang là bản JavaScript của <code>guided.py</code> (thuật toán chính) và <code>exhaustive.py</code> (để so sánh), cho số liệu giống bản Python. A–E là nhãn loài giả định; hình bướm chỉ để minh họa, không phải kết quả phân tích dữ liệu Heliconius.</p>
+      <p class="sources">Câu ví dụ của Máy dẫn đường lấy từ project MAT3390: ví dụ mô phỏng <code>data/simulated/one_reticulation_3taxa</code> (case <code>demo-normal</code> của <code>results/tables/search_benchmark.csv</code>). Các câu trắc nghiệm được sinh ngẫu nhiên trong trang. Thuật toán chạy trong trang là bản JavaScript của <code>guided.py</code> (thuật toán chính) và <code>exhaustive.py</code> (để so sánh), cho số liệu giống bản Python. A–F là nhãn loài giả định; hình bướm chỉ để minh họa, không phải kết quả phân tích dữ liệu Heliconius.</p>
     </section>
   </div>
 </div>
 
-<div class="modal" id="win" hidden role="dialog" aria-modal="true" aria-labelledby="winTitle">
+<div class="modal" id="intro" hidden role="dialog" aria-modal="true" aria-labelledby="introTitle">
   <div class="card">
     <svg class="bi" viewBox="-28 -26 56 50" aria-hidden="true"><g class="bf"><g class="flap" style="animation:flap .45s ease-in-out infinite alternate"><use href="#bfly" x="-28" y="-26" width="56" height="50" style="--w1:#F9A8D4;--w2:#FFFFFF"/></g></g></svg>
-    <h2 id="winTitle">Qua màn</h2>
-    <div class="bigstars" id="winStars"></div>
-    <p id="winText"></p>
+    <h2 id="introTitle">Cách chơi</h2>
+    <ol class="introl">
+      <li>Mỗi câu có hai cây gia phả của cùng các loài bướm.</li>
+      <li>Bên dưới có bốn mạng. Mỗi mạng là cây thứ nhất có thêm một mũi tên lai, đi từ chấm u tới chấm v.</li>
+      <li>Đi theo mũi tên thì con lai ở chấm v dời sang cạnh chấm u.</li>
+      <li>Mạng đúng cho ra cây thứ nhất khi bỏ mũi tên, và cây thứ hai khi đi theo mũi tên.</li>
+      <li>Chỉ một mạng đúng. Chọn đúng được 1 điểm. Có 20 câu, câu sau khó hơn câu trước.</li>
+    </ol>
+    <p class="small"><button class="qlink" data-act="term:read">Chưa quen đọc cây?</button></p>
     <div class="row" style="justify-content:center">
-      <button data-act="seeSolver" id="winAlt">Xem máy dẫn đường</button>
-      <button class="main" data-act="next" id="winNext">Màn tiếp</button>
-    </div>
-  </div>
-</div>
-
-<div id="tut" hidden>
-  <div id="tutDim"></div>
-  <div id="tutSpot"></div>
-  <div id="tutBox" class="card" role="dialog" aria-labelledby="tutText">
-    <p class="tchap"><b id="tutChap"></b><span id="tutCount"></span></p>
-    <div class="tprog" aria-hidden="true"><span id="tutBar"></span></div>
-    <div class="who"><svg viewBox="-28 -26 56 50" aria-hidden="true"><use href="#bfly" x="-28" y="-26" width="56" height="50" style="--w1:#F9A8D4;--w2:#FFFFFF"/></svg><p id="tutText"></p></div>
-    <p id="tutNudge" class="nudge" hidden></p>
-    <div class="row">
-      <div class="row">
-        <button class="ghost skip" data-act="tutSkip" id="tutSkip">Bỏ qua</button>
-        <button data-act="tutBack" id="tutBack">Lùi</button>
-        <button class="main" data-act="tutNext" id="tutNext">Tiếp</button>
-      </div>
+      <button data-act="newRun" id="introNew" hidden>Chơi lượt mới</button>
+      <button class="main" data-act="introClose" id="introGo">Bắt đầu</button>
     </div>
   </div>
 </div>
