@@ -747,7 +747,7 @@ nguyên hạn chế, ưu tiên tính đúng đắn và tái lập trên dữ li�
 
 ### 13.3. Phân công theo đề cương báo cáo
 
-Số mục trong bảng theo [đề cương báo cáo](report/outline.tex).
+Xem [mã nguồn báo cáo](report/report.tex) để biết bố cục hiện tại.
 
 | Thành viên | Trách nhiệm chính |
 |---|---|

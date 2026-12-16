@@ -1,0 +1,503 @@
+% Compile twice with LuaLaTeX or XeLaTeX. UTF-8 source.
+\documentclass[12pt,a4paper]{report}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\setsansfont{Arial}
+\setmonofont{Consolas}[Scale=0.85]
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,longtable,array}
+\usepackage{enumitem}
+\usepackage[unicode,hidelinks,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={Tái dựng mạng phát sinh chủng loài từ hai cây có gốc},pdfsubject={Mạng normal nhất quán về thời gian với tối đa một đỉnh lai}}
+\renewcommand{\contentsname}{Mục lục}
+\renewcommand{\bibname}{Tài liệu tham khảo}
+\renewcommand{\tablename}{Bảng}
+\renewcommand{\figurename}{Hình}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\linespread{1.12}
+\setlist{nosep,topsep=4pt,leftmargin=*}
+\setcounter{tocdepth}{2}
+\setlength{\emergencystretch}{2em}
+\widowpenalty=10000
+\clubpenalty=10000
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\renewcommand{\chaptername}{Chương}
+\renewcommand{\appendixname}{Phụ lục}
+\counterwithout{figure}{chapter}
+\counterwithout{table}{chapter}
+\makeatletter
+\renewcommand{\@makechapterhead}[1]{%
+  {\parindent\z@\raggedright\normalfont\bfseries
+   \large\@chapapp\space\thechapter\par\nobreak\vskip 5pt
+   \LARGE #1\par\nobreak\vskip 16pt}}
+\renewcommand{\@makeschapterhead}[1]{%
+  {\parindent\z@\raggedright\normalfont\LARGE\bfseries
+   #1\par\nobreak\vskip 16pt}}
+\makeatother
+\begin{document}
+\begin{titlepage}
+\centering
+{\large HỌC PHẦN MAT3390\par}
+{\large NHẬP MÔN TIN SINH HỌC\par}
+\vspace{2cm}
+{\LARGE\bfseries BÁO CÁO HỌC PHẦN\par}
+\vspace{1cm}
+{\Large\bfseries Tái dựng mạng phát sinh chủng loài từ hai cây có gốc\\[0.4cm]}
+{\large Mạng \textit{normal} nhất quán về thời gian với tối đa một đỉnh lai\par}
+\vspace{0.8cm}
+{\normalsize\itshape Reconstructing Time-Consistent Normal Phylogenetic Networks with at Most One Reticulation from Two Rooted Trees\par}
+\vspace{1.5cm}
+\begin{tabular}{ll}
+Giảng viên hướng dẫn & Nguyễn Thị Hồng Minh\\[0.3cm]
+Nhóm thực hiện & Gr01\\[0.3cm]
+Thành viên & Nguyễn Hải Yến (24001728)\\
+           & Nguyễn Quốc Hiệu (23001520)\\
+           & Mai Ngọc Linh (24001681)\\
+           & Đỗ Thị Mây (23001536)
+\end{tabular}
+\vfill
+\end{titlepage}
+
+\pagenumbering{roman}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+
+\chapter*{Mở đầu}
+\addcontentsline{toc}{chapter}{Mở đầu}
+Một cây phát sinh chủng loài mô tả lịch sử phân nhánh của các dòng tiến hóa. Tuy nhiên, khi xảy ra lai hóa, một dòng có thể nhận vật liệu di truyền từ hai dòng tổ tiên. Quan hệ này khó biểu diễn trên một cây, vì mỗi đỉnh khác gốc chỉ có một cha. Mạng phát sinh chủng loài cho phép một đỉnh có hai cha, qua đó mô tả được cả sự phân nhánh và sự hợp nhất của các dòng tiến hóa.
+
+Ở nhóm bướm \textit{Heliconius erato-sara}, các cây được công bố cho cùng một tập loài khác nhau ở vị trí của một số nhánh~\cite{thaworn2022}. Chẳng hạn, loài \textit{H.~hecalesia} có thể nằm cùng nhóm với \textit{H.~telesiphe} hoặc với nhánh gồm \textit{H.~erato} và \textit{H.~himera}. Sự khác biệt giữa hai cây đặt ra câu hỏi liệu một mạng với một đỉnh lai có thể biểu diễn đồng thời cả hai cấu trúc hay không. Đây là câu hỏi về cấu trúc của mạng. Việc xác định nguyên nhân sinh học của sự khác biệt còn cần bằng chứng từ dữ liệu di truyền.
+
+Nghiên cứu này xét các mạng nhị phân \textit{normal}, nhất quán về thời gian và có tối đa một đỉnh lai. Trong số các mạng biểu diễn được cả hai cây đầu vào, nghiên cứu tìm mạng có số đỉnh lai nhỏ nhất. Hai phương pháp tìm kiếm, vét cạn và có hướng dẫn, được so sánh trên 39 cặp cây nhân tạo và 10 cặp cây \textit{Heliconius}. Phân tích tập trung vào ảnh hưởng của số mạng được giữ lại để kiểm tra đến khả năng tìm lại nghiệm, thời gian tính toán và bộ nhớ sử dụng.
+
+\chapter{Cơ sở lý thuyết và phát biểu bài toán}
+\label{sec:theory}
+\section{Cây phát sinh chủng loài}
+Gọi $X$ là tập gồm $n$ loài. Trong cây nhị phân có gốc trên $X$, mỗi đỉnh trong có hai con và mỗi lá mang nhãn của một loài khác nhau. Tập nhãn của các lá nằm dưới một đỉnh gọi là \emph{cụm}. Chẳng hạn, nếu hai lá $A$ và $C$ có chung cha thì $\{A,C\}$ là một cụm của cây.
+
+Hai cây được xem là như nhau nếu có thể ghép tương ứng các đỉnh của chúng sao cho bảo toàn gốc, hướng cạnh và nhãn lá. Theo quy ước này, việc đổi vị trí trái và phải của hai nhánh con trong hình vẽ không làm thay đổi cấu trúc cây. Độ dài nhánh không được xét trong nghiên cứu này.
+
+\section{Mạng nhị phân và điều kiện \textit{normal}}
+Mạng phát sinh chủng loài nhị phân $N=(V,E)$ là một đồ thị có hướng, không có chu trình hay cạnh lặp. Từ gốc có thể đi đến mọi đỉnh của mạng. Mỗi lá tương ứng với một loài trong $X$ và mỗi loài xuất hiện đúng một lần. Số cạnh đi vào và đi ra phân biệt bốn loại đỉnh trong mạng.
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+Loại đỉnh & Bậc vào & Bậc ra\\
+\midrule
+Gốc & 0 & 2\\
+Đỉnh cây bên trong & 1 & 2\\
+Đỉnh lai & 2 & 1\\
+Lá & 1 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Một mạng là \emph{normal} nếu thỏa mãn đồng thời hai điều kiện~\cite{willson2010,bordewich2026}. Thứ nhất, mỗi đỉnh không phải lá có ít nhất một đỉnh con chỉ có một cha (\emph{tree-child}). Thứ hai, mạng không có đường tắt, nghĩa là với mỗi cạnh $u\to v$, không tồn tại đường đi có hướng nào khác từ $u$ đến $v$.
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}[b]{0.49\linewidth}
+\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(185,158)(-10,0)
+\put(80,140){\circle{8}}\put(86,139){\makebox(0,0)[l]{$r$}}
+\put(40,100){\circle{8}}\put(30,100){\makebox(0,0)[r]{$u$}}
+\put(120,100){\circle{8}}\put(130,100){\makebox(0,0)[l]{$v$}}
+\put(76,56){\framebox(8,8){\scriptsize $h$}}
+\put(76,136){\vector(-1,-1){32}}\put(84,136){\vector(1,-1){32}}
+\put(36,96){\vector(-1,-1){32}}\put(124,96){\vector(1,-1){32}}
+\put(44,96){\vector(1,-1){32}}\put(116,96){\vector(-1,-1){32}}
+\put(80,56){\vector(0,-1){28}}
+\put(0,57){\makebox(0,0){$A$}}\put(160,57){\makebox(0,0){$B$}}
+\put(80,19){\makebox(0,0){$C$}}
+\end{picture}
+\par\small (a) Mạng \textit{normal} có một đỉnh lai.
+\end{minipage}
+\begin{minipage}[b]{0.49\linewidth}
+\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(180,158)(-55,-12)
+\put(40,120){\circle{8}}\put(46,120){\makebox(0,0)[l]{$r$}}
+\put(0,80){\circle{8}}\put(-10,80){\makebox(0,0)[r]{$u$}}
+\put(36,36){\framebox(8,8){\scriptsize $h$}}
+\put(36,116){\vector(-1,-1){32}}
+\put(-4,76){\vector(-1,-1){32}}\put(4,76){\vector(1,-1){32}}
+\linethickness{1pt}\put(40,116){\vector(0,-1){72}}\linethickness{0.4pt}
+\put(47,80){\makebox(0,0)[l]{\scriptsize đường tắt}}
+\put(40,36){\vector(0,-1){25}}
+\put(-40,36){\makebox(0,0){$A$}}\put(40,2){\makebox(0,0){$B$}}
+\end{picture}
+\par\small (b) Cạnh $r\to h$ là đường tắt.
+\end{minipage}
+\caption{Hai mạng có một đỉnh lai $h$ (ô vuông). Ở hình (b), cạnh $r\to h$ là đường tắt vì còn có đường đi $r\to u\to h$.}
+\label{fig:networks}
+\end{figure}
+
+\section{Tính nhất quán về thời gian}
+Một cạnh đi vào đỉnh lai được gọi là \emph{cạnh lai}. Các cạnh còn lại là \emph{cạnh cây}. Mạng nhất quán về thời gian nếu tồn tại hàm $t\colon V\to\mathbb{R}$ thỏa mãn
+\[
+\begin{cases}
+t(u)<t(v), & \text{nếu } (u,v) \text{ là cạnh cây},\\
+t(u)=t(v), & \text{nếu } (u,v) \text{ là cạnh lai}.
+\end{cases}
+\]
+Điều kiện này đòi hỏi hai dòng tổ tiên cùng tồn tại tại thời điểm lai hóa. Trong Hình~\ref{fig:networks}(a), hai đỉnh $u$ và $v$ có thể cùng thời điểm với $h$. Ngược lại, ở Hình~\ref{fig:networks}(b), hai cạnh lai đòi hỏi $t(r)=t(u)$, trong khi cạnh cây $r\to u$ đòi hỏi $t(r)<t(u)$.
+
+\section{Cây hiển thị và tính duy nhất của mạng}
+\label{sec:unique}
+Tại mỗi đỉnh lai, ta giữ lại một trong hai cạnh đi vào. Sau khi loại các nhánh không dẫn đến lá có nhãn và rút gọn các đỉnh có một cha, một con, ta thu được một cây. Nếu gốc chỉ còn một con, đỉnh con đó trở thành gốc mới. Cây thu được gọi là \emph{cây hiển thị} của mạng. Ký hiệu $\mathcal D(N)$ là tập các cây hiển thị phân biệt của $N$.
+
+Trong Hình~\ref{fig:networks}(a), việc chọn một trong hai cạnh đi vào $h$ quyết định lá $C$ cùng nhóm với $A$ hay với $B$ (Hình~\ref{fig:trees}). Hai cây chỉ khác nhau ở vị trí của nhánh dẫn tới $C$.
+
+\begin{figure}[htbp]
+\centering
+\setlength{\unitlength}{1pt}
+\begin{minipage}{0.46\linewidth}
+\centering
+\begin{picture}(132,85)
+\put(75,80){\line(-1,-1){32}}\put(75,80){\line(1,-2){32}}
+\put(43,48){\line(-1,-2){16}}\put(43,48){\line(1,-2){16}}
+\put(27,7){\makebox(0,0){$A$}}\put(59,7){\makebox(0,0){$C$}}\put(107,7){\makebox(0,0){$B$}}
+\end{picture}
+\par\small (a) Giữ cạnh $u\to h$.
+\end{minipage}
+\begin{minipage}{0.46\linewidth}
+\centering
+\begin{picture}(132,85)
+\put(57,80){\line(1,-1){32}}\put(57,80){\line(-1,-2){32}}
+\put(89,48){\line(-1,-2){16}}\put(89,48){\line(1,-2){16}}
+\put(25,7){\makebox(0,0){$A$}}\put(73,7){\makebox(0,0){$C$}}\put(105,7){\makebox(0,0){$B$}}
+\end{picture}
+\par\small (b) Giữ cạnh $v\to h$.
+\end{minipage}
+\caption{Hai cây hiển thị của cùng một mạng. Cụm $\{A,C\}$ ở cây (a) được thay bằng cụm $\{B,C\}$ ở cây (b).}
+\label{fig:trees}
+\end{figure}
+
+Một mạng có một đỉnh lai hiển thị nhiều nhất hai cây. Nếu mạng hiển thị hai cây khác nhau $T_1$ và $T_2$ thì $\mathcal D(N)=\{T_1,T_2\}$. Theo định lý về tính duy nhất, tập hợp đầy đủ các cây hiển thị xác định mạng \textit{normal} nhị phân đến đẳng cấu bảo toàn nhãn lá~\cite{willson2010,bordewich2026}. Do đó, trong phạm vi đang xét, hai cây khác nhau có nhiều nhất một lớp mạng nghiệm.
+
+\clearpage
+\section{Phát biểu bài toán}
+Cho hai cây nhị phân có gốc $T_1$ và $T_2$ trên cùng tập loài $X$. Gọi $h(N)$ là số đỉnh lai của mạng $N$. Trong lớp mạng nhị phân \textit{normal} nhất quán về thời gian trên $X$, bài toán đặt ra là tìm mạng $N$ có $h(N)$ nhỏ nhất sao cho
+\[
+\{T_1,T_2\}\subseteq\mathcal D(N),\qquad h(N)\leq 1.
+\]
+Nếu hai cây có cùng cấu trúc, chính cây đó là nghiệm tối ưu với $h(N)=0$. Nếu hai cây khác nhau, mọi nghiệm hợp lệ đều phải có đúng một đỉnh lai. Khi đó, chỉ cần tìm được một mạng thỏa mãn các điều kiện trên là đạt giá trị tối ưu.
+
+\chapter{Phương pháp nghiên cứu}
+\label{sec:methods}
+\section{Nguyên tắc xây dựng mạng ứng viên}
+Khi $T_1$ và $T_2$ khác nhau, cả hai phương pháp đều tạo các mạng ứng viên bằng cách bổ sung một cạnh lai vào $T_1$. Trên hai cạnh đã chọn, lần lượt chèn hai đỉnh $u$ và $v$, rồi thêm cạnh $u\to v$. Đỉnh $v$ trở thành đỉnh lai. Bỏ cạnh mới và rút gọn các đỉnh trung gian sẽ khôi phục $T_1$. Nếu bỏ cạnh cũ đi vào $v$, nhánh dưới $v$ chuyển sang vị trí khác. Mục tiêu là tìm vị trí cho phép thu được $T_2$ mà vẫn thỏa mãn các ràng buộc của mạng.
+
+Chẳng hạn, trên cây ở Hình~\ref{fig:trees}(a), nối một điểm trên nhánh dẫn tới $B$ đến một điểm trên nhánh dẫn tới $C$ sẽ tạo ra mạng ở Hình~\ref{fig:networks}(a). Giữ cạnh mới và bỏ cạnh cũ đi vào đỉnh lai cho ta cây ở Hình~\ref{fig:trees}(b).
+
+\section{Phương pháp tìm kiếm vét cạn}
+Tìm kiếm vét cạn xét mọi cặp cạnh có thứ tự trên cây thứ nhất. Khi hai vị trí nằm trên cùng một cạnh, cả hai thứ tự chèn đỉnh đều được xét. Ngoài các cạnh của cây, phương pháp còn xét một cạnh tạm phía trên gốc để tính đến trường hợp gốc của mạng bị rút gọn khi tạo cây hiển thị. Gốc tạm được loại bỏ trước khi đánh giá mạng.
+
+Mỗi ứng viên lần lượt được kiểm tra về cấu trúc nhị phân, điều kiện \textit{normal} và tính nhất quán về thời gian. Chỉ những ứng viên thỏa mãn cả ba điều kiện mới cần đối chiếu tập cây hiển thị với hai cây đầu vào. Thứ tự này giúp loại sớm các mạng không hợp lệ.
+
+\section{Phương pháp tìm kiếm có hướng dẫn}
+\label{sec:guided}
+Tìm kiếm có hướng dẫn xếp hạng các ứng viên theo mức độ tương đồng giữa các cây hiển thị và hai cây đầu vào. Tiêu chí ưu tiên là số cây đầu vào được mạng hiển thị chính xác. Khi số cây trùng khớp bằng nhau, độ tương đồng giữa các tập cụm được dùng để phân hạng.
+
+Gọi $\mathcal C(T)$ là tập các cụm của cây $T$ có từ 2 đến $n-1$ lá. Độ tương đồng Jaccard giữa hai cây $T$ và $T'$ được xác định bởi
+\[
+J(T,T')=\frac{|\mathcal C(T)\cap\mathcal C(T')|}
+                  {|\mathcal C(T)\cup\mathcal C(T')|}.
+\]
+Nếu cả hai tập cụm đều rỗng, quy ước $J=1$. Với mỗi cây đầu vào $T_i$, điểm $s_i$ là giá trị $J(T_i,T')$ lớn nhất trong các cây $T'$ mà ứng viên hiển thị. Các ứng viên có cùng số cây trùng khớp được xếp theo thứ tự giảm dần của $s_1+s_2$, sau đó lần lượt theo $s_1$ và $s_2$.
+
+Tham số $k$ quy định số ứng viên có thứ hạng cao nhất được giữ lại để kiểm tra đầy đủ. Một mạng có thể hiển thị đúng cả hai cây nhưng vẫn chứa đường tắt hoặc vi phạm điều kiện thời gian. Vì vậy, khi nhiều mạng cùng đạt điểm tối đa, việc giữ lại quá ít ứng viên có thể khiến phương pháp bỏ sót nghiệm.
+
+\section{Kiểm tra tính hợp lệ và tính tương đương của mạng}
+Một ứng viên hợp lệ phải có đúng tập nhãn lá $X$, đúng bậc của từng loại đỉnh và không có chu trình. Ngoài điều kiện \emph{tree-child}, mỗi cạnh phải là đường đi có hướng duy nhất giữa hai đầu mút của nó. Để kiểm tra tính nhất quán về thời gian, có thể gộp đỉnh lai và hai cha thành một nhóm. Các cạnh cây xác định quan hệ trước sau giữa các nhóm. Một cạnh cây nằm trong cùng nhóm hoặc một chu trình giữa các nhóm đều dẫn đến mâu thuẫn.
+
+Cuối cùng, mạng phải hiển thị cả $T_1$ và $T_2$. Hai mạng được xem là cùng một nghiệm nếu tồn tại một phép đẳng cấu bảo toàn hướng cạnh, gốc và nhãn lá. Cách đánh số các đỉnh trong không ảnh hưởng đến kết quả đối chiếu.
+
+\section{Tính đúng đắn và độ phức tạp}
+Cả hai phương pháp áp dụng cùng tiêu chuẩn chấp nhận nghiệm. Do đó, việc giới hạn số ứng viên chỉ ảnh hưởng đến khả năng tìm thấy nghiệm. Nếu đã loại bớt ứng viên mà chưa tìm thấy mạng hợp lệ, kết quả vẫn chưa xác định. Ngay cả khi đã kiểm tra hết các ứng viên, kết luận cũng chỉ áp dụng cho tập đã sinh, trừ khi chứng minh được rằng mọi mạng hợp lệ đều có thể được dựng từ cây thứ nhất.
+
+Cây nhị phân có gốc với $n$ lá có $q=2n-2$ cạnh. Có $q(q-1)$ cách chọn hai cạnh khác nhau có thứ tự và $2q$ cách chèn hai đỉnh trên cùng một cạnh. Việc xét thêm cạnh phía trên gốc tạo ra $2q+2$ trường hợp. Với hai cây khác nhau, tổng số ứng viên trước khi loại các mạng không hợp lệ là
+\[
+M=q(q-1)+2q+2q+2=(q+1)(q+2)=2n(2n-1).
+\]
+
+Số ứng viên tăng theo bậc hai của số loài. Mỗi mạng có $O(n)$ đỉnh và cạnh, nên việc lưu đồng thời toàn bộ $M$ mạng cần $O(n^3)$ bộ nhớ. Với từng mạng, kiểm tra bậc đỉnh và chu trình cần $O(n)$ thời gian. Nếu lần lượt loại từng cạnh rồi tìm đường đi thay thế, việc kiểm tra đường tắt cần $O(n^2)$ thời gian.
+
+Tìm kiếm có hướng dẫn chỉ kiểm tra đầy đủ $\min(k,M)$ mạng nhưng vẫn phải đánh giá cả $M$ ứng viên. Do đó, mức giảm số lượt kiểm tra đầy đủ chưa cho biết thời gian tính toán sẽ thay đổi bao nhiêu. Chi phí xác định các cây hiển thị và so sánh các tập cụm cũng góp phần vào tổng thời gian.
+
+\chapter{Dữ liệu và kết quả thực nghiệm}
+\label{sec:experiments}
+\section{Dữ liệu thực nghiệm}
+Nghiên cứu sử dụng 49 cặp cây nhị phân có gốc, gồm 39 cặp nhân tạo và 10 cặp thuộc nhóm bướm \textit{Heliconius erato-sara}.
+
+\paragraph{Dữ liệu nhân tạo.}
+Có 21 cặp cây được tạo từ các mạng nguồn. Mỗi mạng được xây dựng bằng cách bổ sung một cạnh lai vào một cây ngẫu nhiên. Chỉ những mạng \textit{normal} nhất quán về thời gian, có đúng một đỉnh lai và hiển thị hai cây khác nhau mới được chọn. Hai cây hiển thị của mỗi mạng tạo thành một cặp đầu vào.
+
+Trong 18 cặp còn lại, 9 cặp được tạo bằng cách cắt và ghép một cây con sang vị trí khác (phép SPR), 9 cặp gồm hai cây ngẫu nhiên độc lập. Cả hai nhóm chỉ giữ các cặp mà vét cạn không tìm được mạng hợp lệ. Mỗi cặp cấu trúc chỉ được tính một lần (Bảng~\ref{tab:synthetic-pairs}).
+
+\begin{table}[htbp]
+\centering
+\caption{Phân bố 39 cặp cây nhân tạo theo số loài và cách tạo cặp.}
+\label{tab:synthetic-pairs}
+\smallskip
+\begin{tabular}{crrrr}
+\toprule
+Số loài & Từ mạng nguồn & Phép SPR & Hai cây độc lập & Tổng\\
+\midrule
+3 & 3 & 0 & 0 & 3\\
+4 & 6 & 3 & 3 & 12\\
+5 & 6 & 3 & 3 & 12\\
+6 & 6 & 3 & 3 & 12\\
+\midrule
+Tổng & 21 & 9 & 9 & 39\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Dữ liệu \textit{Heliconius}.}
+Mười cấu trúc cây trên cùng sáu loài được lấy từ các bảng bổ sung S6 và S7 của Thawornwattana và cộng sự~\cite{thaworn2022,zenodosi}. Các cây được ký hiệu từ i đến x theo Hình~2 của công trình gốc. Cặp i và ii được chọn để phân tích chi tiết vì hai cây khác nhau ở vị trí của \textit{H.~hecalesia}. Khi chọn chín cặp tiếp theo, ưu tiên các cây chưa xuất hiện, sau đó ưu tiên các mức khoảng cách Robinson-Foulds (RF) ít xuất hiện trong mẫu.
+
+Khoảng cách RF giữa hai cây có gốc là số cụm chỉ xuất hiện ở một trong hai cây, tức $|\mathcal C(T_1)\mathbin{\triangle}\mathcal C(T_2)|$. Trong mười cặp được chọn, bốn cặp có RF bằng 2, ba cặp có RF bằng 4 và ba cặp có RF bằng 6.
+
+\section{Thiết kế thực nghiệm và tiêu chí đánh giá}
+Mỗi cặp cây được khảo sát bằng tìm kiếm vét cạn và tìm kiếm có hướng dẫn với năm giá trị $k\in\{1,8,16,64,128\}$. Mỗi phép đo được lặp lại ba lần, tương ứng với $49\times6\times3=882$ lượt đo. Tất cả các cấu hình đều áp dụng cùng các ràng buộc về cấu trúc mạng và tính nhất quán về thời gian.
+
+\paragraph{Khả năng tìm lại nghiệm.}
+Với 21 cặp tạo từ mạng nguồn, nghiệm tham chiếu là mạng đã dùng để tạo cặp. Với các cặp còn lại, kết quả vét cạn được dùng làm mốc đối chiếu. Tỷ lệ tìm lại nghiệm là tỷ lệ các cặp có nghiệm tham chiếu mà phương pháp tìm được một mạng đẳng cấu với nghiệm đó. Những cặp chưa xác định được nghiệm tham chiếu không tham gia vào mẫu số.
+
+\paragraph{Chi phí tính toán.}
+Số lượt kiểm tra đầy đủ là số ứng viên được xét theo toàn bộ tiêu chuẩn của mô hình. Với $c$ lượt kiểm tra trên $M$ ứng viên, mức giảm so với vét cạn là $100(1-c/M)\%$. Mức giảm được tính riêng cho từng cặp trước khi lấy trung bình.
+
+Thời gian tìm kiếm không bao gồm thời gian đọc và kiểm tra dữ liệu. Bộ nhớ đỉnh được đo riêng và chỉ phản ánh phần bộ nhớ mà môi trường thực thi ghi nhận. Với mỗi cấu hình, hai chỉ số này được tổng hợp bằng cách lấy trung vị của ba lần đo cho từng cặp, sau đó lấy trung bình trên các cặp trong nhóm.
+
+\section{Khả năng phục hồi mạng và ảnh hưởng của tham số \textit{k}}
+Tìm kiếm vét cạn phục hồi đúng mạng nguồn của cả 21 cặp cây nhân tạo và tìm được mạng hợp lệ cho 4 trong 10 cặp \textit{Heliconius}. Mỗi cặp trong số 25 cặp này có đúng một lớp nghiệm, phù hợp với tính duy nhất trình bày ở Mục~\ref{sec:unique}. Với 24 cặp còn lại, không mạng nào trong tập ứng viên thỏa mãn đồng thời các điều kiện của bài toán.
+
+\begin{table}[htbp]
+\centering
+\caption{Khả năng tìm lại nghiệm và chi phí tính toán trên 49 cặp cây. Tỷ lệ tìm lại nghiệm được tính trên 25 cặp có nghiệm tham chiếu.}
+\label{tab:performance}
+\smallskip
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lrrrrrr}
+\toprule
+Phương pháp & Tìm lại & Tỷ lệ & Số mạng & Mức giảm & Thời gian & Bộ nhớ\\
+ & (cặp) & (\%) & kiểm tra & (\%) & (ms) & (KiB)\\
+\midrule
+Vét cạn & 25/25 & 100 & 96,9 & 0,0 & 32,5 & 903,5\\
+$k=1$ & 6/25 & 24 & 1,0 & 98,7 & 45,5 & 361,3\\
+$k=8$ & 25/25 & 100 & 8,0 & 90,0 & 47,5 & 507,7\\
+$k=16$ & 25/25 & 100 & 16,0 & 79,9 & 49,3 & 694,7\\
+$k=64$ & 25/25 & 100 & 60,0 & 30,2 & 59,2 & 886,7\\
+$k=128$ & 25/25 & 100 & 95,1 & 1,4 & 63,1 & 984,7\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Với $k=1$, tìm kiếm có hướng dẫn chỉ phục hồi được 6 trong 21 mạng nguồn và bỏ sót cả 4 nghiệm \textit{Heliconius}. Một ứng viên hiển thị đúng cả hai cây vẫn có thể vi phạm các ràng buộc của mô hình. Khi đồng hạng với nghiệm, ứng viên đó có thể được chọn trước.
+
+Trong các cấu hình đã thử, $k=8$ là mức thấp nhất tìm lại đủ 25 nghiệm tham chiếu (Bảng~\ref{tab:performance}). Khi tăng $k$ lên 16, 64 hoặc 128, số ứng viên được kiểm tra tăng nhưng số nghiệm tìm được giữ nguyên. Các giá trị từ 2 đến 7 chưa được khảo sát.
+
+Trong 24 cặp chưa tìm được nghiệm bằng vét cạn, tìm kiếm có hướng dẫn xét hết tập ứng viên của 6 cặp khi $k=64$ và 12 cặp khi $k=128$. Mười hai cặp còn lại đều có sáu loài, tương ứng với 132 ứng viên mỗi cặp, vượt quá giá trị $k$ lớn nhất đã thử.
+
+\section{So sánh thời gian tính toán và bộ nhớ}
+Dù giảm trung bình $90{,}0\%$ số lượt kiểm tra đầy đủ, tìm kiếm có hướng dẫn với $k=8$ cần trung bình $47{,}5$~ms cho mỗi cặp, so với $32{,}5$~ms của vét cạn. Thời gian trung bình của cả năm cấu hình có hướng dẫn đều cao hơn vét cạn ở cả hai nhóm dữ liệu (Bảng~\ref{tab:details}).
+
+Sự khác biệt chủ yếu đến từ bước xếp hạng. Với $k=8$, việc chấm điểm chiếm $88{,}2\%$ tổng thời gian tìm kiếm vì phải xác định cây hiển thị của toàn bộ ứng viên. Trong khi đó, vét cạn loại trước các mạng vi phạm ràng buộc cấu trúc và thời gian. Chẳng hạn, với cặp cây i và ii, chỉ 44 trong 132 ứng viên cần được đối chiếu với hai cây đầu vào.
+
+Với $k=8$, mức sử dụng bộ nhớ đỉnh trung bình giảm từ $903{,}5$ xuống $507{,}7$~KiB. Lợi thế này giảm dần khi số mạng cần lưu tăng. Với $k=128$, mức sử dụng bộ nhớ đạt $984{,}7$~KiB, cao hơn vét cạn.
+
+\section{Kết quả trên dữ liệu \textit{Heliconius}}
+Với cả bốn cặp có RF bằng 2, tìm kiếm vét cạn đều tìm được mạng có một đỉnh lai (Bảng~\ref{tab:rf}). Với sáu cặp có RF bằng 4 hoặc 6, không ứng viên nào thỏa mãn mọi điều kiện. Các cặp được chọn theo khoảng cách và có thể dùng chung một cây, nên mối liên hệ này chỉ mô tả mẫu đang xét.
+
+\begin{table}[htbp]
+\centering
+\caption{Kết quả tìm kiếm vét cạn trên 10 cặp cây \textit{Heliconius} theo khoảng cách RF.}
+\label{tab:rf}
+\smallskip
+\small
+\begin{tabular}{clc}
+\toprule
+RF & Các cặp cây & Số cặp tìm được nghiệm\\
+\midrule
+2 & (i, ii), (i, iv), (i, vi), (ii, vi) & 4/4\\
+4 & (iv, vi), (viii, ix), (ii, iv) & 0/3\\
+6 & (iii, x), (v, vii), (viii, x) & 0/3\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\begin{figure}[htbp]
+\centering
+\small
+\setlength{\unitlength}{1pt}
+\begin{minipage}{0.48\linewidth}
+\centering
+\begin{picture}(185,120)
+\put(5,36){\line(0,1){64}}\put(5,100){\line(1,0){59}}
+\put(64,90){\line(0,1){20}}
+\put(64,110){\line(1,0){38}}\put(64,90){\line(1,0){38}}
+\put(5,36){\line(1,0){19}}
+\put(24,20){\line(0,1){40}}
+\put(24,60){\line(1,0){45}}
+\put(24,20){\line(1,0){45}}
+\put(69,10){\line(0,1){20}}
+\put(69,30){\line(1,0){33}}\put(69,10){\line(1,0){33}}
+\put(69,50){\line(0,1){20}}
+\put(69,70){\line(1,0){33}}\put(69,50){\line(1,0){33}}
+\put(106,110){\makebox(0,0)[l]{\textit{H.~demeter}}}
+\put(106,90){\makebox(0,0)[l]{\textit{H.~sara}}}
+\put(106,70){\makebox(0,0)[l]{\textit{H.~erato}}}
+\put(106,50){\makebox(0,0)[l]{\textit{H.~himera}}}
+\put(106,30){\makebox(0,0)[l]{\textbf{\textit{H.~hecalesia}}}}
+\put(106,10){\makebox(0,0)[l]{\textit{H.~telesiphe}}}
+\end{picture}
+\par Cây i
+\end{minipage}
+\begin{minipage}{0.48\linewidth}
+\centering
+\begin{picture}(185,120)
+\put(5,36){\line(0,1){64}}\put(5,100){\line(1,0){59}}
+\put(64,90){\line(0,1){20}}
+\put(64,110){\line(1,0){38}}\put(64,90){\line(1,0){38}}
+\put(5,36){\line(1,0){19}}
+\put(24,10){\line(0,1){35}}
+\put(24,10){\line(1,0){78}}
+\put(24,45){\line(1,0){20}}
+\put(44,30){\line(0,1){30}}
+\put(44,30){\line(1,0){58}}
+\put(44,60){\line(1,0){25}}
+\put(69,50){\line(0,1){20}}
+\put(69,70){\line(1,0){33}}\put(69,50){\line(1,0){33}}
+\put(106,110){\makebox(0,0)[l]{\textit{H.~demeter}}}
+\put(106,90){\makebox(0,0)[l]{\textit{H.~sara}}}
+\put(106,70){\makebox(0,0)[l]{\textit{H.~erato}}}
+\put(106,50){\makebox(0,0)[l]{\textit{H.~himera}}}
+\put(106,30){\makebox(0,0)[l]{\textbf{\textit{H.~hecalesia}}}}
+\put(106,10){\makebox(0,0)[l]{\textit{H.~telesiphe}}}
+\end{picture}
+\par Cây ii
+\end{minipage}
+\caption{Vị trí của \textit{H.~hecalesia} trong hai cây i và ii, vẽ lại theo cấu trúc cây của Thawornwattana và cộng sự~\cite{thaworn2022,zenodosi}. Độ dài nhánh chỉ có ý nghĩa minh họa.}
+\label{fig:hel}
+\end{figure}
+
+Ở cặp i và ii, hai cây có chung hai nhóm loài là \textit{H.~demeter} với \textit{H.~sara} và \textit{H.~erato} với \textit{H.~himera} (Hình~\ref{fig:hel}). Điểm khác biệt nằm ở vị trí của \textit{H.~hecalesia}. Trong cây i, loài này cùng nhóm với \textit{H.~telesiphe}. Trong cây ii, nó là nhánh chị em của nhóm gồm \textit{H.~erato} và \textit{H.~himera}.
+
+Trong mạng tái dựng, đỉnh lai nằm trên nhánh dẫn đến \textit{H.~hecalesia}. Một trong hai đỉnh cha của nó cũng dẫn đến \textit{H.~telesiphe}, còn đỉnh cha kia dẫn đến tổ tiên chung của \textit{H.~erato} và \textit{H.~himera}. Việc giữ lại lần lượt từng cạnh đi vào đỉnh lai cho hai cây trong Hình~\ref{fig:hel}. Vì hai cây có cấu trúc khác nhau, một đỉnh lai là số lượng tối thiểu để biểu diễn đồng thời cả hai.
+
+Từ quan hệ phân nhánh của hai cây, chưa thể xác định liệu lai hóa có thực sự xảy ra, thời điểm xảy ra hay tỷ lệ đóng góp di truyền của mỗi dòng tổ tiên. Những câu hỏi đó cần được khảo sát bằng dữ liệu hệ gen~\cite{thaworn2022,dryad2022,zenododata}.
+
+\section{Hạn chế của nghiên cứu}
+Phạm vi khảo sát chỉ gồm các cây có từ ba đến sáu loài. Mỗi cặp có tối đa 132 ứng viên, nên kết quả về thời gian và bộ nhớ chưa cho phép dự đoán hiệu quả của hai phương pháp trên các cây lớn hơn. Mười cặp \textit{Heliconius} cũng không phải là mẫu ngẫu nhiên đại diện cho toàn bộ các cặp cây có thể có.
+
+Chỉ 21 cặp có mạng nguồn đã biết cho phép đối chiếu trực tiếp mạng tái dựng với mạng ban đầu. Với 18 cặp nhân tạo còn lại, kết quả vét cạn vừa là tiêu chí chọn mẫu vừa là căn cứ đối chiếu. Sự phù hợp giữa hai phương pháp trên nhóm này vì thế chưa đủ để đánh giá độc lập độ chính xác của vét cạn. Ngoài ra, tính đầy đủ của phép sinh ứng viên vẫn cần được chứng minh trước khi có thể khẳng định một cặp cây không có nghiệm trong toàn bộ lớp mạng đang xét.
+
+\chapter*{Kết luận}
+\addcontentsline{toc}{chapter}{Kết luận}
+Trong phạm vi các mạng \textit{normal} nhất quán về thời gian với tối đa một đỉnh lai, tìm kiếm vét cạn phục hồi được cả 21 mạng nguồn và tìm thấy mạng phù hợp cho 4 trong 10 cặp cây \textit{Heliconius}. Với cặp i và ii, một đỉnh lai trên nhánh dẫn tới \textit{H.~hecalesia} đủ để biểu diễn sự khác biệt giữa hai cây.
+
+Với $k=8$, tìm kiếm có hướng dẫn tìm lại đủ 25 nghiệm tham chiếu, giảm trung bình $90\%$ số lượt kiểm tra đầy đủ và sử dụng ít bộ nhớ hơn vét cạn. Tuy nhiên, chi phí xếp hạng toàn bộ ứng viên khiến thời gian tìm kiếm tăng. Hai hướng nghiên cứu tiếp theo là chứng minh phạm vi bao phủ của phép sinh ứng viên và đánh giá liệu có thể giảm chi phí xếp hạng khi số loài tăng hay không.
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{Tài liệu tham khảo}
+\begin{thebibliography}{9}
+\bibitem{willson2010}
+S. J. Willson (2010).
+Properties of normal phylogenetic networks.
+\textit{Bulletin of Mathematical Biology}, 72, 340--358.
+\url{https://doi.org/10.1007/s11538-009-9449-z}.
+
+\bibitem{bordewich2026}
+M. Bordewich, S. Linz, and C. Semple (2026).
+When is a set of phylogenetic trees displayed by a normal network?
+\textit{Journal of Computer and System Sciences}, 160, 103811.
+\url{https://doi.org/10.1016/j.jcss.2026.103811}.
+
+
+\bibitem{thaworn2022}
+Y. Thawornwattana, F. Seixas, Z. Yang, and J. Mallet (2022).
+Full-likelihood genomic analysis clarifies a complex history of species divergence and introgression: The example of the erato-sara group of Heliconius butterflies.
+\textit{Systematic Biology}, 71(5), 1159--1177.
+\url{https://doi.org/10.1093/sysbio/syac009}.
+
+\bibitem{dryad2022}
+Y. Thawornwattana, F. Seixas, Z. Yang, and J. Mallet (2022).
+Data from: Full-likelihood genomic analysis clarifies a complex history of species divergence and introgression: The example of the erato-sara group of Heliconius butterflies.
+\textit{Dryad}, dataset.
+\url{https://doi.org/10.5061/dryad.dfn2z3526}.
+
+\bibitem{zenododata}
+Y. Thawornwattana, F. Seixas, Z. Yang, and J. Mallet (2021).
+Full-likelihood genomic analysis clarifies a complex history of species divergence and introgression: the example of the erato-sara group of Heliconius butterflies.
+\textit{Zenodo}, bộ dữ liệu 5639716.
+\url{https://doi.org/10.5281/zenodo.5639716}.
+
+\bibitem{zenodosi}
+Y. Thawornwattana, F. Seixas, Z. Yang, and J. Mallet (2022).
+Full-likelihood genomic analysis clarifies a complex history of species divergence and introgression: the example of the erato-sara group of Heliconius butterflies.
+\textit{Zenodo}, tài liệu bổ sung 5941161.
+\url{https://doi.org/10.5281/zenodo.5941161}.
+\end{thebibliography}
+
+\clearpage
+\appendix
+\chapter{Kết quả thực nghiệm bổ sung}
+Bảng~\ref{tab:details} trình bày kết quả theo nguồn dữ liệu và theo số loài. Cột “Tìm lại” cho biết số cặp tìm lại được nghiệm trên tổng số cặp có nghiệm tham chiếu trong từng nhóm. Các cột còn lại ghi giá trị trung bình trên mỗi cặp.
+
+\begin{table}[htbp]
+\centering
+\caption{Khả năng tìm lại nghiệm và chi phí tính toán theo nhóm dữ liệu.}
+\label{tab:details}
+\smallskip
+\small
+\setlength{\tabcolsep}{10pt}
+\begin{tabular}{lrrrr}
+\toprule
+Phương pháp & Tìm lại & Số mạng & Thời gian & Bộ nhớ\\
+ & (cặp) & kiểm tra & (ms) & (KiB)\\
+\midrule
+\multicolumn{5}{l}{\textit{Cây nhân tạo (39 cặp)}}\\
+Vét cạn & 21/21 & 87,8 & 26,4 & 798,5\\
+$k=1$ & 6/21 & 1,0 & 39,0 & 337,3\\
+$k=8$ & 21/21 & 8,0 & 41,0 & 456,2\\
+$k=16$ & 21/21 & 16,0 & 42,6 & 609,1\\
+$k=64$ & 21/21 & 58,9 & 51,0 & 806,1\\
+$k=128$ & 21/21 & 86,6 & 53,6 & 878,1\\
+\midrule
+\multicolumn{5}{l}{\textit{Heliconius (10 cặp)}}\\
+Vét cạn & 4/4 & 132,0 & 56,4 & 1312,9\\
+$k=1$ & 0/4 & 1,0 & 70,8 & 455,0\\
+$k=8$ & 4/4 & 8,0 & 72,8 & 708,8\\
+$k=16$ & 4/4 & 16,0 & 75,4 & 1028,6\\
+$k=64$ & 4/4 & 64,0 & 91,3 & 1201,3\\
+$k=128$ & 4/4 & 128,0 & 100,4 & 1400,7\\
+\midrule
+\multicolumn{5}{l}{\textit{Cây nhân tạo từ 3 đến 4 loài (15 cặp)}}\\
+Vét cạn & 9/9 & 50,8 & 9,8 & 386,8\\
+$k=1$ & 1/9 & 1,0 & 16,4 & 241,5\\
+$k=8$ & 9/9 & 8,0 & 18,1 & 278,4\\
+$k=16$ & 9/9 & 16,0 & 19,3 & 327,1\\
+$k=64$ & 9/9 & 50,8 & 22,2 & 455,4\\
+$k=128$ & 9/9 & 50,8 & 22,0 & 455,4\\
+\midrule
+\multicolumn{5}{l}{\textit{Cây nhân tạo từ 5 đến 6 loài (24 cặp)}}\\
+Vét cạn & 12/12 & 111,0 & 36,7 & 1055,9\\
+$k=1$ & 5/12 & 1,0 & 53,1 & 397,1\\
+$k=8$ & 12/12 & 8,0 & 55,4 & 567,2\\
+$k=16$ & 12/12 & 16,0 & 57,3 & 785,3\\
+$k=64$ & 12/12 & 64,0 & 69,0 & 1025,2\\
+$k=128$ & 12/12 & 109,0 & 73,3 & 1142,2\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\end{document}

@@ -1,7 +1,7 @@
 # Báo cáo project MAT3390
 
-- `outline.tex`: nguồn LaTeX UTF-8, giữ tên tệp từ bản khung ban đầu để tương thích các liên kết.
-- `outline.pdf`: bản PDF cập nhật từ nguồn trên, có bìa, mục lục, 9 phần chính, tài liệu tham khảo và phụ lục.
+- `report.tex` là tệp LaTeX UTF-8 để chỉnh sửa.
+- `report.pdf` là bản PDF biên dịch từ tệp LaTeX.
 
 ## Nội dung cập nhật ngày 14/12/2026
 
@@ -21,20 +21,20 @@ Phân công của nhóm được lưu trong [hướng dẫn đề tài](../proje
 Chạy từ thư mục gốc của repository với Tectonic:
 
 ```powershell
-tectonic --outdir docs/report docs/report/outline.tex
+tectonic --outdir docs/report docs/report/report.tex
 ```
 
 Nếu đang dùng compiler đã tải cục bộ trong workspace:
 
 ```powershell
-.\.tmp\tectonic\tectonic.exe --outdir docs/report docs/report/outline.tex
+.\.tmp\tectonic\tectonic.exe --outdir docs/report docs/report/report.tex
 ```
 
 Hoặc dùng LuaLaTeX/XeLaTeX với bộ LaTeX hoạt động bình thường, chạy hai lần để cập nhật mục lục và tham chiếu:
 
 ```powershell
-lualatex -interaction=nonstopmode -halt-on-error -output-directory=docs/report docs/report/outline.tex
-lualatex -interaction=nonstopmode -halt-on-error -output-directory=docs/report docs/report/outline.tex
+lualatex -interaction=nonstopmode -halt-on-error -output-directory=docs/report docs/report/report.tex
+lualatex -interaction=nonstopmode -halt-on-error -output-directory=docs/report docs/report/report.tex
 ```
 
 Tài liệu dùng Times New Roman, Arial và Consolas. Máy compile cần có các font này; nếu dùng Overleaf, hãy chọn LuaLaTeX hoặc XeLaTeX và thay bằng các font tương ứng có sẵn.
