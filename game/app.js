@@ -817,11 +817,53 @@
     }
   }
 
+  // Random levels show cases the numbered levels do not. The numbered levels have one butterfly or a pair
+  // as the hybrid, a single butterfly as the donor, and the hybrid moving to a neighbour (levels 1 to 3)
+  // or one step further (levels 4 and 5). Each new random level takes the next kind below, in turn.
+  // `hyb` and `donor` count the butterflies under the hybrid's and the donor's branch; `dist` counts the
+  // tree edges between the two branches (3 is a swap with a neighbour).
+  const KINDS = [
+    { name: 'Gen từ cả nhóm', sizes: [4, 5], fit: (k) => k.hyb === 1 && k.donor >= 2,
+      hint: 'Lần này dòng cho gen là cả một nhóm. Chọn con lai xong, bấm vào chỗ tách ngay dưới nhóm đã cho gen.' },
+    { name: 'Nhóm lai với nhóm', sizes: [5, 6], fit: (k) => k.hyb >= 2 && k.donor >= 2,
+      hint: 'Con lai và dòng cho gen đều là nhóm. Tìm nhóm đổi chỗ giữa hai cây, rồi xem ở cây thứ hai nó đứng cạnh nhóm nào.' },
+    { name: 'Ba bướm cùng lai', sizes: [5, 6], fit: (k) => k.hyb >= 3 && k.donor === 1,
+      hint: 'Con lai là một nhóm từ ba bướm trở lên. Tìm nhóm bướm luôn đi cùng nhau nhưng đổi chỗ giữa hai cây.' },
+    { name: 'Nhóm đổi chỗ gần', sizes: [4, 5], fit: (k) => k.hyb === 2 && k.donor === 1 && k.dist === 3,
+      hint: 'Một nhóm hai bướm đổi chỗ với hàng xóm gần nhất. Màn này máy dẫn đường với k = 1 sẽ bỏ sót, bạn thử xem.' },
+    { name: 'Bay thật xa', sizes: [5, 6], fit: (k) => k.hyb === 1 && k.donor === 1 && k.dist >= 5,
+      hint: 'Con lai sang hẳn phía bên kia của cây. Tìm bướm có họ hàng gần ở hai cây nằm xa nhau nhất.' },
+  ];
+  // Where the single solution puts the hybrid and the donor on the first tree, or null.
+  function caseOf(t1, t2) {
+    const ex = P.exhaustiveSearch(t1, t2);
+    if (ex.solutions.length !== 1) return null;
+    const s = ex.solutions[0], v = edgeId(s.e2), u = edgeId(s.e1);
+    if (v === P.STEM || u === P.STEM) return null;
+    const { pa } = P.adj(ex.tnet);
+    const up = (x) => { const o = [x]; while (pa[o[o.length - 1]] && pa[o[o.length - 1]].length) o.push(pa[o[o.length - 1]][0]); return o; };
+    const a = up(v), b = up(u), meet = a.find((x) => b.includes(x));
+    return { hyb: under(ex.tnet, v).length, donor: under(ex.tnet, u).length, dist: a.indexOf(meet) + b.indexOf(meet) };
+  }
+
   function addRandom() {
     const rnd = Math.random;
-    const p = P.randomPuzzle(rnd() < 0.5 ? 4 : 5, rnd, false) || P.randomPuzzle(4, rnd, false);
-    const k = levels.filter((l) => l.random).length + 1;
-    levels.push({ id: 'rand-' + Date.now(), t1: P.canon(p.t1) + ';', t2: P.canon(p.t2) + ';', name: 'Ngẫu nhiên ' + k, src: 'sinh ngẫu nhiên trong trình duyệt', hint: 'Tìm bướm hay nhóm bướm đứng ở hai chỗ khác nhau trong hai cây.', random: true });
+    const made = levels.filter((l) => l.random).length;
+    const kind = KINDS[made % KINDS.length];
+    let p = null;
+    // A puzzle fits either way round, so both orders of its two trees are tried.
+    for (let i = 0; i < 300 && !p; i++) {
+      const q = P.randomPuzzle(kind.sizes[Math.floor(rnd() * kind.sizes.length)], rnd, false);
+      if (!q) continue;
+      const a = P.parseNewick(P.canon(q.t1) + ';'), b = P.parseNewick(P.canon(q.t2) + ';');
+      for (const [t1, t2] of [[a, b], [b, a]]) {
+        const k = caseOf(t1, t2);
+        if (k && kind.fit(k)) { p = { t1, t2 }; break; }
+      }
+    }
+    // Should no puzzle of the kind turn up, any solvable puzzle is still playable.
+    const q = p || P.randomPuzzle(5, rnd, false) || P.randomPuzzle(4, rnd, false);
+    levels.push({ id: 'rand-' + Date.now(), t1: P.canon(q.t1) + ';', t2: P.canon(q.t2) + ';', name: p ? kind.name : 'Ngẫu nhiên ' + (made + 1), src: 'sinh ngẫu nhiên trong trình duyệt', hint: p ? kind.hint : 'Tìm bướm hay nhóm bướm đứng ở hai chỗ khác nhau trong hai cây.', random: true });
     goLevel(levels.length - 1);
   }
 

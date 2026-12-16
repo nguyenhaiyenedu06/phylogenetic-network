@@ -134,8 +134,18 @@ played (the solver still handles them).
 | 4 | `(((A,C),B),D);` / `((A,B),(C,D));` | hand-made |
 | 5 | `(((A,(D,E)),B),C);` / `((A,B),(C,(D,E)));` | hand-made, a two-leaf clade moves |
 
-The `+` button adds random solvable puzzles. Answers are computed in the page,
-never hard-coded.
+The `+` button adds a random solvable puzzle of a kind the numbered levels do
+not show. Levels 1 to 3 are one case (three butterflies, one butterfly moves to
+its neighbour), levels 4 and 5 move one butterfly or a pair a step further, and
+the donor is always a single butterfly. Random levels take five kinds in turn,
+each named on its level button with its own first hint: "Gen từ cả nhóm" (the
+donor is a group), "Nhóm lai với nhóm" (both are groups), "Ba bướm cùng lai"
+(a hybrid of three or more), "Nhóm đổi chỗ gần" (a pair swaps with its
+neighbour, which guided search with `k = 1` misses) and "Bay thật xa" (one
+butterfly moves five or more edges away). A puzzle is drawn on four to six
+butterflies, solved by exhaustive search, and kept when its single solution
+fits the kind, trying both orders of the two trees; after 300 misses any
+solvable puzzle is used. Answers are computed in the page, never hard-coded.
 
 ## Agreement with the Python code
 
