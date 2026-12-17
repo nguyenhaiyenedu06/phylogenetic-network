@@ -64,7 +64,7 @@
   let tab = 'play';
   const solver = { beam: 8, step: 0, timer: null, sel: null, open: 1, lv: null, demo: false };
   const race = { step: 0, timer: null };
-  let lastAct = null, kbd = false, fresh = false;
+  let lastAct = null, kbd = false, fresh = false, draftPick = null;
   const openRules = new Set();
   const cache = new Map();
 
@@ -170,8 +170,11 @@
     };
     for (const c of edges) {
       const w = c === P.STEM ? 7 + 3 * Math.sqrt(n) : 4 + 2.6 * Math.sqrt(below[c].length);
-      const cls = ['br', pk.v === c ? 'pv' : '', pk.u === c ? 'pu' : ''].join(' ');
       const d = path(bz(c));
+      if (c !== P.STEM && o.differences?.has([...below[c]].sort().join(','))) {
+        s += `<path class="different-branch" d="${d}" stroke-width="${w + 11}"/>`;
+      }
+      const cls = ['br', pk.v === c ? 'pv' : '', pk.u === c ? 'pu' : ''].join(' ');
       s += `<g class="${cls}"><path class="glow" d="${d}" stroke-width="${(w + 14).toFixed(0)}"/><path class="wood" d="${d}" stroke-width="${w.toFixed(1)}"/><path class="grain" d="${d}" stroke-width="${(w * 0.32).toFixed(1)}"/></g>`;
     }
     for (const v of tnet.nodes) if (ch[v].length) s += `<circle class="knot" cx="${X(v)}" cy="${Y(v)}" r="${v === tnet.root ? 7 : 5.5}"/>`;
@@ -325,6 +328,7 @@
 
   // ---------- the run ----------
   function newRun() {
+    draftPick = null;
     G.run = { id: Date.now().toString(36), qs: [], picks: [], i: 0 };
     ensureQuestion();
   }
@@ -355,6 +359,7 @@
     const r = G.run;
     if (r.picks[r.i] === undefined) return;
     r.i++;
+    draftPick = null;
     if (r.i >= TOTAL) G.best = Math.max(G.best || 0, scoreOf(r));
     else ensureQuestion();
   }
@@ -370,17 +375,48 @@
   }
 
   function taskCard(d, title) {
-    const fig = (name, t, cl, other) => `<figure><figcaption>${name}</figcaption>${miniTree(likeBoard(t, d), name + ': ' + P.canon(t))}<div class="chips">${diffChips(cl, other)}</div></figure>`;
+    const fig = (label, t, cl, other) => {
+      const differences = new Set([...cl].filter((group) => !other.has(group)));
+      return `<figure><figcaption>${label}</figcaption>
+        ${garden(P.treeToNet(likeBoard(t, d)), { aria: label, differences })}
+        <div class="chips">${diffChips(cl, other)}</div></figure>`;
+    };
     const shared = [...d.cl1].some((x) => d.cl2.has(x));
     const diff = d.only1.length
       ? `Hai cây khác nhau ở chỗ tô vàng. Cây thứ nhất có ${listChips(d.only1, 'diff', ',')} cây thứ hai có ${listChips(d.only2, 'diff', '.')} Loài đổi nhóm giữa hai cây có thể là con lai.${shared ? ' Nhóm tô xanh thì cả hai cây đều có.' : ''}`
       : 'Hai cây có cùng các nhóm loài, nên không có chỗ tô vàng.';
-    // On a phone the comparison folds away so the answers come sooner.
-    const open = !narrow() || openRules.has('diff');
+    const open = openRules.has('diff');
     return `<section class="card task" id="taskCard" aria-label="Hai cây của đề bài">${title}
-      <p class="sub">Hai cây gia phả này có cùng các loài bướm, nhưng dựng từ hai đoạn gen khác nhau nên không giống nhau.</p>
+      ${!G.quizTipDone ? `<aside class="quiz-tip" aria-label="Gợi ý cách bắt đầu">
+        <p><b>Bi gợi ý</b> Hãy tìm nhóm có cành vàng khác nhau giữa Cây 1 và Cây 2. Sau đó so bốn mạng bên dưới.</p>
+        <button data-act="dismissQuizTip" aria-label="Đóng gợi ý cách bắt đầu">Đã hiểu</button>
+      </aside>` : ''}
       <div class="paths">${fig('Cây thứ nhất', d.t1, d.cl1, d.cl2)}${fig('Cây thứ hai', d.t2, d.cl2, d.cl1)}</div>
       <details class="diffd" data-rule="diff" ${open ? 'open' : ''}><summary>Hai cây khác nhau ở đâu?</summary><p class="diffline">${diff} <button class="qlink" data-act="term:read">Chưa quen đọc cây?</button></p></details></section>`;
+  }
+
+  function answerReview(d, c, picked, correct, last) {
+    const shown = c.res.displayed || [];
+    const purple = shown.find((tree) => tree.keep.some(([parent, node]) => parent === 'u' && node === 'v'));
+    const pink = shown.find((tree) => tree !== purple);
+    const clues = {
+      structure: 'Cách nối này có vòng lặp hoặc chỗ phân nhánh sai luật.',
+      normal: c.res.shortcuts?.length
+        ? 'Mạng có đường tắt: có hai đường khác nhau nối cùng một cặp điểm.'
+        : 'Có chỗ tách chỉ dẫn đến đỉnh lai, thiếu một nhánh con thường.',
+      time: 'Hai dòng tổ tiên đi vào điểm lai không thể cùng tồn tại tại thời điểm lai.',
+      displayed: 'Cây tạo được sau khi bỏ một nhánh chưa khớp với cây mẫu tương ứng.',
+    };
+    const rows = [[pink, d.c1, 'Bỏ nhánh tím', 1], [purple, d.c2, 'Bỏ nhánh hồng', 2]];
+    return `<div class="qbar ${correct ? 'ok' : 'bad'} ${fresh ? 'pop' : ''}" id="qbar" role="status">
+      <div class="quiz-result">
+        <strong>${correct ? 'Đúng · +1 điểm' : `Chưa đúng. Đáp án là Mạng ${picked + 1}.`}</strong>
+        <p>${correct ? 'Mạng bạn chọn tạo lại cả hai cây và qua đủ bốn điều kiện.' : `Mạng bạn chọn trượt “${GATE_NAME[c.res.stage]}”. ${clues[c.res.stage]}`}</p>
+        <ul aria-label="Đối chiếu mạng bạn chọn">${rows.map(([tree, canon, how, n]) =>
+          `<li>${how} <b>${tree ? (tree.canon === canon ? 'Khớp' : 'Khác') + ' Cây ' + n : 'Chưa tạo được cây'}</b></li>`).join('')}</ul>
+      </div>
+      <div class="row"><button class="textbtn" data-act="term:conds">Bốn điều kiện</button><button class="textbtn" data-act="solveQ">Xem máy giải câu này</button><button class="main" data-act="nextQ" id="nextQ">${last ? 'Xem điểm' : 'Câu tiếp'}</button></div>
+    </div>`;
   }
 
   function viewQuiz() {
@@ -393,24 +429,30 @@
     const title = `<div class="qh"><h2>Câu ${r.i + 1}/${TOTAL}</h2><span class="qmeta">${n} bướm · mức ${TIER_NAME[tierOf(r.i)]}</span></div>`;
     const cards = q.options.map((k, j) => {
       const c = d.list[k - 1], p = pickOf(c);
-      const right = j === q.answer, chosen = j === pick;
-      const cls = ['opt', done && right ? 'right' : '', done && chosen ? 'chosen' : '', done && chosen && !right ? 'wrong' : ''].join(' ');
-      const tag = !done ? '' : right ? `<span class="badge ok">${SVG(IC.ok)} Đáp án đúng</span>` : chosen ? `<span class="badge bad">${SVG(IC.no)} Bạn chọn</span>` : '';
+      const right = j === q.answer, chosen = done ? j === pick : j === draftPick;
+      const cls = ['opt', done && right ? 'right' : '', chosen ? 'chosen' : '', done && chosen && !right ? 'wrong' : ''].join(' ');
+      const tag = !done ? (chosen ? '<span class="badge">Đang chọn</span>' : '') : right ? `<span class="badge ok">${SVG(IC.ok)} Đáp án đúng</span>` : chosen ? `<span class="badge bad">${SVG(IC.no)} Bạn chọn</span>` : '';
       const state = !done ? '' : right ? (chosen ? ', bạn chọn, đúng' : ', đáp án đúng') : chosen ? ', bạn chọn, sai' : '';
       const aria = `Mạng ${j + 1}: ${hybName(d, p.v)} là con lai, nhận thêm gen từ ${donorName(d, p.u)}${state}`;
-      return `<button class="${cls}" data-act="ans:${j}" aria-label="${esc(aria)}"${done ? ' aria-disabled="true"' : ''}><span class="oh"><b>Mạng ${j + 1}</b>${tag}</span>${candDrawing(d, `${r.id}-${r.i}:${k}`, c, { size: 1 })}</button>`;
+      return `<button class="${cls}" data-act="pickAnswer:${j}" aria-pressed="${chosen}" aria-label="${esc(aria)}"${done ? ' aria-disabled="true"' : ''}><span class="oh"><b>Mạng ${j + 1}</b>${tag}</span>${candDrawing(d, `${r.id}-${r.i}:${k}`, c, { size: 1 })}</button>`;
     }).join('');
     const last = r.i === TOTAL - 1;
     const bar = done
-      ? `<div class="qbar ${pick === q.answer ? 'ok' : 'bad'} ${fresh ? 'pop' : ''}" id="qbar" role="status"><p>${pick === q.answer ? 'Đúng rồi, bạn được 1 điểm.' : `Chưa đúng. Mạng đúng là Mạng ${q.answer + 1}.`}</p><div class="row"><button class="textbtn" data-act="solveQ">Xem máy giải câu này</button><button class="main" data-act="nextQ" id="nextQ">${last ? 'Xem điểm' : 'Câu tiếp'}</button></div></div>`
-      : '<div class="qbar" id="qbar"><p>Bấm vào mạng bạn chọn. Mỗi câu chỉ được chọn một lần.</p></div>';
+      ? answerReview(d, d.list[q.options[pick] - 1], q.answer, pick === q.answer, last)
+      : draftPick === null
+        ? '<p class="sub">Bấm vào một mạng để chọn. Bạn có thể đổi lựa chọn trước khi chốt.</p>'
+        : `<div class="qbar commit-answer" id="qbar"><p>Đã chọn <b>Mạng ${draftPick + 1}</b>. Bạn có thể đổi mạng trước khi chốt.</p>
+            <button class="main" data-act="confirmAnswer">Chốt đáp án</button></div>`;
     return `<div class="qwrap">${taskCard(d, title)}
-      <section class="card" id="answers" aria-label="Bốn mạng"><h2 class="qq">Mạng nào đúng cho hai cây này?</h2>
-        <p class="sub">Trong mỗi mạng, con lai mọc lên từ đỉnh lai v. Bỏ nhánh tím thì mạng đúng ra cây thứ nhất. Bỏ nhánh hồng thì ra cây thứ hai. Mạng đúng cũng qua đủ 4 điều kiện của máy. <button class="qlink" data-act="term:conds">4 điều kiện là gì?</button></p>
-        ${bar}
+      <section class="card" id="answers" aria-label="Bốn mạng"><h2 class="qq">Mạng nào tái tạo được cả hai cây?</h2>
+        <p class="sub"><b>Bỏ nhánh tím</b> để đọc Cây 1. <b>Bỏ nhánh hồng</b> để đọc Cây 2. Mạng đúng còn phải qua đủ bốn điều kiện.</p>
+        ${done || draftPick === null ? bar : ''}
         <div class="opts ${n >= 5 ? 'big' : ''}">${cards}</div>
-        <p class="legend"><span><i class="lg v">v</i>đỉnh lai, nơi con lai mọc lên</span><span><i class="lg rp"></i>nhánh từ bố mẹ cũ</span><span><i class="lg u">u</i><i class="lg ru"></i>mũi tên lai từ dòng cho gen</span></p>
-        <p class="small center">Thứ tự bướm ở mỗi mạng có thể khác cây thứ nhất, để các nhánh không vắt chéo nhau.</p>
+        ${!done && draftPick !== null ? bar : ''}
+        <details class="more"><summary>Cách đọc một mạng</summary>
+          <p>Hai nhánh nét đứt chụm vào vòng tròn <b>v</b>. Nhánh hồng đến từ bố mẹ cũ, nhánh tím đến từ dòng cho gen <b>u</b>. Chỉ giữ một nhánh vào v để đọc từng cây. Bướm có thể đổi chỗ trái phải trong hình mà nhóm loài vẫn giữ nguyên.</p>
+          <button class="qlink" data-act="term:conds">Xem bốn điều kiện</button>
+        </details>
       </section></div>`;
   }
 
@@ -690,7 +732,18 @@
     lastAct = a;
     const N = data(solveLv()).list.length;
     switch (k) {
-      case 'ans': answer(+arg); break;
+      case 'pickAnswer':
+        if (G.run.picks[G.run.i] !== undefined) return;
+        draftPick = +arg;
+        break;
+      case 'confirmAnswer':
+        if (draftPick === null) return;
+        answer(draftPick);
+        G.quizTipDone = true;
+        draftPick = null;
+        break;
+      case 'dismissQuizTip': G.quizTipDone = true; break;
+      case 'requestNewRun': $('#restartQuiz').showModal(); return;
       case 'nextQ': nextQ(); break;
       case 'newRun': hideIntro(); newRun(); tab = 'play'; stopTimers(); break;
       case 'solveQ': tab = 'solver'; solver.demo = false; stopTimers(); break;
@@ -723,7 +776,11 @@
     // A new question, a new run or the solver starts at the top of the page.
     if (k === 'nextQ' || k === 'newRun' || k === 'solveQ' || k === 'tab') scrollTo(0, 0);
     // After an answer the verdict and the next button come into view, even on a narrow screen.
-    if (k === 'ans') {
+    if (k === 'pickAnswer') {
+      const submit = $('[data-act="confirmAnswer"]');
+      if (submit && submit.getBoundingClientRect().bottom > innerHeight) submit.scrollIntoView({ block: 'nearest' });
+    }
+    if (k === 'confirmAnswer') {
       const bar = $('#qbar');
       if (bar && bar.getBoundingClientRect().top < 0) bar.scrollIntoView({ block: 'nearest' });
       const next = $('#nextQ');
@@ -741,15 +798,19 @@
     if (th) th.textContent = theme() === 'dark' ? 'Nền sáng' : 'Nền tối';
     $('#view').innerHTML = tab === 'play' ? viewQuiz() : viewSolver();
     // Keyboard players get focus back on the control they used; after a mouse tap nothing stays lit.
-    if (user && lastAct && kbd && !lastAct.startsWith('ans')) {
+    if (user && lastAct && kbd && lastAct !== 'confirmAnswer') {
       const el = [...document.querySelectorAll('#view [data-act], .tabs [data-act]')].find((x) => x.dataset.act === lastAct);
       if (el) el.focus({ preventScroll: true });
-      else if (lastAct === 'nextQ' || lastAct === 'newRun') { const first = $('#view [data-act^="ans"]') || $('#newRunBtn'); if (first) first.focus({ preventScroll: true }); }
+      else if (lastAct === 'nextQ' || lastAct === 'newRun') { const first = $('#view [data-act^="pickAnswer"]') || $('#newRunBtn'); if (first) first.focus({ preventScroll: true }); }
     }
     save();
   }
 
   // ---------- events ----------
+  $('#restartQuiz').addEventListener('close', (event) => {
+    if (event.target.returnValue === 'restart') act('newRun');
+    else if (!$('#intro').hidden) $('#introNew').focus();
+  });
   document.addEventListener('click', (e) => {
     if (e.target.id === 'intro') { hideIntro(); return; }
     if (e.target.id === 'book') { closeBook(); return; }
@@ -759,7 +820,7 @@
   addEventListener('pointerdown', () => { kbd = false; }, true);
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Tab' || e.key === 'Enter' || e.key === ' ') kbd = true;
-    if (e.key === 'Escape') { if (!$('#book').hidden) closeBook(); else hideIntro(); }
+    if (e.key === 'Escape') { if ($('#restartQuiz').open) return; if (!$('#book').hidden) closeBook(); else hideIntro(); }
   });
   document.addEventListener('toggle', (e) => {
     const key = e.target.dataset && e.target.dataset.rule;

@@ -11,9 +11,10 @@
 <style>
 :root{color-scheme:light dark;
   --sky1:light-dark(#DDF1FF,#191433);--sky2:light-dark(#FDE8F3,#2A1D45);
-  --card:light-dark(#FFFFFF,#2B2344);--card2:light-dark(#FFF7FB,#352B52);
+  --card:light-dark(#FCFDF9,#2B263E);--card2:light-dark(#EDF3EB,#353046);
   --ink:light-dark(#3B2448,#FCEAF5);--muted:light-dark(#6B5876,#CDBFDA);
-  --line:light-dark(#F7CFE4,#4C3E6B);
+  --line:light-dark(#CBD7CC,#514960);
+  --moss:light-dark(#285446,#B7D9B1);--on-moss:light-dark(#FFFFFF,#192A20);
   --pink:light-dark(#F9A8D4,#F9A8D4);--pink-ink:#3B0A2A;--bridge:light-dark(#DB2777,#F472B6);
   --violet:light-dark(#7C3AED,#C4B5FD);--gold:light-dark(#F59E0B,#FCD34D);
   --grass:light-dark(#BBF7D0,#1E4636);--grass2:light-dark(#86EFAC,#2D6A4F);
@@ -26,7 +27,8 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px;background:var(--sky2)}
-body{margin:0;min-height:100vh;background:linear-gradient(180deg,var(--sky1),var(--sky2) 900px);color:var(--ink);font:500 16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;min-height:100vh;background:var(--sky2);color:var(--ink);font:500 16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;isolation:isolate}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(light-dark(transparent,#191433f0),light-dark(transparent,#2a1d45ed)),url("assets/garden-background.png") center/cover no-repeat}
 h1,h2,h3{font-family:var(--head);line-height:1.05;margin:0}
 code{font:700 14px ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
 .band{padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
@@ -49,7 +51,7 @@ header{padding-top:12px;position:relative}
 
 /* progress: one dot per question */
 .qdots{list-style:none;display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:12px 0 10px;padding:0}
-.qd{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--card);border:2px solid var(--line);font:800 14px var(--head);color:var(--muted)}
+.qd{position:relative;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--card);border:2px solid var(--line);font:800 14px var(--head);color:var(--muted)}
 .qd.now{border:3px solid var(--bridge);background:var(--pink);color:var(--pink-ink)}
 .qd.ok{background:var(--ok);border-color:var(--ok);color:var(--on-ok)}
 .qd.bad{background:color-mix(in srgb,var(--bad) 16%,var(--card));border-color:var(--bad);color:var(--bad-ink)}
@@ -60,7 +62,7 @@ button:hover{background:var(--card2);transform:translateY(-1px)}
 button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
 button:focus-visible,[data-act]:focus-visible{outline:3px solid var(--violet);outline-offset:3px}
 button:disabled{opacity:.6;cursor:not-allowed;transform:none}
-button.main{background:var(--pink);border-color:var(--bridge);color:var(--pink-ink);box-shadow:0 4px 0 var(--bridge)}
+button.main{background:var(--moss);border-color:var(--moss);color:var(--on-moss);box-shadow:none}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 
 /* cards */
@@ -124,8 +126,7 @@ button.main{background:var(--pink);border-color:var(--bridge);color:var(--pink-i
 .paths figcaption{font:700 15px var(--head);display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center}
 .task .paths{margin-top:6px}
 .diffline{margin:10px 0 0;font-weight:600;font-size:15px;line-height:1.9}
-.diffd>summary{display:none}
-@media(max-width:920px){.task .sub{display:none}.task .diffd>summary{display:list-item;cursor:pointer;color:var(--violet);font-weight:800;font-size:14.5px;width:fit-content;margin-top:8px}}
+.task .diffd>summary{cursor:pointer;color:var(--violet);font-weight:800;font-size:14.5px;width:fit-content;margin-top:8px}
 .badge{display:inline-flex;gap:3px;align-items:center;font:800 14px Nunito,sans-serif;padding:1px 8px;border-radius:999px;background:var(--line)}
 .badge .icon{width:14px;height:14px}
 .badge.ok{background:var(--ok);color:var(--on-ok);border:2px solid var(--ok)}.badge.bad{background:color-mix(in srgb,var(--bad) 16%,var(--card));color:var(--bad-ink);border:2px solid var(--bad)}
@@ -144,7 +145,20 @@ button.main{background:var(--pink);border-color:var(--bridge);color:var(--pink-i
 @keyframes pop{from{opacity:0;transform:scale(.7)}}
 
 /* quiz */
-.qwrap{display:grid;gap:18px}
+.qwrap{display:grid;gap:16px}
+.qwrap .card{border:1px solid var(--line);box-shadow:none}
+.qwrap .task .garden{max-height:clamp(110px,26vw,230px)}
+.different-branch{fill:none;stroke:var(--gold);stroke-linecap:round}
+.quiz-tip{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;background:var(--card2);padding:8px 12px;margin:6px 0 12px;border-left:3px solid var(--moss);border-radius:0 10px 10px 0}
+.quiz-tip p{flex:1 1 200px;margin:0;font-size:14px}
+.quiz-tip button{min-height:36px;padding:4px 8px;border-width:1px;box-shadow:none}
+.opts .opt{border-width:1px;box-shadow:none}
+.opts .opt.chosen:not([aria-disabled]){outline:2px solid var(--moss);outline-offset:2px;background:var(--card2)}
+.commit-answer{border-width:1px}
+.quiz-result{flex-basis:100%}
+.quiz-result ul{display:grid;gap:2px;list-style:none;margin:8px 0;padding:0;font-size:14px}
+.quiz-result li{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+@media(max-width:560px){.commit-answer .main{width:100%}}
 .qh{display:flex;gap:4px 14px;align-items:baseline;flex-wrap:wrap}
 .qmeta{font:700 15px var(--head);color:var(--muted)}
 .card h2.qq{font-size:22px}
@@ -324,6 +338,12 @@ main{padding-bottom:40px}
 .modal .card{max-width:480px;display:grid;gap:10px;justify-items:center;animation:pop .4s var(--bounce);max-height:calc(100vh - 32px);overflow-y:auto}
 .modal .card .bi{width:96px;height:82px}
 .introl{margin:0;padding-left:1.3em;display:grid;gap:6px;font-weight:600;justify-self:stretch}
+#intro .card{padding:0 16px 16px;border:1px solid var(--line);border-radius:16px;box-shadow:none;max-height:calc(100dvh - 32px)}
+.intro-cover{width:calc(100% + 32px);max-width:none;height:auto;display:block}
+#intro .small{margin:0}
+#restartQuiz{width:min(420px,calc(100% - 32px));color:var(--ink)}
+#restartQuiz::backdrop{background:rgba(28,20,48,.48)}
+#restartQuiz .row{justify-content:flex-end}
 @media(max-width:700px){.qdots{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px}.top .bi{width:44px;height:38px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -456,22 +476,30 @@ main{padding-bottom:40px}
 
 <div class="modal" id="intro" hidden role="dialog" aria-modal="true" aria-labelledby="introTitle">
   <div class="card">
-    <svg class="bi" viewBox="-28 -26 56 50" aria-hidden="true"><g class="bf"><g class="flap" style="animation:flap .45s ease-in-out infinite alternate"><use href="#bfly" x="-28" y="-26" width="56" height="50" style="--w1:#F9A8D4;--w2:#FFFFFF"/></g></g></svg>
-    <h2 id="introTitle">Cách chơi</h2>
+    <img class="intro-cover" src="assets/butterflai-cover.png" width="1672" height="941" alt="ButterflAI với bướm Bi và hai cây">
+    <h2 id="introTitle">Xin chào, mình là Bi!</h2>
+    <p class="small">Dự án Tin sinh học tìm một mạng có tối đa một mũi tên lai để tái tạo hai cây tiến hóa của cùng các loài.</p>
     <ol class="introl">
-      <li>Mỗi câu có hai cây gia phả của cùng các loài bướm.</li>
-      <li>Bên dưới có bốn mạng. Trong mỗi mạng, con lai mọc lên từ một đỉnh lai, là vòng tròn v.</li>
-      <li>Hai nhánh nét đứt chụm vào v. Nhánh hồng đi từ bố mẹ cũ. Nhánh tím đi từ dòng cho gen, chấm u.</li>
-      <li>Mạng đúng cho ra cây thứ nhất khi bỏ nhánh tím, và cây thứ hai khi bỏ nhánh hồng.</li>
-      <li>Chỉ một mạng đúng. Chọn đúng được 1 điểm. Có 20 câu, câu sau khó hơn câu trước.</li>
+      <li>Nhìn nhóm khác nhau trên <b>hai cây mẫu</b>.</li>
+      <li>Chọn một trong <b>bốn mạng</b>. Bỏ nhánh tím để đọc Cây 1, bỏ nhánh hồng để đọc Cây 2.</li>
+      <li><b>Chốt đáp án</b> để kiểm tra cả cách nối và hai cây. Mỗi câu đúng được 1 điểm, tối đa 20 điểm.</li>
     </ol>
     <p class="small"><button class="qlink" data-act="term:read">Chưa quen đọc cây?</button></p>
     <div class="row" style="justify-content:center">
-      <button data-act="newRun" id="introNew" hidden>Chơi lượt mới</button>
+      <button data-act="requestNewRun" id="introNew" hidden>Chơi lại 20 câu</button>
       <button class="main" data-act="introClose" id="introGo">Bắt đầu</button>
     </div>
   </div>
 </div>
+
+<dialog id="restartQuiz" class="card" aria-labelledby="restartQuizTitle">
+  <h2 id="restartQuizTitle">Bắt đầu một lượt mới?</h2>
+  <p>Các câu đã trả lời trong lượt này sẽ bị xóa. Điểm cao nhất vẫn được giữ.</p>
+  <form method="dialog" class="row">
+    <button value="cancel" autofocus>Hủy</button>
+    <button class="main" value="restart">Chơi lại 20 câu</button>
+  </form>
+</dialog>
 
 <script src="logic.js"></script>
 <script src="app.js"></script>

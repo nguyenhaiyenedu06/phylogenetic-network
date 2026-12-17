@@ -43,11 +43,13 @@ branches. On 4,600 random candidates no crossing remained, and v was between
 its parents whenever neither parent is an ancestor of the other (the others
 have a shortcut). A candidate that fails the structure check keeps the old
 arrow drawing in the solver. Exactly one of them passes all four
-checks (structure, normality, time consistency, displayed trees). Tapping a
-network answers the question: one try, 1 point if right, 20 points at most.
-The game then says right or wrong, outlines the right network in green and the
-wrong pick in red, and offers "Câu tiếp" and a link to the solver for this
-question. There is no explanation in the quiz itself.
+  checks (structure, normality, time consistency, displayed trees). Tap a
+  network to select it, then "Chốt đáp án" to submit one answer. The selection
+  can be changed before submission. A correct answer earns 1 point.
+  After submission the game shows which trees the selected network displays
+  and, if it fails, the first failed condition. It outlines the correct
+  network in green and an incorrect pick in red, and offers "Câu tiếp" and
+  a link to the solver for this question.
 
 Questions are generated in the page when the player reaches them
 (`PN.quizQuestion`): questions 1–3 have 3 butterflies, 4–8 have 4, 9–14 have 5,
@@ -74,8 +76,10 @@ and current questions; the header shows the score `x/20`. After question 20 an
 end card gives the score, the best score so far, and how many easy, medium and
 hard questions were missed, with "Chơi lượt mới" and a link to the solver.
 
-On a first visit a short "Cách chơi" card explains how to read a network.
-"Hướng dẫn" opens it again; during a run it also offers "Chơi lượt mới".
+On a first visit a welcome card introduces the project and explains how to
+read a network. A dismissible inline cue points out the yellow branches on
+the input trees. "Hướng dẫn" reopens the welcome card and offers to restart
+the current 20-question run with confirmation, keeping the best score.
 
 ### Máy dẫn đường: guided search in four steps
 
