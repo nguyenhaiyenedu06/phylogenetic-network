@@ -32,7 +32,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 h1,h2,h3{font-family:var(--head);line-height:1.05;margin:0}
 code{font:700 14px ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
 .band{padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
-.wrap{max-width:1240px;margin:0 auto}
+.wrap{max-width:max(1240px,min(94vw,165vh));margin:0 auto}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* header */
@@ -50,8 +50,8 @@ header{padding-top:12px;position:relative}
 .tab[aria-selected=true]{background:var(--pink);color:var(--pink-ink)}
 
 /* progress: one dot per question */
-.qdots{list-style:none;display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:12px 0 10px;padding:0}
-.qd{position:relative;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--card);border:2px solid var(--line);font:800 14px var(--head);color:var(--muted)}
+.qdots{list-style:none;display:grid;grid-template-columns:repeat(20,minmax(0,30px));gap:6px;margin:10px 0;padding:0}
+.qd{position:relative;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:var(--card);border:2px solid var(--line);font:800 14px var(--head);color:var(--muted)}
 .qd.now{border:3px solid var(--bridge);background:var(--pink);color:var(--pink-ink)}
 .qd.ok{background:var(--ok);border-color:var(--ok);color:var(--on-ok)}
 .qd.bad{background:color-mix(in srgb,var(--bad) 16%,var(--card));border-color:var(--bad);color:var(--bad-ink)}
@@ -147,7 +147,6 @@ button.main{background:var(--moss);border-color:var(--moss);color:var(--on-moss)
 /* quiz */
 .qwrap{display:grid;gap:16px}
 .qwrap .card{border:1px solid var(--line);box-shadow:none}
-.qwrap .task .garden{max-height:clamp(110px,26vw,230px)}
 .different-branch{fill:none;stroke:var(--gold);stroke-linecap:round}
 .quiz-tip{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;background:var(--card2);padding:8px 12px;margin:6px 0 12px;border-left:3px solid var(--moss);border-radius:0 10px 10px 0}
 .quiz-tip p{flex:1 1 200px;margin:0;font-size:14px}
@@ -158,7 +157,6 @@ button.main{background:var(--moss);border-color:var(--moss);color:var(--on-moss)
 .quiz-result{flex-basis:100%}
 .quiz-result ul{display:grid;gap:2px;list-style:none;margin:8px 0;padding:0;font-size:14px}
 .quiz-result li{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-@media(max-width:560px){.commit-answer .main{width:100%}}
 .qh{display:flex;gap:4px 14px;align-items:baseline;flex-wrap:wrap}
 .qmeta{font:700 15px var(--head);color:var(--muted)}
 .card h2.qq{font-size:22px}
@@ -168,13 +166,9 @@ button.main{background:var(--moss);border-color:var(--moss);color:var(--on-moss)
 .qbar.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--card))}
 .qbar.pop{animation:pop .35s var(--bounce)}
 .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
-@media(min-width:1100px){.opts:not(.big){grid-template-columns:repeat(4,minmax(0,1fr))}}
-.opts.big .garden{max-height:300px}
-@media(max-width:560px){.opts{grid-template-columns:minmax(0,1fr)}}
 .opt{display:grid;gap:4px;align-content:start;padding:10px;border-radius:22px;text-align:left;font:inherit}
 .opt .oh{display:flex;gap:6px;align-items:center;justify-content:space-between;flex-wrap:wrap;min-height:28px}
 .opt .oh b{font:800 19px var(--head)}
-.opt .garden{max-height:260px}
 .opt[aria-disabled=true]{cursor:default}
 .opt[aria-disabled=true]:hover{background:var(--card);transform:none}
 .opt[aria-disabled=true]:active{transform:none;box-shadow:0 4px 0 var(--line)}
@@ -338,13 +332,94 @@ main{padding-bottom:40px}
 .modal .card{max-width:480px;display:grid;gap:10px;justify-items:center;animation:pop .4s var(--bounce);max-height:calc(100vh - 32px);overflow-y:auto}
 .modal .card .bi{width:96px;height:82px}
 .introl{margin:0;padding-left:1.3em;display:grid;gap:6px;font-weight:600;justify-self:stretch}
-#intro .card{padding:0 16px 16px;border:1px solid var(--line);border-radius:16px;box-shadow:none;max-height:calc(100dvh - 32px)}
-.intro-cover{width:calc(100% + 32px);max-width:none;height:auto;display:block}
+#intro .card{padding:0 16px;border:1px solid var(--line);border-radius:16px;box-shadow:none;max-height:calc(100dvh - 32px)}
+.intro-cover{width:calc(100% + 32px);max-width:none;height:auto;max-height:30dvh;object-fit:cover;display:block}
+#intro .row{position:sticky;bottom:0;background:var(--card);padding:8px 0 12px;justify-self:stretch}
 #intro .small{margin:0}
 #restartQuiz{width:min(420px,calc(100% - 32px));color:var(--ink)}
 #restartQuiz::backdrop{background:rgba(28,20,48,.48)}
 #restartQuiz .row{justify-content:flex-end}
-@media(max-width:700px){.qdots{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px}.top .bi{width:44px;height:38px}}
+/* fit: the play screen fills the window and the drawings share the height that is left, so the two trees and
+   the four networks are seen together; the page scrolls only when the drawings would fall below --g */
+body{min-height:100dvh;display:flex;flex-direction:column}
+main,#view{flex:1 0 auto;display:flex;flex-direction:column}
+#view{width:100%}#view>*{flex-shrink:0}
+main{padding-bottom:14px}
+.qwrap{flex:1 0 auto;display:flex;flex-direction:column;gap:12px}
+.qwrap .task{flex:1 0 auto}.qwrap #answers{flex:2.3 0 auto}
+.qwrap>.card{display:flex;flex-direction:column;padding:clamp(10px,1.6vmin,20px)}
+.qwrap .paths,.qwrap .opts{flex:1 0 auto;margin-top:6px}
+.qwrap .opts{grid-auto-rows:1fr}
+.qwrap figure,.qwrap .opt{display:flex;flex-direction:column;align-items:center}
+.qwrap .opt .oh{align-self:stretch}
+.qwrap #answers:has(.quiz-result)>.sub{display:none}
+.hbtn .icon{display:none}
+/* !important: the drawing carries its own max-width for the solver, where it is not fitted to the window */
+.qwrap .garden{contain:size;flex:1 0 var(--g);height:var(--g);min-height:var(--g);max-height:none;max-width:none!important;margin:0}
+.qwrap .task{--g:92px}.qwrap #answers{--g:132px}
+.qwrap .commit-answer{margin-top:10px}
+/* floats only once a network is chosen, so it never hides the drawings being compared */
+.qwrap .commit-answer:has(.main:enabled){position:sticky;bottom:8px;z-index:2}
+.qwrap summary{min-height:44px;display:flex;align-items:center}
+.qwrap summary::before{content:"▸";margin-right:6px}.qwrap details[open]>summary::before{content:"▾"}
+.qwrap summary::-webkit-details-marker{display:none}
+/* letters and the u, v marks are drawn larger where the drawing itself is small */
+.tag{transform:translate(0,calc(-46px - 15px*(var(--tag,1) - 1))) scale(var(--tag,1))}
+.net .dot>*{transform:scale(var(--tag,1))}
+.qwrap.n5{--tag:1.2}.qwrap.n6{--tag:1.35}
+.qwrap.n4 .garden,.qwrap.n5 .garden,.qwrap.n6 .garden{margin-top:10px} /* room for the larger letters */
+@media(min-aspect-ratio:1/1) and (min-width:640px){
+  .qwrap{display:grid;grid-template:minmax(min-content,1fr)/minmax(0,1fr) minmax(0,2.1fr)}
+  .qwrap .paths{grid-template-columns:minmax(0,1fr);grid-auto-rows:1fr}
+  .quiz-result{flex:1 1 300px}
+}
+/* wide cards: the network's name stands beside the drawing, which gets the full height */
+@media(min-aspect-ratio:1/1) and (min-width:900px) and (min-height:481px){
+  .qwrap .opt{flex-direction:row;align-items:stretch}
+  .qwrap .opt .oh{flex:0 0 78px;flex-direction:column;flex-wrap:nowrap;align-items:flex-start;justify-content:flex-start}
+  .qwrap .opt .badge{font-size:13px;padding:1px 6px;border-radius:10px}
+  .qwrap .opt .garden{flex:1 1 0;height:auto}
+}
+@media(min-width:1800px) and (min-height:950px){
+  body{font-size:18px}.card h2.qq{font-size:28px}.qwrap .sub,.qwrap summary,.qwrap .quiz-tip p,.quiz-result ul,.paths figcaption{font-size:18px}.chip{font-size:16px}
+}
+/* one-row header with icon buttons, and a thin progress bar, where width or height is short */
+@media(max-width:1180px),(max-height:800px){
+  header{padding-top:8px}
+  .top{gap:6px 8px}.top .bi{width:36px;height:31px}
+  .brand{flex:1 1 auto}.brand h1{font-size:22px}.brand p{display:none}
+  .hdr-r{display:contents}
+  .starbox{padding:2px 10px;font-size:16px;border-width:2px}.starbox small{display:none}
+  .top .tabs{order:1;padding:2px;gap:2px;border-width:2px}.top .tab{flex:1 1 auto;padding:4px 14px;font-size:15px;white-space:nowrap}
+  .hbtn{order:2;width:44px;padding:0;border-width:2px;box-shadow:none}.hbtn .icon{display:inline}
+  .hbtn span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .qdots{grid-template-columns:repeat(20,minmax(0,1fr));gap:3px;margin:8px 0}.qd,.qd.now{aspect-ratio:auto;height:10px;font-size:0;border-width:2px;border-radius:5px}
+  .qwrap .sub{margin:2px 0 4px}.qwrap .quiz-tip{margin:4px 0 6px;padding:4px 10px}
+}
+/* phones, upright or on their side */
+@media(max-width:700px),(max-height:480px){
+  .top .tabs{flex:1 1 auto}.top .tab{padding:4px 8px;font-size:14px}
+  .qwrap{gap:8px}.qwrap>.card{border-radius:18px}.qwrap .opts{gap:8px}
+  .qwrap .opt{padding:6px 8px;border-radius:16px}.opt .oh b{font-size:17px}
+  .card h2.qq{font-size:19px}.qh h2{font-size:20px}.qwrap .sub{font-size:14px;line-height:1.4}
+  .qwrap figure{padding:4px}.qwrap figcaption{font-size:14px}
+  .qwrap .qbar{min-height:54px;padding:4px 10px;font-size:14px;line-height:1.4}.qwrap .qbar .row{gap:4px 10px}
+  .commit-answer p{flex:1 1 0}.commit-answer .main{width:auto}
+  .qwrap .task:not(:has(.diffd[open])) .chips{display:none}
+  .qwrap.n3{--tag:1.3}.qwrap.n4{--tag:1.5}.qwrap.n5{--tag:1.7}.qwrap.n6{--tag:1.9}
+}
+@media(max-width:379px){.top .tab{padding:4px 5px;font-size:13px}.hbtn{width:40px}.top{column-gap:5px}}
+/* a phone on its side: one row for the header, four networks in a row */
+@media(max-height:480px) and (min-width:640px){
+  .qwrap .opts{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .brand{flex:1 0 auto}.top .tabs{flex:0 1 auto}
+  .qwrap .task{--g:76px}.qwrap #answers{--g:112px}
+  .qwrap figure{flex-direction:row}.qwrap figcaption{flex:0 0 46px}.qwrap figure .garden{flex:1 1 0}.qwrap .chips{flex-direction:column}
+  .qwrap #answers>.sub{display:none} /* said again under "Cách đọc một mạng" */
+  #intro .card{max-width:760px;grid-template-columns:38% minmax(0,1fr);column-gap:16px;padding:0 16px 0 0}
+  #intro .intro-cover{grid-row:1/span 6;width:100%;height:100%;max-height:none;object-position:80% 50%}
+  #intro h2{margin-top:12px}
+}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -380,9 +455,9 @@ main{padding-bottom:40px}
       </div>
       <div class="hdr-r">
         <div class="starbox" aria-label="Điểm của lượt này"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z" style="fill:var(--gold)"/></svg><small>Điểm</small><span id="scoreTotal">0/20</span></div>
-        <button data-act="theme" id="themeBtn">Nền sáng</button>
-        <button data-act="intro" id="introBtn">Hướng dẫn</button>
-        <button data-act="book" id="bookBtn" aria-haspopup="dialog">Sổ tay</button>
+        <button class="hbtn" data-act="theme" id="themeBtn"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg> <span>Nền sáng</span></button>
+        <button class="hbtn" data-act="intro" id="introBtn"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 9a3.5 3.5 0 1 1 5.2 3c-1.2.7-1.7 1.4-1.7 2.6M12 18.6v.1"/></svg> <span>Hướng dẫn</span></button>
+        <button class="hbtn" data-act="book" id="bookBtn" aria-haspopup="dialog"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.500 4 5v13c3-.5 6 0 8 1.500 2-1.500 5-2 8-1.500V5c-3-.5-6 0-8 1.500zM12 6.500v13"/></svg> <span>Sổ tay</span></button>
         <div class="tabs" role="tablist" aria-label="Chế độ">
           <button class="tab" role="tab" data-act="tab:play" aria-selected="true">Chơi</button>
           <button class="tab" role="tab" data-act="tab:solver" aria-selected="false">Máy dẫn đường</button>

@@ -388,7 +388,7 @@
     const open = openRules.has('diff');
     return `<section class="card task" id="taskCard" aria-label="Hai cây của đề bài">${title}
       ${!G.quizTipDone ? `<aside class="quiz-tip" aria-label="Gợi ý cách bắt đầu">
-        <p><b>Bi gợi ý</b> Hãy tìm nhóm có cành vàng khác nhau giữa Cây 1 và Cây 2. Sau đó so bốn mạng bên dưới.</p>
+        <p><b>Bi gợi ý</b> Hãy tìm nhóm có cành vàng khác nhau giữa Cây 1 và Cây 2. Sau đó so bốn mạng.</p>
         <button data-act="dismissQuizTip" aria-label="Đóng gợi ý cách bắt đầu">Đã hiểu</button>
       </aside>` : ''}
       <div class="paths">${fig('Cây thứ nhất', d.t1, d.cl1, d.cl2)}${fig('Cây thứ hai', d.t2, d.cl2, d.cl1)}</div>
@@ -439,16 +439,14 @@
     const last = r.i === TOTAL - 1;
     const bar = done
       ? answerReview(d, d.list[q.options[pick] - 1], q.answer, pick === q.answer, last)
-      : draftPick === null
-        ? '<p class="sub">Bấm vào một mạng để chọn. Bạn có thể đổi lựa chọn trước khi chốt.</p>'
-        : `<div class="qbar commit-answer" id="qbar"><p>Đã chọn <b>Mạng ${draftPick + 1}</b>. Bạn có thể đổi mạng trước khi chốt.</p>
-            <button class="main" data-act="confirmAnswer">Chốt đáp án</button></div>`;
-    return `<div class="qwrap">${taskCard(d, title)}
+      : `<div class="qbar commit-answer" id="qbar"><p>${draftPick === null ? 'Bấm vào một mạng để chọn.' : `Đã chọn <b>Mạng ${draftPick + 1}</b>. Bạn có thể đổi mạng trước khi chốt.`}</p>
+            <button class="main" data-act="confirmAnswer" ${draftPick === null ? 'disabled' : ''}>Chốt đáp án</button></div>`;
+    return `<div class="qwrap n${n}">${taskCard(d, title)}
       <section class="card" id="answers" aria-label="Bốn mạng"><h2 class="qq">Mạng nào tái tạo được cả hai cây?</h2>
         <p class="sub"><b>Bỏ nhánh tím</b> để đọc Cây 1. <b>Bỏ nhánh hồng</b> để đọc Cây 2. Mạng đúng còn phải qua đủ bốn điều kiện.</p>
-        ${done || draftPick === null ? bar : ''}
-        <div class="opts ${n >= 5 ? 'big' : ''}">${cards}</div>
-        ${!done && draftPick !== null ? bar : ''}
+        ${done ? bar : ''}
+        <div class="opts">${cards}</div>
+        ${done ? '' : bar}
         <details class="more"><summary>Cách đọc một mạng</summary>
           <p>Hai nhánh nét đứt chụm vào vòng tròn <b>v</b>. Nhánh hồng đến từ bố mẹ cũ, nhánh tím đến từ dòng cho gen <b>u</b>. Chỉ giữ một nhánh vào v để đọc từng cây. Bướm có thể đổi chỗ trái phải trong hình mà nhóm loài vẫn giữ nguyên.</p>
           <button class="qlink" data-act="term:conds">Xem bốn điều kiện</button>
@@ -794,7 +792,7 @@
     $('#scoreTotal').textContent = `${scoreOf(r)}/${TOTAL}`;
     document.querySelectorAll('.tab').forEach((t) => t.setAttribute('aria-selected', String(t.dataset.act === 'tab:' + tab)));
     $('#dots').innerHTML = dots(r);
-    const th = $('#themeBtn');
+    const th = $('#themeBtn span');
     if (th) th.textContent = theme() === 'dark' ? 'Nền sáng' : 'Nền tối';
     $('#view').innerHTML = tab === 'play' ? viewQuiz() : viewSolver();
     // Keyboard players get focus back on the control they used; after a mouse tap nothing stays lit.
