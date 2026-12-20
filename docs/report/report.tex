@@ -1,22 +1,67 @@
 % Compile twice with LuaLaTeX or XeLaTeX. UTF-8 source.
-\documentclass[12pt,a4paper]{report}
+% Layout follows the KLTN template of the Faculty of Mathematics, Mechanics and Informatics.
+\RequirePackage{fix-cm}
+\documentclass[12pt,a4paper,oneside]{book}
 \usepackage{fontspec}
 \setmainfont{Times New Roman}
 \setsansfont{Arial}
-\setmonofont{Consolas}[Scale=0.85]
-\usepackage[margin=2.5cm]{geometry}
+\IfFontExistsTF{Consolas}{\setmonofont{Consolas}[Scale=0.85]}{\setmonofont{Menlo}[Scale=0.8]}
+\usepackage[left=3cm,right=2cm,top=2.5cm,bottom=3cm,headheight=16pt]{geometry}
 \usepackage{amsmath,amssymb}
 \usepackage{booktabs,longtable,array}
 \usepackage{enumitem}
+\usepackage{indentfirst}
+\usepackage{caption}
+\usepackage{graphicx}
+\usepackage{fancyhdr}
+\usepackage{fancybox}
+\usepackage{titlesec}
+\usepackage[titles]{tocloft}
+\usepackage{algorithm}
+\usepackage[noend]{algpseudocode}
+\floatname{algorithm}{Thuật toán}
+\algrenewcommand\algorithmicrequire{\textbf{Đầu vào:}}
+\algrenewcommand\algorithmicensure{\textbf{Đầu ra:}}
+\algrenewcommand\algorithmicif{\textbf{nếu}}
+\algrenewcommand\algorithmicthen{\textbf{thì}}
+\algrenewcommand\algorithmicelse{\textbf{ngược lại}}
+\algrenewcommand\algorithmicfor{\textbf{với}}
+\algrenewcommand\algorithmicdo{\textbf{làm}}
+\algrenewcommand\algorithmicreturn{\textbf{trả về}}
+\algrenewcommand{\algorithmiccomment}[1]{\hfill\(\triangleright\) #1}
 \usepackage[unicode,hidelinks,hypertexnames=false]{hyperref}
 \hypersetup{pdftitle={Tái dựng mạng phát sinh chủng loài từ hai cây có gốc},pdfsubject={Mạng normal nhất quán về thời gian với tối đa một đỉnh lai}}
+
+% Body text 13pt, line spacing about 1.5 as in the template.
+\renewcommand{\normalsize}{\fontsize{13pt}{20pt}\selectfont}
+
+\renewcommand{\chaptername}{Chương}
+\renewcommand{\appendixname}{Phụ lục}
 \renewcommand{\contentsname}{Mục lục}
+\renewcommand{\listfigurename}{Danh sách hình vẽ}
+\renewcommand{\listtablename}{Danh sách bảng}
 \renewcommand{\bibname}{Tài liệu tham khảo}
 \renewcommand{\tablename}{Bảng}
 \renewcommand{\figurename}{Hình}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{5pt}
-\linespread{1.12}
+\renewcommand{\cftfigpresnum}{Hình~}
+\renewcommand{\cfttabpresnum}{Bảng~}
+\setlength{\cftfignumwidth}{2cm}
+\setlength{\cfttabnumwidth}{2cm}
+\setlength{\cftbeforechapskip}{0.5em}
+
+\titleformat{\chapter}[display]
+  {\normalfont\large\filcenter\bfseries}
+  {\chaptertitlename\ \thechapter}{1pc}
+  {\fontsize{18pt}{22pt}\selectfont\MakeUppercase}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\bfseries\itshape Báo cáo học phần MAT3390}
+\rhead{\bfseries\itshape Nhóm Gr01}
+\cfoot{\thepage}
+
+\setlength{\parindent}{1cm}
+\setlength{\parskip}{6pt}
 \setlist{nosep,topsep=4pt,leftmargin=*}
 \setcounter{tocdepth}{2}
 \setlength{\emergencystretch}{2em}
@@ -24,47 +69,62 @@
 \clubpenalty=10000
 \newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
 
-\renewcommand{\chaptername}{Chương}
-\renewcommand{\appendixname}{Phụ lục}
-\counterwithout{figure}{chapter}
-\counterwithout{table}{chapter}
-\makeatletter
-\renewcommand{\@makechapterhead}[1]{%
-  {\parindent\z@\raggedright\normalfont\bfseries
-   \large\@chapapp\space\thechapter\par\nobreak\vskip 5pt
-   \LARGE #1\par\nobreak\vskip 16pt}}
-\renewcommand{\@makeschapterhead}[1]{%
-  {\parindent\z@\raggedright\normalfont\LARGE\bfseries
-   #1\par\nobreak\vskip 16pt}}
-\makeatother
 \begin{document}
-\begin{titlepage}
-\centering
-{\large HỌC PHẦN MAT3390\par}
-{\large NHẬP MÔN TIN SINH HỌC\par}
-\vspace{2cm}
-{\LARGE\bfseries BÁO CÁO HỌC PHẦN\par}
-\vspace{1cm}
-{\Large\bfseries Tái dựng mạng phát sinh chủng loài từ hai cây có gốc\\[0.4cm]}
-{\large Mạng \textit{normal} nhất quán về thời gian với tối đa một đỉnh lai\par}
-\vspace{0.8cm}
-{\normalsize\itshape Reconstructing Time-Consistent Normal Phylogenetic Networks with at Most One Reticulation from Two Rooted Trees\par}
-\vspace{1.5cm}
-\begin{tabular}{ll}
-Giảng viên hướng dẫn & Nguyễn Thị Hồng Minh\\[0.3cm]
-Nhóm thực hiện & Gr01\\[0.3cm]
-Thành viên & Nguyễn Hải Yến (24001728)\\
-           & Nguyễn Quốc Hiệu (23001520)\\
-           & Mai Ngọc Linh (24001681)\\
-           & Đỗ Thị Mây (23001536)
-\end{tabular}
-\vfill
-\end{titlepage}
+\normalsize
 
-\pagenumbering{roman}
-\tableofcontents
+\thispagestyle{empty}
+\thisfancypage{\fboxrule=8\fboxrule\fboxsep=2\fboxsep\fbox}{}
+\begin{center}
+{\fontsize{13pt}{16pt}\selectfont ĐẠI HỌC QUỐC GIA HÀ NỘI\\
+ TRƯỜNG ĐẠI HỌC KHOA HỌC TỰ NHIÊN\\
+ \textbf{KHOA TOÁN -- CƠ -- TIN HỌC}\par}
+\vspace{3cm}
+{\fontsize{16pt}{22pt}\selectfont\bfseries
+ TÁI DỰNG MẠNG PHÁT SINH CHỦNG LOÀI TỪ HAI CÂY CÓ GỐC\par}
+\vspace{0.4cm}
+{\fontsize{14pt}{18pt}\selectfont Mạng \textit{normal} nhất quán về thời gian với tối đa một đỉnh lai\par}
+\vspace{0.6cm}
+{\normalsize\itshape Reconstructing Time-Consistent Normal Phylogenetic Networks with at Most One Reticulation from Two Rooted Trees\par}
+\vspace{2cm}
+{\fontsize{14pt}{20pt}\selectfont
+\begin{minipage}[t]{0.45\linewidth}
+\textbf{Giảng viên hướng dẫn:}\\
+Nguyễn Thị Hồng Minh
+\end{minipage}\hfill
+\begin{minipage}[t]{0.45\linewidth}
+\textbf{Sinh viên thực hiện:}\\
+\begin{tabular}{@{}ll@{}}
+Nguyễn Hải Yến & 24001728\\
+Nguyễn Quốc Hiệu & 23001520\\
+Mai Ngọc Linh & 24001681\\
+Đỗ Thị Mây & 23001536
+\end{tabular}
+\end{minipage}\par}
+\vspace{2cm}
+{\fontsize{14pt}{20pt}\selectfont Báo cáo học phần\\
+ Nhập môn Tin sinh học\par}
+\vfill
+{\fontsize{14pt}{18pt}\selectfont\bfseries Hà Nội -- 2026\par}
+\end{center}
+
 \clearpage
 \pagenumbering{arabic}
+\setcounter{page}{1}
+
+\chapter*{Danh mục từ viết tắt}
+\addcontentsline{toc}{chapter}{Danh mục từ viết tắt}
+\begin{center}
+\begin{tabular}{|c|p{3cm}|p{9cm}|}
+\hline
+\textbf{STT} & \textbf{Viết tắt} & \textbf{Tên đầy đủ}\\ \hline
+1 & RF & Khoảng cách Robinson--Foulds\\ \hline
+2 & SPR & Cắt và ghép cây con (\textit{subtree prune and regraft})\\ \hline
+\end{tabular}
+\end{center}
+
+\tableofcontents
+\listoffigures
+\listoftables
 
 \chapter*{Mở đầu}
 \addcontentsline{toc}{chapter}{Mở đầu}
@@ -190,45 +250,233 @@ Nếu hai cây có cùng cấu trúc, chính cây đó là nghiệm tối ưu v�
 
 \chapter{Phương pháp nghiên cứu}
 \label{sec:methods}
-\section{Nguyên tắc xây dựng mạng ứng viên}
-Khi $T_1$ và $T_2$ khác nhau, cả hai phương pháp đều tạo các mạng ứng viên bằng cách bổ sung một cạnh lai vào $T_1$. Trên hai cạnh đã chọn, lần lượt chèn hai đỉnh $u$ và $v$, rồi thêm cạnh $u\to v$. Đỉnh $v$ trở thành đỉnh lai. Bỏ cạnh mới và rút gọn các đỉnh trung gian sẽ khôi phục $T_1$. Nếu bỏ cạnh cũ đi vào $v$, nhánh dưới $v$ chuyển sang vị trí khác. Mục tiêu là tìm vị trí cho phép thu được $T_2$ mà vẫn thỏa mãn các ràng buộc của mạng.
+\section{Không gian tìm kiếm: từ cây thứ nhất đến mạng}
+\label{sec:space}
+\subsection{Ý tưởng}
+Nếu hai cây như nhau thì chính cây đó là nghiệm với $h(N)=0$, nên ta chỉ cần xét trường hợp hai cây khác nhau. Khi đó mọi nghiệm có đúng một đỉnh lai $h$. Theo định nghĩa cây hiển thị, giữ một cạnh đi vào $h$ và bỏ cạnh kia cho ta $T_1$. Đảo ngược quá trình này: $N$ thu được từ $T_1$ bằng cách thêm lại đúng một cạnh. Vì vậy, thay vì tìm trong mọi mạng trên $X$, ta chỉ cần xét các cách thêm một cạnh vào $T_1$.
 
-Chẳng hạn, trên cây ở Hình~\ref{fig:trees}(a), nối một điểm trên nhánh dẫn tới $B$ đến một điểm trên nhánh dẫn tới $C$ sẽ tạo ra mạng ở Hình~\ref{fig:networks}(a). Giữ cạnh mới và bỏ cạnh cũ đi vào đỉnh lai cho ta cây ở Hình~\ref{fig:trees}(b).
+Để minh họa, ta dùng xuyên suốt chương một \emph{ví dụ chạy}: $T_1$ là cây ở Hình~\ref{fig:trees}(a) với cụm $\{A,C\}$, $T_2$ là cây ở Hình~\ref{fig:trees}(b) với cụm $\{B,C\}$, và nghiệm cần tìm là mạng ở Hình~\ref{fig:networks}(a). Trong $T_1$, gọi $r$ là gốc và $w$ là cha chung của $A$ và $C$.
 
-\section{Phương pháp tìm kiếm vét cạn}
-Tìm kiếm vét cạn xét mọi cặp cạnh có thứ tự trên cây thứ nhất. Khi hai vị trí nằm trên cùng một cạnh, cả hai thứ tự chèn đỉnh đều được xét. Ngoài các cạnh của cây, phương pháp còn xét một cạnh tạm phía trên gốc để tính đến trường hợp gốc của mạng bị rút gọn khi tạo cây hiển thị. Gốc tạm được loại bỏ trước khi đánh giá mạng.
+\subsection{Phép thêm một cạnh lai}
+Chọn hai cạnh $e_1=(p_1,c_1)$ và $e_2=(p_2,c_2)$ của $T_1$. Chèn đỉnh mới $x$ vào giữa $e_1$ và đỉnh mới $h$ vào giữa $e_2$, rồi thêm cạnh $x\to h$:
+\[
+p_1\to x\to c_1,\qquad p_2\to h\to c_2,\qquad x\to h.
+\]
+Đỉnh $h$ có hai cha là $p_2$ và $x$, nên $h$ là đỉnh lai. Ta gọi $x$ là \emph{đỉnh nguồn} và ký hiệu mạng thu được là $N(e_1,e_2)$ (Hình~\ref{fig:insert}). Trong ví dụ chạy, chọn $e_1=(r,B)$ và $e_2=(w,C)$ cho đúng mạng ở Hình~\ref{fig:networks}(a): đỉnh nguồn $x$ ứng với đỉnh $v$ trong hình, còn đỉnh $u$ trong hình chính là $w$.
 
-Mỗi ứng viên lần lượt được kiểm tra về cấu trúc nhị phân, điều kiện \textit{normal} và tính nhất quán về thời gian. Chỉ những ứng viên thỏa mãn cả ba điều kiện mới cần đối chiếu tập cây hiển thị với hai cây đầu vào. Thứ tự này giúp loại sớm các mạng không hợp lệ.
+\begin{figure}[htbp]
+\centering
+\setlength{\unitlength}{1pt}
+\begin{minipage}{0.4\linewidth}
+\centering
+\begin{picture}(120,120)
+\put(20,100){\circle*{4}}\put(14,100){\makebox(0,0)[r]{$p_1$}}
+\put(20,20){\circle*{4}}\put(14,20){\makebox(0,0)[r]{$c_1$}}
+\put(90,100){\circle*{4}}\put(96,100){\makebox(0,0)[l]{$p_2$}}
+\put(90,20){\circle*{4}}\put(96,20){\makebox(0,0)[l]{$c_2$}}
+\put(20,98){\vector(0,-1){76}}\put(90,98){\vector(0,-1){76}}
+\put(24,60){\makebox(0,0)[l]{\scriptsize $e_1$}}\put(86,60){\makebox(0,0)[r]{\scriptsize $e_2$}}
+\end{picture}
+\par\small (a) Hai cạnh được chọn trên $T_1$.
+\end{minipage}
+\begin{minipage}{0.4\linewidth}
+\centering
+\begin{picture}(120,120)
+\put(20,100){\circle*{4}}\put(14,100){\makebox(0,0)[r]{$p_1$}}
+\put(20,60){\circle{8}}\put(14,60){\makebox(0,0)[r]{$x$}}
+\put(20,20){\circle*{4}}\put(14,20){\makebox(0,0)[r]{$c_1$}}
+\put(90,100){\circle*{4}}\put(96,100){\makebox(0,0)[l]{$p_2$}}
+\put(86,56){\framebox(8,8){}}\put(98,60){\makebox(0,0)[l]{$h$}}
+\put(90,20){\circle*{4}}\put(96,20){\makebox(0,0)[l]{$c_2$}}
+\put(20,98){\vector(0,-1){34}}\put(20,56){\vector(0,-1){34}}
+\put(90,98){\vector(0,-1){42}}\put(90,56){\vector(0,-1){34}}
+\linethickness{1pt}\put(24,60){\vector(1,0){62}}\linethickness{0.4pt}
+\end{picture}
+\par\small (b) Ứng viên $N(e_1,e_2)$.
+\end{minipage}
+\caption{Phép thêm một cạnh lai. Đỉnh lai $h$ được vẽ bằng ô vuông, cạnh mới $x\to h$ được tô đậm.}
+\label{fig:insert}
+\end{figure}
 
-\section{Phương pháp tìm kiếm có hướng dẫn}
+Các ứng viên được chia thành ba nhóm theo vị trí của $x$ và $h$. Gọi $q=2n-2$ là số cạnh của $T_1$.
+\begin{itemize}
+\item[(A)] $e_1\neq e_2$: có $q(q-1)$ cặp cạnh có thứ tự.
+\item[(B)] $e_1=e_2$: hai đỉnh mới nằm trên cùng một cạnh, theo thứ tự $x$ trên $h$ hoặc $h$ trên $x$, tổng cộng $2q$ ứng viên.
+\item[(C)] Ít nhất một đỉnh mới nằm trên một \emph{cạnh tạm} nối một gốc giả $\rho$ với gốc $r$ của $T_1$. Nhóm này gồm $q$ ứng viên có $x$ trên cạnh tạm, $q$ ứng viên có $h$ trên cạnh tạm và $2$ ứng viên có cả hai đỉnh trên cạnh tạm. Sau khi dựng, gốc giả được xóa và con duy nhất của nó trở thành gốc. Nhóm này dành cho trường hợp gốc của mạng chính là đỉnh nguồn $x$. Khi bỏ cạnh $x\to h$, gốc $x$ chỉ còn một con và bị rút gọn, nên không nằm trên cạnh nào của $T_1$. Nhóm (C) giúp Bổ đề~2.1 dưới đây đúng với mọi mạng có một đỉnh lai. Mục~\ref{sec:characterization} sẽ chỉ ra rằng trong lớp mạng \textit{normal}, nhóm này không chứa nghiệm.
+\end{itemize}
+Tổng số ứng viên là
+\[
+M=q(q-1)+2q+(2q+2)=(q+1)(q+2)=2n(2n-1).
+\]
+Ví dụ chạy có $n=3$, $q=4$ và $M=30$. Với sáu loài, $M=132$.
+
+\subsection{Tập ứng viên chứa mọi nghiệm}
+Bổ đề sau chính xác hóa ý tưởng ở đầu mục.
+
+\paragraph{Bổ đề 2.1.} \textit{Mọi mạng nhị phân $N$ có đúng một đỉnh lai và hiển thị $T_1$ đều đẳng cấu với một ứng viên thuộc nhóm (A), (B) hoặc (C).}
+
+\textit{Chứng minh.} Gọi $a$, $b$ là hai cha của đỉnh lai $h$, và giả sử giữ cạnh $a\to h$ cho cây $T_1$. Xóa cạnh $b\to h$. Khi đó $h$ còn một cha và một con, $b$ còn một con, và mọi đỉnh vẫn đi tới được một lá. Rút gọn $h$ và $b$, ta thu được $T_1$. Trong $T_1$, đỉnh $h$ nằm trên một cạnh $e_2$. Đỉnh $b$ nằm trên một cạnh $e_1$, hoặc nằm trên cạnh tạm nếu $b$ là gốc của $N$. Chèn lại hai đỉnh vào các vị trí đó và thêm cạnh $b\to h$, ta được đúng $N$. Đây là ứng viên $N(e_1,e_2)$ với $x=b$. \hfill$\square$
+
+Vậy tập $M$ ứng viên chứa mọi nghiệm có thể có. Chiều ngược lại không đúng: phép thêm cạnh không bảo đảm mạng thu được thỏa các điều kiện của bài toán. Chẳng hạn, nếu $x$ nằm dưới $h$ thì cạnh $x\to h$ khép một chu trình. Vì vậy mỗi ứng viên cần được kiểm tra.
+
+\section{Nhận biết nghiệm: bốn phép kiểm tra}
+\label{sec:checks}
+Một ứng viên là nghiệm khi thỏa bốn điều kiện của bài toán: có cấu trúc mạng nhị phân, là mạng \textit{normal}, nhất quán về thời gian và hiển thị cả $T_1$ lẫn $T_2$. Mỗi điều kiện được kiểm tra bằng một thủ tục riêng. Các phép kiểm tra độc lập với nhau, nên một ứng viên bị loại ngay ở điều kiện đầu tiên không thỏa. Do đó ta thực hiện chúng theo thứ tự chi phí tăng dần, để phép kiểm tra đắt nhất chỉ áp dụng cho số ít ứng viên còn lại. Mạng có $O(n)$ đỉnh và cạnh. Chi phí dưới đây tính cho một ứng viên.
+
+\subsection{Cấu trúc mạng}
+Ứng viên phải không có chu trình có hướng, có đúng một gốc, mọi đỉnh đi tới được từ gốc, và bậc của mọi đỉnh thuộc một trong bốn loại ở Chương~\ref{sec:theory}. Kiểm tra chu trình dùng sắp xếp tô pô, kiểm tra tính đi tới được dùng duyệt đồ thị từ gốc. Chi phí là $O(n)$.
+
+Trong ví dụ chạy, 16 trong 30 ứng viên bị loại ở bước này. Có 11 ứng viên chứa chu trình, xảy ra khi đỉnh nguồn $x$ nằm dưới đỉnh lai $h$, chẳng hạn $e_1=(w,A)$ và $e_2=(r,w)$. Năm ứng viên còn lại sai bậc đỉnh: khi $x$ nằm ngay trên $h$ trong cùng một cạnh, hai cạnh song song $x\to h$ chỉ được tính là một.
+
+\subsection{Điều kiện \textit{normal}}
+Điều kiện \emph{tree-child} được kiểm tra bằng cách duyệt mọi đỉnh trong và xác nhận đỉnh đó có ít nhất một con có bậc vào bằng $1$. Để tìm đường tắt, với mỗi cạnh $a\to b$, ta tạm bỏ cạnh đó rồi duyệt đồ thị từ $a$. Nếu vẫn đi tới được $b$ thì $a\to b$ là đường tắt. Có $O(n)$ cạnh và mỗi lần duyệt tốn $O(n)$, nên chi phí là $O(n^2)$.
+
+Trong ví dụ chạy, 12 trong 14 ứng viên còn lại chứa đường tắt, chỉ còn 2 ứng viên.
+
+\subsection{Tính nhất quán về thời gian}
+Điều kiện $t(u)=t(v)$ trên mỗi cạnh lai cho phép gộp đỉnh lai với hai cha của nó thành một lớp cùng thời điểm, bằng cấu trúc hợp nhất các tập rời nhau (\emph{union-find}). Mỗi cạnh cây $a\to b$ tạo ra ràng buộc $t(a)<t(b)$ giữa hai lớp. Mạng không nhất quán khi một cạnh cây nằm trong cùng một lớp, hoặc khi các ràng buộc tạo thành chu trình giữa các lớp. Nếu không có mâu thuẫn, gán cho mỗi lớp độ dài đường đi dài nhất tới nó trong đồ thị ràng buộc, ta được một hàm thời gian hợp lệ. Hàm này được lưu kèm nghiệm làm bằng chứng. Chi phí là $O(n)$.
+
+Hai ứng viên còn lại trong ví dụ chạy đều qua bước này. Với nghiệm ở Hình~\ref{fig:networks}(a), hàm thời gian là $t(r)=0$, $t(u)=t(v)=t(h)=1$ và $t(A)=t(B)=t(C)=2$. Đây không phải trường hợp riêng của ví dụ: Mệnh đề~2.3 ở Mục~\ref{sec:characterization} chứng minh mọi ứng viên normal đều qua bước này.
+
+\subsection{Hiển thị hai cây đầu vào}
+Ứng viên có một đỉnh lai nên có hai cây hiển thị. Với mỗi cách chọn cạnh đi vào $h$, thuật toán xóa cạnh còn lại, bỏ các nhánh không dẫn tới lá có nhãn, rồi duyệt theo thứ tự tô pô ngược để dựng cây và rút gọn các đỉnh chỉ có một con.
+
+Để so sánh cây thu được với $T_1$ và $T_2$, mỗi cây được đưa về một \emph{chuỗi chuẩn}. Chuỗi chuẩn của lá là nhãn của lá. Chuỗi chuẩn của một đỉnh trong là \texttt{(}$s_1$\texttt{,}$s_2$\texttt{)}, trong đó $s_1$ và $s_2$ là chuỗi chuẩn của hai con, xếp theo thứ tự từ điển. Việc sắp xếp loại bỏ khác biệt giữa nhánh trái và nhánh phải, nên hai cây như nhau khi và chỉ khi chuỗi chuẩn của chúng trùng nhau. Chẳng hạn, cả \texttt{(B,(A,C))} và \texttt{((C,A),B)} đều có chuỗi chuẩn \texttt{((A,C),B)}. Chi phí là $O(n)$ để dựng cây và $O(n^2)$ để tính chuỗi chuẩn.
+
+Trong ví dụ chạy, cả hai ứng viên còn lại đều có $e_1=(r,B)$. Ứng viên có $e_2=(w,C)$ hiển thị \texttt{((A,C),B)} và \texttt{(A,(B,C))}, tức là cả $T_1$ lẫn $T_2$, nên là nghiệm. Ứng viên có $e_2=(w,A)$ hiển thị \texttt{((A,C),B)} và \texttt{((A,B),C)}, không hiển thị $T_2$, nên bị loại.
+
+Khi có nhiều ứng viên qua cả bốn phép kiểm tra, chúng được so sánh bằng thuật toán VF2 tìm đẳng cấu đồ thị có hướng, với điều kiện ánh xạ gốc thành gốc và mỗi lá thành lá cùng nhãn. Theo tính duy nhất ở Mục~\ref{sec:unique}, kết quả có nhiều nhất một lớp nghiệm.
+
+\subsection{Những ứng viên nào vượt qua các phép kiểm tra?}
+\label{sec:characterization}
+Ví dụ chạy cho thấy số ứng viên giảm rất nhanh: $30\to14\to2\to2\to1$. Hai mệnh đề sau cho biết chính xác ứng viên nào còn lại sau ba phép kiểm tra đầu. Ký hiệu $a\preceq b$ khi $a$ là tổ tiên của $b$ trong $T_1$ hoặc $a=b$. Hai đỉnh \emph{không so sánh được} nếu không đỉnh nào là tổ tiên của đỉnh kia và hai đỉnh khác nhau.
+
+\paragraph{Mệnh đề 2.2.} \textit{Ứng viên $N(e_1,e_2)$ là mạng nhị phân normal khi và chỉ khi nó thuộc nhóm (A) và $c_1$, $p_2$ không so sánh được.}
+
+\textit{Chứng minh.} Một đường đi thay thế cho cạnh $a\to b$ phải đi vào $b$ qua một cha khác của $b$. Vì chỉ $h$ có hai cha, chỉ hai cạnh $x\to h$ và $p_2\to h$ có thể là đường tắt. Xét nhóm (A).
+\begin{itemize}
+\item Nếu $c_1\preceq p_2$ thì đường đi $x\to c_1\to\cdots\to p_2\to h$ làm $x\to h$ trở thành đường tắt.
+\item Nếu $p_2\preceq c_1$ và $c_1\neq p_2$ thì $c_1$ nằm dưới $c_2$ hoặc dưới đỉnh anh em $s$ của $c_2$. Trường hợp đầu tạo chu trình $h\to c_2\to\cdots\to x\to h$. Trường hợp sau tạo đường đi $p_2\to s\to\cdots\to x\to h$, làm $p_2\to h$ trở thành đường tắt.
+\item Nếu $c_1$ và $p_2$ không so sánh được thì không có đường đi từ $h$ về $x$, nên không có chu trình. Hai đường tắt nói trên cũng không tồn tại. Các con $c_1$ của $x$ và $s$ của $p_2$ đều có một cha, nên điều kiện \emph{tree-child} được thỏa.
+\end{itemize}
+Ở nhóm (B), hoặc có hai cạnh song song $x\to h$, hoặc có chu trình $h\to x\to h$. Ở nhóm (C), nếu $x$ nằm trên cạnh tạm thì $x$ là gốc và $x\to r\to\cdots\to p_2\to h$ làm $x\to h$ trở thành đường tắt. Nếu $h$ nằm trên cạnh tạm thì $h\to r\to\cdots\to x\to h$ là chu trình. \hfill$\square$
+
+\paragraph{Mệnh đề 2.3.} \textit{Mọi ứng viên là mạng nhị phân normal đều nhất quán về thời gian.}
+
+\textit{Chứng minh.} Lớp cùng thời điểm duy nhất có nhiều đỉnh là $K=\{x,h,p_2\}$. Mâu thuẫn chỉ xảy ra nếu có một đường đi gồm toàn cạnh cây nối hai đỉnh của $K$. Theo cạnh cây, từ $x$ chỉ đi xuống cây con gốc $c_1$, từ $p_2$ chỉ đi xuống cây con gốc $s$, và từ $h$ chỉ đi xuống cây con gốc $c_2$. Không cạnh cây nào đi vào $h$. Theo Mệnh đề~2.2, $c_1$ và $p_2$ không so sánh được, nên cây con gốc $c_1$ không chứa $p_2$, còn cây con gốc $s$ hoặc $c_2$ không chứa $x$. \hfill$\square$
+
+Hai mệnh đề này giải thích các con số trong ví dụ chạy. Chỉ có 2 cặp cạnh thỏa Mệnh đề~2.2, chính là 2 ứng viên còn lại sau bước \textit{normal}. Theo Mệnh đề~2.3, bước thời gian không loại thêm ứng viên nào. Chương trình vẫn thực hiện bước này vì chi phí chỉ là $O(n)$ và bước này tạo ra hàm thời gian làm bằng chứng cho nghiệm.
+
+Mệnh đề~2.2 cũng cho thấy phép kiểm tra cuối cùng thực chất làm gì. Giữ cạnh $x\to h$ và bỏ cạnh $p_2\to h$ tương đương với việc cắt cây con gốc $c_2$ rồi ghép vào cạnh $e_1$, tức là một phép SPR trên $T_1$. Trong ví dụ chạy, hai ứng viên normal lần lượt chuyển $C$ hoặc $A$ sang cạnh dẫn tới $B$. Chỉ phép chuyển $C$ cho ra $T_2$. Vậy bài toán có nghiệm khi và chỉ khi $T_2$ thu được từ $T_1$ bằng một phép SPR với $c_1$ và $p_2$ không so sánh được.
+
+Bảng~\ref{tab:filters} so sánh quá trình lọc trên ví dụ chạy và trên cặp cây \textit{Heliconius} i và ii. Ở cặp i và ii, 44 cặp cạnh thỏa Mệnh đề~2.2, nhưng chỉ một trong số đó cho ra cây ii.
+
+\begin{table}[htbp]
+\centering
+\caption{Số ứng viên bị loại ở từng phép kiểm tra.}
+\label{tab:filters}
+\smallskip
+\small
+\begin{tabular}{lrr}
+\toprule
+Phép kiểm tra & Ví dụ chạy & Cặp i và ii\\
+\midrule
+Ứng viên được sinh & 30 & 132\\
+Loại do chu trình & 11 & 33\\
+Loại do sai bậc đỉnh & 5 & 11\\
+Loại do đường tắt & 12 & 44\\
+Loại do thời gian & 0 & 0\\
+Không hiển thị đủ hai cây & 1 & 43\\
+Nghiệm & 1 & 1\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Hai chiến lược duyệt tập ứng viên}
+\label{sec:strategies}
+\subsection{Tìm kiếm vét cạn}
+\label{sec:exhaustive}
+Tìm kiếm vét cạn áp dụng bốn phép kiểm tra cho mọi ứng viên, theo đúng thứ tự ở Mục~\ref{sec:checks} (Thuật toán~\ref{alg:exhaustive}). Theo Bổ đề~2.1, nếu vét cạn không tìm được nghiệm thì bài toán không có nghiệm trong lớp mạng đang xét. Phép trích cây hiển thị, vốn đắt nhất, chỉ áp dụng cho các ứng viên đã qua ba phép kiểm tra đầu: 2 trên 30 ở ví dụ chạy và 44 trên 132 ở cặp i và ii.
+
+\begin{algorithm}[!htb]
+\caption{Tìm kiếm vét cạn.}
+\label{alg:exhaustive}
+\begin{algorithmic}[1]
+\Require Hai cây nhị phân có gốc $T_1$, $T_2$ trên cùng tập loài $X$
+\Ensure Trạng thái và danh sách nghiệm
+\If{$T_1$ và $T_2$ có cùng chuỗi chuẩn} \State \Return $(h=0,\ [T_1])$ \EndIf
+\State $S\gets\emptyset$
+\For{mỗi ứng viên $N$ thuộc các nhóm (A), (B), (C)}
+  \If{$N$ sai cấu trúc \textbf{hoặc} không normal \textbf{hoặc} không nhất quán thời gian} \State \textbf{bỏ qua} $N$ \EndIf
+  \If{$N$ không hiển thị $T_1$ \textbf{hoặc} không hiển thị $T_2$} \State \textbf{bỏ qua} $N$ \EndIf
+  \If{$N$ không đẳng cấu với mạng nào trong $S$} \State $S\gets S\cup\{N\}$ \EndIf
+\EndFor
+\If{$S\neq\emptyset$} \State \Return $(h=1,\ S)$ \Else \State \Return không có nghiệm \EndIf
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Tìm kiếm có hướng dẫn}
 \label{sec:guided}
-Tìm kiếm có hướng dẫn xếp hạng các ứng viên theo mức độ tương đồng giữa các cây hiển thị và hai cây đầu vào. Tiêu chí ưu tiên là số cây đầu vào được mạng hiển thị chính xác. Khi số cây trùng khớp bằng nhau, độ tương đồng giữa các tập cụm được dùng để phân hạng.
+Tìm kiếm có hướng dẫn thử một cách khác. Thay vì kiểm tra mọi ứng viên, phương pháp xếp hạng các ứng viên theo mức độ gần với việc hiển thị $T_1$ và $T_2$, rồi chỉ kiểm tra đầy đủ $k$ ứng viên đứng đầu.
 
-Gọi $\mathcal C(T)$ là tập các cụm của cây $T$ có từ 2 đến $n-1$ lá. Độ tương đồng Jaccard giữa hai cây $T$ và $T'$ được xác định bởi
+\paragraph{Hàm điểm.} Gọi $\mathcal C(T)$ là tập các cụm của cây $T$ có từ 2 đến $n-1$ lá. Độ tương đồng Jaccard giữa hai cây $T$ và $T'$ là
 \[
-J(T,T')=\frac{|\mathcal C(T)\cap\mathcal C(T')|}
-                  {|\mathcal C(T)\cup\mathcal C(T')|}.
+J(T,T')=\frac{|\mathcal C(T)\cap\mathcal C(T')|}{|\mathcal C(T)\cup\mathcal C(T')|},
 \]
-Nếu cả hai tập cụm đều rỗng, quy ước $J=1$. Với mỗi cây đầu vào $T_i$, điểm $s_i$ là giá trị $J(T_i,T')$ lớn nhất trong các cây $T'$ mà ứng viên hiển thị. Các ứng viên có cùng số cây trùng khớp được xếp theo thứ tự giảm dần của $s_1+s_2$, sau đó lần lượt theo $s_1$ và $s_2$.
+với quy ước $J=1$ khi cả hai tập cụm đều rỗng. Với ứng viên $N$, đặt $m$ là số cây đầu vào mà $N$ hiển thị chính xác, và $s_i=\max_{T'\in\mathcal D(N)}J(T_i,T')$ với $i=1,2$. Điểm của ứng viên là bộ $\bigl(m,\ s_1+s_2,\ s_1,\ s_2\bigr)$, được so sánh theo thứ tự từ điển. Trong chương trình, các thành phần thực được nhân với $1000$ rồi làm tròn để tránh sai số dấu phẩy động. Ứng viên sai cấu trúc không có tập cây hiển thị xác định, nên nhận điểm thấp nhất $(-1,0,0,0)$.
 
-Tham số $k$ quy định số ứng viên có thứ hạng cao nhất được giữ lại để kiểm tra đầy đủ. Một mạng có thể hiển thị đúng cả hai cây nhưng vẫn chứa đường tắt hoặc vi phạm điều kiện thời gian. Vì vậy, khi nhiều mạng cùng đạt điểm tối đa, việc giữ lại quá ít ứng viên có thể khiến phương pháp bỏ sót nghiệm.
+\paragraph{Giữ $k$ ứng viên tốt nhất.} Mỗi ứng viên được chấm điểm ngay khi được sinh và đưa vào một đống nhỏ nhất (\emph{min-heap}). Khi đống có hơn $k$ phần tử, phần tử có điểm thấp nhất bị loại. Nếu hai phần tử bằng điểm, phần tử được sinh trước bị loại trước. Sau khi duyệt hết, các ứng viên còn trong đống được kiểm tra như ở vét cạn (Thuật toán~\ref{alg:guided}).
 
-\section{Kiểm tra tính hợp lệ và tính tương đương của mạng}
-Một ứng viên hợp lệ phải có đúng tập nhãn lá $X$, đúng bậc của từng loại đỉnh và không có chu trình. Ngoài điều kiện \emph{tree-child}, mỗi cạnh phải là đường đi có hướng duy nhất giữa hai đầu mút của nó. Để kiểm tra tính nhất quán về thời gian, có thể gộp đỉnh lai và hai cha thành một nhóm. Các cạnh cây xác định quan hệ trước sau giữa các nhóm. Một cạnh cây nằm trong cùng nhóm hoặc một chu trình giữa các nhóm đều dẫn đến mâu thuẫn.
+\begin{algorithm}[!htb]
+\caption{Tìm kiếm có hướng dẫn với tham số $k$.}
+\label{alg:guided}
+\begin{algorithmic}[1]
+\Require Hai cây $T_1$, $T_2$ và số nguyên dương $k$
+\Ensure Trạng thái và danh sách nghiệm
+\If{$T_1$ và $T_2$ có cùng chuỗi chuẩn} \State \Return $(h=0,\ [T_1])$ \EndIf
+\State $H\gets$ đống nhỏ nhất rỗng
+\For{mỗi ứng viên $N$ thuộc các nhóm (A), (B), (C), theo thứ tự sinh $j$}
+  \State Đưa $(\operatorname{score}(N), j, N)$ vào $H$
+  \If{$|H|>k$} \State Lấy phần tử nhỏ nhất ra khỏi $H$ \EndIf
+\EndFor
+\State $S\gets$ các nghiệm phân biệt trong $H$, kiểm tra như dòng 4--7 của Thuật toán~\ref{alg:exhaustive}
+\If{$k\geq M$} \State \Return kết quả như vét cạn \EndIf
+\If{$S\neq\emptyset$} \State \Return $(h=1,\ S)$ \Else \State \Return chưa kết luận \EndIf
+\end{algorithmic}
+\end{algorithm}
 
-Cuối cùng, mạng phải hiển thị cả $T_1$ và $T_2$. Hai mạng được xem là cùng một nghiệm nếu tồn tại một phép đẳng cấu bảo toàn hướng cạnh, gốc và nhãn lá. Cách đánh số các đỉnh trong không ảnh hưởng đến kết quả đối chiếu.
+\paragraph{Ý nghĩa của kết quả.} Nếu $k\geq M$ thì không ứng viên nào bị loại, và kết quả trùng với vét cạn. Nếu $k<M$ và tìm được nghiệm, nghiệm đó đạt $h=1$ tối ưu và là nghiệm duy nhất. Nếu $k<M$ và không tìm được nghiệm, nghiệm có thể nằm trong số ứng viên bị loại, nên kết quả là chưa kết luận.
 
-\section{Tính đúng đắn và độ phức tạp}
-Cả hai phương pháp áp dụng cùng tiêu chuẩn chấp nhận nghiệm. Do đó, việc giới hạn số ứng viên chỉ ảnh hưởng đến khả năng tìm thấy nghiệm. Nếu đã loại bớt ứng viên mà chưa tìm thấy mạng hợp lệ, kết quả vẫn chưa xác định. Ngay cả khi đã kiểm tra hết các ứng viên, kết luận cũng chỉ áp dụng cho tập đã sinh, trừ khi chứng minh được rằng mọi mạng hợp lệ đều có thể được dựng từ cây thứ nhất.
+\paragraph{Hàm điểm có chọn đúng nghiệm không?} Trong ví dụ chạy, 30 ứng viên chỉ nhận ba mức điểm: 16 ứng viên sai cấu trúc, 11 ứng viên hiển thị đúng một cây đầu vào, và 3 ứng viên hiển thị đúng cả hai cây với điểm $(2,\,2,\,1,\,1)$. Trong ba ứng viên điểm cao nhất, chỉ một là nghiệm. Hai ứng viên còn lại hiển thị đúng $T_1$ và $T_2$ nhưng chứa đường tắt, đúng như Mệnh đề~2.2 dự đoán: một ứng viên có $e_1=(w,C)$, $e_2=(r,B)$ nên $c_1=C$ nằm dưới $p_2=r$, ứng viên kia có đỉnh nguồn trên cạnh tạm. Hàm điểm chỉ dựa vào cây hiển thị, không phân biệt được ba ứng viên này, và thứ tự sinh quyết định ứng viên nào được giữ. Trong ví dụ chạy, với $k=1$ và $k=2$ phương pháp bỏ sót nghiệm, phải đến $k=3$ mới tìm thấy. Cặp i và ii cũng có đúng ba ứng viên đạt điểm cao nhất. Như vậy, chọn $k$ bao nhiêu là đủ không thể suy ra từ hàm điểm mà phải đo bằng thực nghiệm.
 
-Cây nhị phân có gốc với $n$ lá có $q=2n-2$ cạnh. Có $q(q-1)$ cách chọn hai cạnh khác nhau có thứ tự và $2q$ cách chèn hai đỉnh trên cùng một cạnh. Việc xét thêm cạnh phía trên gốc tạo ra $2q+2$ trường hợp. Với hai cây khác nhau, tổng số ứng viên trước khi loại các mạng không hợp lệ là
-\[
-M=q(q-1)+2q+2q+2=(q+1)(q+2)=2n(2n-1).
-\]
+\section{So sánh chi phí và câu hỏi cho thực nghiệm}
+\label{sec:cost}
+Bảng~\ref{tab:compare} đặt hai chiến lược cạnh nhau. Hai phương pháp dùng chung phép sinh và bốn phép kiểm tra. Khác biệt nằm ở việc ứng viên nào được trích cây hiển thị và ứng viên nào được kiểm tra đầy đủ.
 
-Số ứng viên tăng theo bậc hai của số loài. Mỗi mạng có $O(n)$ đỉnh và cạnh, nên việc lưu đồng thời toàn bộ $M$ mạng cần $O(n^3)$ bộ nhớ. Với từng mạng, kiểm tra bậc đỉnh và chu trình cần $O(n)$ thời gian. Nếu lần lượt loại từng cạnh rồi tìm đường đi thay thế, việc kiểm tra đường tắt cần $O(n^2)$ thời gian.
+\begin{table}[htbp]
+\centering
+\caption{So sánh hai chiến lược trên một cặp cây với $M$ ứng viên.}
+\label{tab:compare}
+\smallskip
+\small
+\begin{tabular}{P{5.2cm}P{4.2cm}P{4.2cm}}
+\toprule
+ & Vét cạn & Có hướng dẫn\\
+\midrule
+Ứng viên được sinh & $M$ & $M$\\
+Ứng viên được trích cây hiển thị & Chỉ những ứng viên qua ba phép kiểm tra đầu & Cả $M$ ứng viên, để chấm điểm\\
+Ứng viên được kiểm tra đầy đủ & $M$ & $\min(k,M)$\\
+Thời gian & $O(Mn^2)=O(n^4)$ & $O(Mn^2+kn^2)=O(n^4)$\\
+Bộ nhớ & $O(Mn)$: lưu toàn bộ ứng viên & $O(kn)$ đồ thị và $O(Mn)$ bộ đệm chuỗi cây hiển thị\\
+Khi không tìm được nghiệm & Chắc chắn không có nghiệm & Chưa kết luận nếu $k<M$\\
+\bottomrule
+\end{tabular}
+\end{table}
 
-Tìm kiếm có hướng dẫn chỉ kiểm tra đầy đủ $\min(k,M)$ mạng nhưng vẫn phải đánh giá cả $M$ ứng viên. Do đó, mức giảm số lượt kiểm tra đầy đủ chưa cho biết thời gian tính toán sẽ thay đổi bao nhiêu. Chi phí xác định các cây hiển thị và so sánh các tập cụm cũng góp phần vào tổng thời gian.
+Chi phí của một ứng viên bị chi phối bởi kiểm tra đường tắt và trích cây hiển thị, đều là $O(n^2)$. Vì $M=O(n^2)$, cả hai phương pháp đều tốn $O(n^4)$ thời gian. Giới hạn $k$ làm giảm số lượt kiểm tra đầy đủ nhưng không giảm bậc của thời gian chạy, vì tìm kiếm có hướng dẫn vẫn phải trích cây hiển thị cho mọi ứng viên khi chấm điểm. Về bộ nhớ, cài đặt vét cạn lưu đồng thời toàn bộ $M$ ứng viên. Tìm kiếm có hướng dẫn chỉ giữ $k$ đồ thị trong đống, nhưng vẫn lưu đệm chuỗi cây hiển thị của mọi ứng viên đã chấm điểm.
+
+Vì cùng bậc, lợi ích của tìm kiếm có hướng dẫn chỉ có thể đến từ hằng số: phần tiết kiệm ở bước kiểm tra đầy đủ phải bù được chi phí chấm điểm, và $k$ phải đủ lớn để không bỏ sót nghiệm. Hai đại lượng này phụ thuộc dữ liệu, nên được đo ở Chương~\ref{sec:experiments}.
+Mệnh đề~2.2 cũng gợi ý một hướng cải tiến: chỉ sinh các cặp cạnh có $c_1$ và $p_2$ không so sánh được. Khi đó mọi ứng viên được sinh đều là mạng normal nhất quán về thời gian, và chỉ còn phải kiểm tra điều kiện hiển thị hai cây.
 
 \chapter{Dữ liệu và kết quả thực nghiệm}
 \label{sec:experiments}
@@ -338,9 +586,9 @@ RF & Các cặp cây & Số cặp tìm được nghiệm\\
 \centering
 \small
 \setlength{\unitlength}{1pt}
-\begin{minipage}{0.48\linewidth}
+\begin{minipage}{0.3\linewidth}
 \centering
-\begin{picture}(185,120)
+\scalebox{0.78}{\begin{picture}(165,120)
 \put(5,36){\line(0,1){64}}\put(5,100){\line(1,0){59}}
 \put(64,90){\line(0,1){20}}
 \put(64,110){\line(1,0){38}}\put(64,90){\line(1,0){38}}
@@ -358,12 +606,12 @@ RF & Các cặp cây & Số cặp tìm được nghiệm\\
 \put(106,50){\makebox(0,0)[l]{\textit{H.~himera}}}
 \put(106,30){\makebox(0,0)[l]{\textbf{\textit{H.~hecalesia}}}}
 \put(106,10){\makebox(0,0)[l]{\textit{H.~telesiphe}}}
-\end{picture}
+\end{picture}}
 \par Cây i
-\end{minipage}
-\begin{minipage}{0.48\linewidth}
+\end{minipage}\hfill
+\begin{minipage}{0.3\linewidth}
 \centering
-\begin{picture}(185,120)
+\scalebox{0.78}{\begin{picture}(165,120)
 \put(5,36){\line(0,1){64}}\put(5,100){\line(1,0){59}}
 \put(64,90){\line(0,1){20}}
 \put(64,110){\line(1,0){38}}\put(64,90){\line(1,0){38}}
@@ -382,16 +630,42 @@ RF & Các cặp cây & Số cặp tìm được nghiệm\\
 \put(106,50){\makebox(0,0)[l]{\textit{H.~himera}}}
 \put(106,30){\makebox(0,0)[l]{\textbf{\textit{H.~hecalesia}}}}
 \put(106,10){\makebox(0,0)[l]{\textit{H.~telesiphe}}}
-\end{picture}
+\end{picture}}
 \par Cây ii
+\end{minipage}\hfill
+\begin{minipage}{0.05\linewidth}\centering\vspace{-1.2cm}$\Rightarrow$\end{minipage}\hfill
+\begin{minipage}{0.3\linewidth}
+\centering
+\scalebox{0.78}{\begin{picture}(165,120)
+\put(5,36){\line(0,1){64}}\put(5,100){\line(1,0){59}}
+\put(64,90){\line(0,1){20}}
+\put(64,110){\line(1,0){38}}\put(64,90){\line(1,0){38}}
+\put(5,36){\line(1,0){19}}
+\put(24,10){\line(0,1){50}}
+\put(24,60){\line(1,0){45}}
+\put(69,50){\line(0,1){20}}
+\put(69,70){\line(1,0){33}}\put(69,50){\line(1,0){33}}
+\put(24,10){\line(1,0){78}}
+\put(48,30){\circle{6}}\put(51,30){\line(1,0){51}}
+\multiput(48,59)(0,-4){6}{\line(0,-1){2}}\put(48,37){\vector(0,-1){4}}
+\multiput(48,11)(0,4){3}{\line(0,1){2}}\put(48,23){\vector(0,1){4}}
+\put(52,40){\makebox(0,0)[l]{\scriptsize đỉnh lai}}
+\put(106,110){\makebox(0,0)[l]{\textit{H.~demeter}}}
+\put(106,90){\makebox(0,0)[l]{\textit{H.~sara}}}
+\put(106,70){\makebox(0,0)[l]{\textit{H.~erato}}}
+\put(106,50){\makebox(0,0)[l]{\textit{H.~himera}}}
+\put(106,30){\makebox(0,0)[l]{\textbf{\textit{H.~hecalesia}}}}
+\put(106,10){\makebox(0,0)[l]{\textit{H.~telesiphe}}}
+\end{picture}}
+\par Mạng tái dựng
 \end{minipage}
-\caption{Vị trí của \textit{H.~hecalesia} trong hai cây i và ii, vẽ lại theo cấu trúc cây của Thawornwattana và cộng sự~\cite{thaworn2022,zenodosi}. Độ dài nhánh chỉ có ý nghĩa minh họa.}
+\caption{Vị trí của \textit{H.~hecalesia} trong hai cây i và ii, vẽ lại theo cấu trúc cây của Thawornwattana và cộng sự~\cite{thaworn2022,zenodosi}, và mạng tái dựng từ hai cây. Đỉnh lai (vòng tròn) nằm trên nhánh dẫn tới \textit{H.~hecalesia}; hai cạnh lai (nét đứt) đến từ nhánh dẫn tới \textit{H.~telesiphe} và từ nhánh dẫn tới tổ tiên chung của \textit{H.~erato} và \textit{H.~himera}. Giữ cạnh lai thứ nhất cho cây i, giữ cạnh lai thứ hai cho cây ii. Độ dài nhánh chỉ có ý nghĩa minh họa.}
 \label{fig:hel}
 \end{figure}
 
 Ở cặp i và ii, hai cây có chung hai nhóm loài là \textit{H.~demeter} với \textit{H.~sara} và \textit{H.~erato} với \textit{H.~himera} (Hình~\ref{fig:hel}). Điểm khác biệt nằm ở vị trí của \textit{H.~hecalesia}. Trong cây i, loài này cùng nhóm với \textit{H.~telesiphe}. Trong cây ii, nó là nhánh chị em của nhóm gồm \textit{H.~erato} và \textit{H.~himera}.
 
-Trong mạng tái dựng, đỉnh lai nằm trên nhánh dẫn đến \textit{H.~hecalesia}. Một trong hai đỉnh cha của nó cũng dẫn đến \textit{H.~telesiphe}, còn đỉnh cha kia dẫn đến tổ tiên chung của \textit{H.~erato} và \textit{H.~himera}. Việc giữ lại lần lượt từng cạnh đi vào đỉnh lai cho hai cây trong Hình~\ref{fig:hel}. Vì hai cây có cấu trúc khác nhau, một đỉnh lai là số lượng tối thiểu để biểu diễn đồng thời cả hai.
+Trong mạng tái dựng (Hình~\ref{fig:hel}, bên phải), đỉnh lai nằm trên nhánh dẫn đến \textit{H.~hecalesia}. Một trong hai đỉnh cha của nó cũng dẫn đến \textit{H.~telesiphe}, còn đỉnh cha kia dẫn đến tổ tiên chung của \textit{H.~erato} và \textit{H.~himera}. Giữ cạnh lai đến từ nhánh \textit{H.~telesiphe} cho cây i, còn giữ cạnh lai đến từ tổ tiên của \textit{H.~erato} và \textit{H.~himera} cho cây ii. Hai đỉnh cha và đỉnh lai cùng thời điểm, nên mạng nhất quán về thời gian. Vì hai cây có cấu trúc khác nhau, một đỉnh lai là số lượng tối thiểu để biểu diễn đồng thời cả hai.
 
 Từ quan hệ phân nhánh của hai cây, chưa thể xác định liệu lai hóa có thực sự xảy ra, thời điểm xảy ra hay tỷ lệ đóng góp di truyền của mỗi dòng tổ tiên. Những câu hỏi đó cần được khảo sát bằng dữ liệu hệ gen~\cite{thaworn2022,dryad2022,zenododata}.
 

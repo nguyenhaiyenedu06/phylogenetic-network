@@ -37,4 +37,4 @@ lualatex -interaction=nonstopmode -halt-on-error -output-directory=docs/report d
 lualatex -interaction=nonstopmode -halt-on-error -output-directory=docs/report docs/report/report.tex
 ```
 
-Tài liệu dùng Times New Roman, Arial và Consolas. Máy compile cần có các font này; nếu dùng Overleaf, hãy chọn LuaLaTeX hoặc XeLaTeX và thay bằng các font tương ứng có sẵn.
+Tài liệu dùng Times New Roman, Arial và Consolas (thiếu Consolas thì tự chuyển sang Menlo). Máy compile cần có các font này; nếu dùng Overleaf, hãy chọn LuaLaTeX hoặc XeLaTeX và thay bằng các font tương ứng có sẵn.
