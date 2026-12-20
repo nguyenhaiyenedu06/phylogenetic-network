@@ -20,14 +20,8 @@
 \usepackage{algorithm}
 \usepackage[noend]{algpseudocode}
 \floatname{algorithm}{Thuật toán}
-\algrenewcommand\algorithmicrequire{\textbf{Đầu vào:}}
-\algrenewcommand\algorithmicensure{\textbf{Đầu ra:}}
-\algrenewcommand\algorithmicif{\textbf{nếu}}
-\algrenewcommand\algorithmicthen{\textbf{thì}}
-\algrenewcommand\algorithmicelse{\textbf{ngược lại}}
-\algrenewcommand\algorithmicfor{\textbf{với}}
-\algrenewcommand\algorithmicdo{\textbf{làm}}
-\algrenewcommand\algorithmicreturn{\textbf{trả về}}
+\algrenewcommand\algorithmicrequire{\textbf{Input:}}
+\algrenewcommand\algorithmicensure{\textbf{Output:}}
 \algrenewcommand{\algorithmiccomment}[1]{\hfill\(\triangleright\) #1}
 \usepackage[unicode,hidelinks,hypertexnames=false]{hyperref}
 \hypersetup{pdftitle={Tái dựng mạng phát sinh chủng loài từ hai cây có gốc},pdfsubject={Mạng normal nhất quán về thời gian với tối đa một đỉnh lai}}
@@ -402,16 +396,16 @@ Tìm kiếm vét cạn áp dụng bốn phép kiểm tra cho mọi ứng viên, 
 \caption{Tìm kiếm vét cạn.}
 \label{alg:exhaustive}
 \begin{algorithmic}[1]
-\Require Hai cây nhị phân có gốc $T_1$, $T_2$ trên cùng tập loài $X$
-\Ensure Trạng thái và danh sách nghiệm
-\If{$T_1$ và $T_2$ có cùng chuỗi chuẩn} \State \Return $(h=0,\ [T_1])$ \EndIf
+\Require Two rooted binary trees $T_1$, $T_2$ on the same taxon set $X$
+\Ensure Status and list of solutions
+\If{$T_1$ and $T_2$ have the same canonical string} \State \Return $(h=0,\ [T_1])$ \EndIf
 \State $S\gets\emptyset$
-\For{mỗi ứng viên $N$ thuộc các nhóm (A), (B), (C)}
-  \If{$N$ sai cấu trúc \textbf{hoặc} không normal \textbf{hoặc} không nhất quán thời gian} \State \textbf{bỏ qua} $N$ \EndIf
-  \If{$N$ không hiển thị $T_1$ \textbf{hoặc} không hiển thị $T_2$} \State \textbf{bỏ qua} $N$ \EndIf
-  \If{$N$ không đẳng cấu với mạng nào trong $S$} \State $S\gets S\cup\{N\}$ \EndIf
+\For{each candidate $N$ in groups (A), (B), (C)}
+  \If{$N$ fails the structure check \textbf{or} is not normal \textbf{or} is not time-consistent} \State \textbf{skip} $N$ \EndIf
+  \If{$N$ does not display $T_1$ \textbf{or} does not display $T_2$} \State \textbf{skip} $N$ \EndIf
+  \If{$N$ is not isomorphic to any network in $S$} \State $S\gets S\cup\{N\}$ \EndIf
 \EndFor
-\If{$S\neq\emptyset$} \State \Return $(h=1,\ S)$ \Else \State \Return không có nghiệm \EndIf
+\If{$S\neq\emptyset$} \State \Return $(h=1,\ S)$ \Else \State \Return no solution \EndIf
 \end{algorithmic}
 \end{algorithm}
 
@@ -431,17 +425,17 @@ với quy ước $J=1$ khi cả hai tập cụm đều rỗng. Với ứng viên
 \caption{Tìm kiếm có hướng dẫn với tham số $k$.}
 \label{alg:guided}
 \begin{algorithmic}[1]
-\Require Hai cây $T_1$, $T_2$ và số nguyên dương $k$
-\Ensure Trạng thái và danh sách nghiệm
-\If{$T_1$ và $T_2$ có cùng chuỗi chuẩn} \State \Return $(h=0,\ [T_1])$ \EndIf
-\State $H\gets$ đống nhỏ nhất rỗng
-\For{mỗi ứng viên $N$ thuộc các nhóm (A), (B), (C), theo thứ tự sinh $j$}
-  \State Đưa $(\operatorname{score}(N), j, N)$ vào $H$
-  \If{$|H|>k$} \State Lấy phần tử nhỏ nhất ra khỏi $H$ \EndIf
+\Require Two trees $T_1$, $T_2$ and a positive integer $k$
+\Ensure Status and list of solutions
+\If{$T_1$ and $T_2$ have the same canonical string} \State \Return $(h=0,\ [T_1])$ \EndIf
+\State $H\gets$ empty min-heap
+\For{each candidate $N$ in groups (A), (B), (C), in generation order $j$}
+  \State push $(\operatorname{score}(N), j, N)$ onto $H$
+  \If{$|H|>k$} \State pop the minimum element of $H$ \EndIf
 \EndFor
-\State $S\gets$ các nghiệm phân biệt trong $H$, kiểm tra như dòng 4--7 của Thuật toán~\ref{alg:exhaustive}
-\If{$k\geq M$} \State \Return kết quả như vét cạn \EndIf
-\If{$S\neq\emptyset$} \State \Return $(h=1,\ S)$ \Else \State \Return chưa kết luận \EndIf
+\State $S\gets$ distinct solutions in $H$, checked as in lines 5--10 of Algorithm~\ref{alg:exhaustive}
+\If{$k\geq M$} \State \Return the same result as exhaustive search \EndIf
+\If{$S\neq\emptyset$} \State \Return $(h=1,\ S)$ \Else \State \Return inconclusive \EndIf
 \end{algorithmic}
 \end{algorithm}
 
@@ -672,13 +666,17 @@ Từ quan hệ phân nhánh của hai cây, chưa thể xác định liệu lai 
 \section{Hạn chế của nghiên cứu}
 Phạm vi khảo sát chỉ gồm các cây có từ ba đến sáu loài. Mỗi cặp có tối đa 132 ứng viên, nên kết quả về thời gian và bộ nhớ chưa cho phép dự đoán hiệu quả của hai phương pháp trên các cây lớn hơn. Mười cặp \textit{Heliconius} cũng không phải là mẫu ngẫu nhiên đại diện cho toàn bộ các cặp cây có thể có.
 
-Chỉ 21 cặp có mạng nguồn đã biết cho phép đối chiếu trực tiếp mạng tái dựng với mạng ban đầu. Với 18 cặp nhân tạo còn lại, kết quả vét cạn vừa là tiêu chí chọn mẫu vừa là căn cứ đối chiếu. Sự phù hợp giữa hai phương pháp trên nhóm này vì thế chưa đủ để đánh giá độc lập độ chính xác của vét cạn. Ngoài ra, tính đầy đủ của phép sinh ứng viên vẫn cần được chứng minh trước khi có thể khẳng định một cặp cây không có nghiệm trong toàn bộ lớp mạng đang xét.
+Chỉ 21 cặp có mạng nguồn đã biết cho phép đối chiếu trực tiếp mạng tái dựng với mạng ban đầu. Với 18 cặp nhân tạo còn lại, kết quả vét cạn vừa là tiêu chí chọn mẫu vừa là căn cứ đối chiếu. Sự phù hợp giữa hai phương pháp trên nhóm này vì thế chưa đủ để đánh giá độc lập độ chính xác của vét cạn. Tính đầy đủ của phép sinh ứng viên đã được chứng minh ở Bổ đề~2.1, nên kết luận ``không có nghiệm'' của vét cạn đúng về mặt lý thuyết. Tuy nhiên, kết luận của chương trình vẫn phụ thuộc vào tính đúng của phần cài đặt.
 
 \chapter*{Kết luận}
 \addcontentsline{toc}{chapter}{Kết luận}
-Trong phạm vi các mạng \textit{normal} nhất quán về thời gian với tối đa một đỉnh lai, tìm kiếm vét cạn phục hồi được cả 21 mạng nguồn và tìm thấy mạng phù hợp cho 4 trong 10 cặp cây \textit{Heliconius}. Với cặp i và ii, một đỉnh lai trên nhánh dẫn tới \textit{H.~hecalesia} đủ để biểu diễn sự khác biệt giữa hai cây.
+Đề tài xét bài toán tái dựng mạng \textit{normal} nhất quán về thời gian với tối đa một đỉnh lai từ hai cây có gốc. Về lý thuyết, mọi nghiệm đều thu được bằng cách thêm một cạnh vào cây thứ nhất (Bổ đề~2.1), nên tập $2n(2n-1)$ ứng viên đủ để vét cạn cho kết luận chắc chắn. Một ứng viên là mạng \textit{normal} khi và chỉ khi hai đỉnh $c_1$ và $p_2$ không so sánh được trong cây thứ nhất, và khi đó mạng tự động nhất quán về thời gian (Mệnh đề~2.2 và~2.3). Hệ quả là hai cây có nghiệm khi và chỉ khi cây thứ hai thu được từ cây thứ nhất bằng một phép SPR thỏa điều kiện này.
 
-Với $k=8$, tìm kiếm có hướng dẫn tìm lại đủ 25 nghiệm tham chiếu, giảm trung bình $90\%$ số lượt kiểm tra đầy đủ và sử dụng ít bộ nhớ hơn vét cạn. Tuy nhiên, chi phí xếp hạng toàn bộ ứng viên khiến thời gian tìm kiếm tăng. Hai hướng nghiên cứu tiếp theo là chứng minh phạm vi bao phủ của phép sinh ứng viên và đánh giá liệu có thể giảm chi phí xếp hạng khi số loài tăng hay không.
+Trên dữ liệu nhân tạo, tìm kiếm vét cạn phục hồi đúng cả 21 mạng nguồn. Trên dữ liệu \textit{Heliconius}, vét cạn tìm được nghiệm cho 4 trong 10 cặp, đều là các cặp có RF bằng 2. Sáu cặp còn lại không có nghiệm trong lớp mạng đang xét. Với cặp i và ii, mạng tái dựng có một đỉnh lai trên nhánh dẫn tới \textit{H.~hecalesia}, với hai cha thuộc nhánh \textit{H.~telesiphe} và nhánh tổ tiên của \textit{H.~erato} và \textit{H.~himera}. Kết quả này mô tả cấu trúc phân nhánh, chưa đủ để khẳng định lai hóa đã thực sự xảy ra.
+
+Với $k=8$, giá trị nhỏ nhất trong các giá trị đã thử, tìm kiếm có hướng dẫn tìm lại đủ 25 nghiệm tham chiếu. Phương pháp này giảm trung bình $90\%$ số lượt kiểm tra đầy đủ và giảm bộ nhớ đỉnh từ $903{,}5$ xuống $507{,}7$~KiB. Tuy nhiên, thời gian tìm kiếm tăng từ $32{,}5$ lên $47{,}5$~ms, vì phương pháp phải trích cây hiển thị cho mọi ứng viên khi chấm điểm. Ngoài ra, khi không tìm thấy nghiệm với $k<M$, phương pháp chỉ cho kết quả chưa kết luận. Với các kích thước đã khảo sát, vét cạn vừa nhanh hơn vừa cho kết luận chắc chắn.
+
+Ba hướng phát triển tiếp theo là: sinh trực tiếp các cặp cạnh thỏa Mệnh đề~2.2 để bỏ qua ba bước kiểm tra đầu và giảm chi phí chấm điểm; đánh giá hai phương pháp trên cây có nhiều loài hơn; và mở rộng sang mạng có nhiều đỉnh lai, khi số ứng viên tăng theo lũy thừa của số đỉnh lai.
 
 \clearpage
 \phantomsection
