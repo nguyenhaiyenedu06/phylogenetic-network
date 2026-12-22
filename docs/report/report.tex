@@ -13,6 +13,7 @@
 \usepackage{indentfirst}
 \usepackage{caption}
 \usepackage{graphicx}
+\graphicspath{{figures/}{docs/report/figures/}}
 \usepackage{fancyhdr}
 \usepackage{fancybox}
 \usepackage{titlesec}
@@ -771,5 +772,96 @@ $k=128$ & 12/12 & 109,0 & 73,3 & 1142,2\\
 \bottomrule
 \end{tabular}
 \end{table}
+
+\chapter{Trò chơi minh họa ButterflAI}
+\label{sec:game}
+ButterflAI là trò chơi chạy trên trình duyệt, được xây dựng để giới thiệu bài toán và phương pháp tìm kiếm có hướng dẫn cho người chưa học về mạng phát sinh chủng loài. Trò chơi có hai phần. Ở phần \textit{Chơi}, người chơi tự tìm mạng hiển thị được hai cây cho trước. Ở phần \textit{Máy dẫn đường}, trò chơi cho xem từng bước thuật toán giải chính bài toán đó. Phụ lục này mô tả phiên bản ngày 17/12/2026, có tại địa chỉ:
+\begin{center}
+\url{https://nguyenhaiyenedu06.github.io/phylogenetic-network/}
+\end{center}
+
+\section{Cách biểu diễn và thuật ngữ}
+Mỗi loài là một con bướm mang nhãn từ $A$ đến $F$. Cây được vẽ với gốc ở dưới và lá ở trên. Trong mạng, hai cạnh lai được vẽ bằng nét đứt và gặp nhau tại đỉnh lai. Cạnh màu hồng là cạnh $p_2\to h$ có sẵn từ cây thứ nhất, cạnh màu tím là cạnh $x\to h$ được thêm vào. Bỏ cạnh tím thì được cây thứ nhất. Bỏ cạnh hồng thì được cây hiển thị còn lại, và cây này phải trùng với cây thứ hai nếu mạng là nghiệm.
+
+Trò chơi dùng từ ngữ thông thường thay cho phần lớn thuật ngữ. Bảng~\ref{tab:game-terms} đối chiếu các từ này với khái niệm trong báo cáo. Người chơi cũng có thể tra nghĩa của từng từ trong mục \textit{Sổ tay}.
+
+\begin{table}[htbp]
+\centering
+\caption{Từ dùng trong trò chơi và khái niệm tương ứng trong báo cáo.}
+\label{tab:game-terms}
+\smallskip
+\small
+\begin{tabular}{P{5.6cm}P{8.4cm}}
+\toprule
+Trong trò chơi & Trong báo cáo\\
+\midrule
+Cây thứ nhất, cây thứ hai & Hai cây đầu vào $T_1$, $T_2$\\
+Nhóm loài & Cụm\\
+Đỉnh $v$ & Đỉnh lai $h$\\
+Đỉnh $u$ (dòng cho gen) & Đỉnh nguồn $x$\\
+Phương án lai & Ứng viên $N(e_1,e_2)$\\
+Cây được tái tạo & Cây hiển thị\\
+Vẽ đúng luật & Điều kiện về cấu trúc mạng nhị phân\\
+Cấu trúc hợp lệ & Điều kiện \textit{normal}\\
+Đúng thời gian & Tính nhất quán về thời gian\\
+Điểm giống nhau & Độ tương đồng Jaccard\\
+Chưa kiểm tra hết & Tìm kiếm có hướng dẫn với $k<M$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Phần Chơi}
+Một lượt chơi có 20 câu. Mỗi câu cho hai cây trên cùng tập loài và bốn mạng, trong đó đúng một mạng thỏa mãn cả bốn điều kiện ở Mục~\ref{sec:checks}. Những cụm chỉ có ở một trong hai cây được tô vàng để gợi ý loài hoặc nhóm loài đã đổi vị trí. Người chơi chọn một mạng, có thể đổi lựa chọn trước khi chốt, và được 1 điểm cho mỗi câu đúng.
+
+Sau khi chốt, trò chơi chỉ ra đáp án, cho biết mạng đã chọn hiển thị đúng những cây nào và điều kiện đầu tiên mà mạng đó vi phạm. Hình~\ref{fig:game-quiz} là một câu dùng hai cây của ví dụ chạy ở Chương~\ref{sec:methods}. Mạng~1 bị loại vì cạnh màu hồng là đường tắt. Mạng~4 là đáp án và chính là mạng ở Hình~\ref{fig:networks}(a).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\linewidth]{game_quiz.png}
+\caption{Màn hình phần Chơi sau khi người chơi chọn sai. Mạng~1 vẫn hiển thị cây thứ nhất nhưng vi phạm điều kiện \textit{normal} và không hiển thị cây thứ hai.}
+\label{fig:game-quiz}
+\end{figure}
+
+\paragraph{Cách sinh câu hỏi.} Hai cây của mỗi câu là hai cây hiển thị của một mạng \textit{normal} nhất quán về thời gian được tạo ngẫu nhiên, nên câu nào cũng có nghiệm. Ba mạng sai được chọn từ tập ứng viên của cây thứ nhất. Chúng đều có cấu trúc mạng nhị phân, đôi một không đẳng cấu và không đẳng cấu với nghiệm. Độ khó tăng dần theo số loài và theo cách chọn mạng sai (Bảng~\ref{tab:game-levels}).
+
+\begin{table}[htbp]
+\centering
+\caption{Phân bố 20 câu hỏi theo số loài và độ khó.}
+\label{tab:game-levels}
+\smallskip
+\small
+\begin{tabular}{lclP{7.6cm}}
+\toprule
+Câu & Số loài & Mức & Cách chọn mạng sai\\
+\midrule
+1--3 & 3 & Dễ & Ngẫu nhiên trong các mạng không hiển thị cây thứ hai\\
+4--7 & 4 & Dễ & Như trên\\
+8 & 4 & Vừa & Trong sáu mạng có điểm cao nhất mà không hiển thị cây thứ hai\\
+9--14 & 5 & Vừa & Như trên\\
+15--20 & 6 & Khó & Ưu tiên mạng hiển thị cả hai cây nhưng không \textit{normal}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Mức khó dựa trên nhận xét ở Mục~\ref{sec:guided} rằng một ứng viên có thể hiển thị đúng cả hai cây mà vẫn không phải là nghiệm. Ở mức này, so sánh cây hiển thị là chưa đủ. Người chơi còn phải kiểm tra đường tắt và điều kiện \textit{tree-child}.
+
+\section{Phần Máy dẫn đường}
+Phần này trình bày Thuật toán~\ref{alg:guided} thành bốn bước: sinh ứng viên, chấm điểm, giữ $k$ ứng viên đứng đầu và kiểm tra đầy đủ. Đầu vào là câu người chơi vừa trả lời hoặc ví dụ chạy. Câu đang làm dở không được giải, để tránh lộ đáp án. Người chơi có thể mở từng bước, chọn một ứng viên để xem hình vẽ, điểm và kết quả kiểm tra của nó, hoặc thay đổi $k$.
+
+Hình~\ref{fig:game-solver} là kết quả trên ví dụ chạy với $k=3$. Trò chơi sinh 30 ứng viên và giữ lại 3. Hai ứng viên đầu hiển thị cả hai cây nhưng không \textit{normal}, ứng viên thứ ba là nghiệm. Khi giảm $k$ xuống 2 hoặc 1, nghiệm bị bỏ sót, đúng như phân tích ở Mục~\ref{sec:guided}. Bước cuối còn có phần so sánh với tìm kiếm vét cạn. Trên ví dụ này, tìm kiếm có hướng dẫn gặp nghiệm ở lượt kiểm tra thứ 3, còn vét cạn gặp nghiệm ở lượt thứ 10. So sánh này chỉ tính số lượt kiểm tra đầy đủ, không tính chi phí chấm điểm. Kết quả đo thời gian được trình bày ở Chương~\ref{sec:experiments}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.82\linewidth]{game_solver.png}
+\caption{Bước kiểm tra đầy đủ của phần Máy dẫn đường trên ví dụ chạy với $k=3$.}
+\label{fig:game-solver}
+\end{figure}
+
+\section{Cài đặt và đối chiếu với chương trình chính}
+Trò chơi được viết bằng HTML, CSS và JavaScript. Mọi tính toán diễn ra trong trình duyệt, và tiến độ chơi được lưu ngay trên máy của người chơi. Hai thuật toán tìm kiếm được viết lại bằng JavaScript theo chương trình Python, gồm cả thứ tự sinh ứng viên, cách làm tròn điểm và cách xử lý khi bằng điểm.
+
+Để kiểm tra bản viết lại, hai chương trình được đối chiếu trên 49 cặp cây ở Chương~\ref{sec:experiments}, với vét cạn và năm giá trị $k$ đã khảo sát. Trong cả 294 trường hợp, trạng thái kết quả, số nghiệm, số ứng viên được sinh và số ứng viên được kiểm tra đầy đủ đều trùng nhau. Ngoài ra, một bộ 11 kiểm thử tự động được chạy trước mỗi lần cập nhật trang web. Bộ này cũng kiểm tra rằng mỗi câu hỏi được sinh thử có đúng một đáp án.
+
+Trò chơi chỉ nhằm mục đích minh họa. Các nhãn $A$ đến $F$ là loài giả định, các câu hỏi không dùng dữ liệu \textit{Heliconius}, và báo cáo không đánh giá hiệu quả học tập của người chơi.
 
 \end{document}
